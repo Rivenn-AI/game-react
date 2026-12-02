@@ -1,0 +1,375 @@
+/* =========================================================
+   HOME PAGE — wireframe bo'yicha bo'limlar
+   ========================================================= */
+
+.homepage {
+  width: 100%;
+}
+
+.home-section {
+  padding: 72px 0 24px;
+}
+
+.home-section .section-head {
+  margin-bottom: 32px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.home-section .section-head.center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* "BEST SELLERS", "NEW ARRIVALS" ... */
+.home-section .category-title {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.home-section .category-title .accent {
+  color: var(--accent);
+}
+
+.home-section .section-eyebrow,
+.home-section .section-sub {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.home-section .section-sub {
+  margin: 6px 0 0;
+}
+
+/* Burak'dagi nav hover chizig'i — "See all" havolasida */
+.home-section .see-all {
+  position: relative;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-section .see-all:after {
+  display: block;
+  content: "";
+  border-bottom: solid 2px var(--accent);
+  transform: scaleX(0);
+  transition: transform 250ms ease-in-out;
+  transform-origin: 0% 50%;
+}
+
+.home-section .see-all:hover:after {
+  transform: scaleX(1);
+}
+
+/* G:GUIDE — markazda katta, yonlarda kichikroq slaydlar */
+.guide-frame .guide-swiper {
+  padding: 8px 0 56px;
+}
+
+.guide-frame .swiper-slide {
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+  transform: scale(0.9);
+  opacity: 0.55;
+}
+
+.guide-frame .swiper-slide-active {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.guide-card {
+  position: relative;
+  height: 340px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.guide-card.tone-0 {
+  background: var(--soft);
+}
+
+.guide-card.tone-1 {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.guide-card.tone-2 {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+}
+
+.guide-card .guide-icon {
+  position: absolute;
+  right: -10px;
+  bottom: -24px;
+}
+
+.guide-card .guide-icon svg {
+  font-size: 200px;
+  opacity: 0.08;
+}
+
+.guide-card.tone-1 .guide-icon svg {
+  opacity: 0.14;
+}
+
+.guide-card .guide-tag {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.guide-card .guide-title {
+  margin-top: 22px;
+  max-width: 440px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.guide-card .guide-text {
+  margin-top: 12px;
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.75;
+}
+
+.guide-card .guide-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.guide-card .guide-link svg {
+  font-size: 18px;
+}
+
+/* LOVED BY GAMERS — COMMENT kartalar */
+/* flex + center: sharh 1-2 ta bo'lsa ham o'rtada turadi */
+.comments-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.comment-card {
+  flex: 0 1 calc((100% - 48px) / 3);
+  min-width: 0;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-offset);
+}
+
+.comment-card .MuiRating-root {
+  color: var(--accent);
+}
+
+.comment-card .comment-text {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.comment-card .comment-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.comment-card .comment-date {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* TOURNAMENTS */
+.tournament-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tournament-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease;
+}
+
+.tournament-card:hover {
+  border-color: var(--ink);
+}
+
+.tournament-card .t-game {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tournament-card .t-date {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tournament-card .t-title {
+  margin-top: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.tournament-card .t-format {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tournament-card .t-bottom {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.tournament-card .t-prize-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tournament-card .t-prize {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tournament-card .t-join {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tournament-card .t-join:hover {
+  background: var(--accent);
+}
+
+/* TOP GAMERS — Burak'dagi ActiveUsers o'rnida, ixcham */
+.leaderboard {
+  margin-top: 40px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+
+.leaderboard .lb-title {
+  font-weight: 600;
+}
+
+.leaderboard .lb-title svg {
+  color: var(--accent);
+}
+
+.leaderboard .lb-list {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.leaderboard .lb-item {
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.leaderboard .lb-rank {
+  width: 22px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.leaderboard .lb-nick {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.leaderboard .lb-points {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .comment-card {
+    flex-basis: 100%;
+  }
+
+  .tournament-grid,
+  .leaderboard .lb-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .home-section {
+    padding-top: 52px;
+  }
+
+  .home-section .category-title {
+    font-size: 26px;
+  }
+
+  .guide-card {
+    height: 300px;
+    padding: 26px;
+  }
+
+  .guide-card .guide-title {
+    font-size: 22px;
+  }
+
+  .tournament-grid,
+  .leaderboard .lb-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

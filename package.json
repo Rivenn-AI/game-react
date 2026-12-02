@@ -1,0 +1,38 @@
+{
+  "name": "gamestore-react",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GameStore - React frontend (Gaming PCs, Laptops & Gear)",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/icons-material": "7.3.11",
+    "@mui/lab": "7.0.1-beta.25",
+    "@mui/material": "7.3.11",
+    "@reduxjs/toolkit": "2.16.0",
+    "axios": "1.21.1",
+    "dayjs": "1.11.23",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "react-redux": "9.3.1",
+    "react-router-dom": "7.18.7",
+    "sweetalert2": "11.26.26",
+    "swiper": "11.2.10"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@vitejs/plugin-react": "5.2.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

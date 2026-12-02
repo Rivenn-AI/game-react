@@ -1,0 +1,179 @@
+/* =========================================================
+   HELP PAGE — Burak'dagi kabi TabContext + Tabs + TabPanel
+   ========================================================= */
+
+.help-page {
+  width: 100%;
+  padding: 48px 0 80px;
+  background: var(--white);
+}
+
+.help-page .help-nav-frame {
+  border-bottom: 1px solid var(--line);
+}
+
+.help-page .table_list .MuiTab-root {
+  min-width: 0;
+  padding: 12px 20px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.help-page .table_list .MuiTab-root.Mui-selected {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.help-page .table_list .MuiTabs-indicator {
+  height: 3px;
+  border-radius: 3px;
+  background-color: var(--accent);
+}
+
+.help-page .help-main-content {
+  min-height: 480px;
+}
+
+.help-page .help-main-content .MuiTabPanel-root {
+  padding: 28px 0 0;
+}
+
+/* TERMS */
+.help-page .terms-card {
+  max-width: 880px;
+}
+
+.help-page .terms-row {
+  margin: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.help-page .terms-row:last-child {
+  border-bottom: none;
+}
+
+/* FAQ */
+.help-page .faq-card {
+  max-width: 880px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.help-page .faq-accordion.MuiAccordion-root {
+  background: transparent;
+  box-shadow: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.help-page .faq-accordion.MuiAccordion-root:last-child {
+  border-bottom: none;
+}
+
+.help-page .faq-accordion.MuiAccordion-root::before {
+  display: none;
+}
+
+.help-page .faq-accordion .MuiAccordionSummary-root {
+  min-height: 64px;
+  padding: 0 24px;
+}
+
+.help-page .faq-question {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.help-page .faq-accordion .MuiAccordionDetails-root {
+  padding: 0 24px 22px;
+}
+
+.help-page .faq-answer {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* CONTACT */
+.help-page .contact-card {
+  max-width: 720px;
+  padding: 40px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-offset);
+}
+
+.help-page .contact-head {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.help-page .contact-sub {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.help-page .contact-form {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.help-page .contact-form label {
+  margin: 18px 0 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.help-page .contact-form label:first-child {
+  margin-top: 0;
+}
+
+.help-page .contact-form input,
+.help-page .contact-form textarea {
+  width: 100%;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.help-page .contact-form input {
+  height: 52px;
+}
+
+.help-page .contact-form textarea {
+  height: 140px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.help-page .contact-form input:focus,
+.help-page .contact-form textarea:focus {
+  border-color: var(--ink);
+}
+
+.help-page .contact-actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.help-page .contact-actions .send-btn.MuiButton-root {
+  height: 46px;
+  padding: 0 32px;
+  border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+  .help-page .contact-card {
+    padding: 24px;
+  }
+}

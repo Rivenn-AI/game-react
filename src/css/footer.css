@@ -1,0 +1,142 @@
+/* =========================================================
+   FOOTER — Burak'dagi qora footer, aksent oltin o'rniga pushti
+   ========================================================= */
+
+.footer {
+  width: 100%;
+  margin-top: 40px;
+  padding: 80px 0 32px;
+  background: var(--ink);
+  color: #c5c8c9;
+}
+
+.footer .brand-logo {
+  color: var(--white);
+}
+
+.footer .footer-top {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.footer .footer-about {
+  max-width: 360px;
+}
+
+.foot-desc-txt {
+  margin-top: 22px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #a6a6ad;
+}
+
+.sns-context {
+  margin-top: 20px;
+  display: flex;
+  gap: 14px;
+}
+
+.sns-context img {
+  width: 22px;
+  height: 22px;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.footer .footer-columns {
+  display: flex;
+  flex-direction: row;
+  gap: 96px;
+}
+
+.foot-category-title {
+  display: inline-block;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* Burak'dagi hover chiziq effekti */
+.foot-category-title:after {
+  display: block;
+  content: "";
+  border-bottom: solid 2px var(--accent);
+  transform: scaleX(0);
+  transition: transform 250ms ease-in-out;
+  transform-origin: 0% 50%;
+}
+
+.foot-category-title:hover:after {
+  transform: scaleX(1);
+}
+
+.foot-category-link {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.foot-category-link a {
+  color: #a6a6ad;
+  text-decoration: none;
+}
+
+.foot-category-link a:hover {
+  color: var(--white);
+}
+
+.find-us {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.find-us span {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.find-us div {
+  color: #a6a6ad;
+}
+
+/* Wireframe'dagi "TERMS AND CONDITION" */
+.footer-terms {
+  margin-top: 64px;
+  padding: 28px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.footer-terms a {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.footer-terms a:hover {
+  color: var(--accent);
+}
+
+.copyright-txt {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: #77777f;
+}
+
+@media (max-width: 820px) {
+  .footer .footer-top,
+  .footer .footer-columns {
+    flex-direction: column;
+    gap: 36px;
+  }
+}

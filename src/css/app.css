@@ -1,0 +1,158 @@
+/* =========================================================
+   SHARED — bir nechta sahifada ishlatiladigan klasslar
+   ========================================================= */
+
+.page-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page-title {
+  margin: 4px 0 28px;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.page-title .count {
+  margin-left: 8px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.page-loading {
+  min-height: 60vh;
+}
+
+/* Kartalar to'ri — Burak'dagi 4 ta karta qatori, endi moslashuvchan */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.no-data {
+  width: 100%;
+  min-height: 240px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.no-data a {
+  color: var(--accent);
+}
+
+/* Bo'sh holat — wishlist, compare */
+.empty-state {
+  margin: 40px auto 0;
+  max-width: 420px;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.empty-state > svg {
+  font-size: 44px;
+  color: var(--accent);
+}
+
+.empty-state h3 {
+  margin: 14px 0 4px;
+  font-size: 20px;
+}
+
+.empty-state p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+/* Brend belgisi — namuna kartadagi pushti "GravaStar" */
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Dumaloq oq tugma — yurakcha, taqqoslash */
+.round-btn.MuiIconButton-root {
+  width: 44px;
+  height: 44px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition: all 0.2s ease;
+}
+
+.round-btn.MuiIconButton-root:hover {
+  background: var(--white);
+  border-color: var(--ink);
+}
+
+.round-btn.liked.MuiIconButton-root,
+.round-btn.active.MuiIconButton-root {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Dropdown (savat, xabarlar, avatar menyu) */
+.dropdown-paper.MuiPaper-root {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(20, 20, 20, 0.08);
+}
+
+.dropdown-paper .logout-item {
+  color: var(--accent);
+}
+
+/* Swiper umumiy ranglari */
+.swiper-pagination-bullet-active {
+  background: var(--accent) !important;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: var(--ink) !important;
+}

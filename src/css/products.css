@@ -1,0 +1,561 @@
+/* =========================================================
+   PRODUCTS PAGE — Burak tuzilishi: top-text + search-box,
+   chapda kategoriyalar, o'ngda mahsulotlar, pastda pagination
+   ========================================================= */
+
+.products-page {
+  width: 100%;
+  background: var(--white);
+}
+
+.products-page .products {
+  padding: 48px 0 40px;
+}
+
+.products-page .top-text {
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.products-page .top-text .title {
+  margin-top: 4px;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Burak'dagi pill qidiruv */
+.products-page .search-box {
+  position: relative;
+  width: 420px;
+  max-width: 100%;
+  height: 50px;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 5px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+}
+
+.products-page .search-box:focus-within {
+  border-color: var(--ink);
+}
+
+.products-page .search-icon {
+  color: var(--muted);
+}
+
+.products-page .search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.products-page .clear-search-btn {
+  margin-right: 6px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.products-page .search-btn.MuiButton-root {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+}
+
+.products-page .list-category-section {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+/* CHAP: filtrlar */
+.products-page .product-category {
+  position: sticky;
+  top: 100px;
+  width: 210px;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.products-page .filter-title {
+  margin: 18px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.products-page .filter-title:first-child {
+  margin-top: 0;
+}
+
+.products-page .filter-btn {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  font-size: 15px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.products-page .filter-btn:hover {
+  background: var(--soft);
+}
+
+.products-page .filter-btn.active {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* O'NG */
+.products-page .product-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.products-page .dishes-filter-box {
+  margin-bottom: 20px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.products-page .sort-label {
+  margin-right: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.products-page .order {
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.products-page .order.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.products-page .product-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.products-page .pagination-section {
+  margin: 48px 0 20px;
+  align-items: center;
+}
+
+/* =========================================================
+   CHOSEN PRODUCT
+   ========================================================= */
+
+.chosen-product {
+  padding: 32px 0 40px;
+}
+
+.chosen-product .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.chosen-product .back-link:hover {
+  color: var(--ink);
+}
+
+.chosen-product .product-container {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: row;
+  gap: 56px;
+}
+
+.chosen-product .chosen-product-slider {
+  width: 50%;
+  min-width: 0;
+}
+
+.chosen-product .swiper-area {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.chosen-product .swiper-area .swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.chosen-product .slider-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.chosen-product .thumbs-area {
+  margin-top: 12px;
+  width: 100%;
+}
+
+.chosen-product .thumbs-area .swiper-slide {
+  aspect-ratio: 1 / 1;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.chosen-product .thumbs-area .swiper-slide-thumb-active {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.chosen-product .thumbs-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.chosen-product .chosen-product-info {
+  width: 50%;
+  min-width: 0;
+}
+
+.chosen-product .collection-chip {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 13px;
+}
+
+.chosen-product .product-name {
+  margin: 18px 0 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.chosen-product .rating-box {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chosen-product .rating-box .MuiRating-root {
+  color: var(--accent);
+}
+
+.chosen-product .rating-count,
+.chosen-product .product-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.chosen-product .product-desc {
+  margin: 22px 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  white-space: pre-line;
+}
+
+.chosen-product .product-price-row {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.chosen-product .price-label {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.chosen-product .product-price {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.chosen-product .stock {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e9f7ef;
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.chosen-product .stock.out {
+  background: var(--soft);
+  color: var(--muted);
+}
+
+.chosen-product .button-box {
+  margin-top: 24px;
+}
+
+.chosen-product .button-box .MuiButton-root {
+  flex: 1;
+  height: 52px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.chosen-product .button-box .round-btn.MuiIconButton-root {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+}
+
+.chosen-product .perks {
+  margin-top: 24px;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.chosen-product .perks svg {
+  color: var(--muted);
+}
+
+/* REVIEWS */
+.reviews-section {
+  margin-top: 72px;
+}
+
+.reviews-title {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.reviews-title span {
+  margin-left: 6px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.reviews-layout {
+  margin-top: 24px;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.review-form {
+  position: sticky;
+  top: 100px;
+  width: 360px;
+  flex-shrink: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-offset);
+}
+
+.review-form-title {
+  font-weight: 600;
+}
+
+.review-form .MuiRating-root {
+  color: var(--accent);
+}
+
+.review-form textarea {
+  height: 120px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.review-form textarea:focus {
+  border-color: var(--ink);
+}
+
+.review-form .MuiButton-root {
+  height: 44px;
+  border-radius: 12px;
+}
+
+.review-login-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.review-list {
+  flex: 1;
+  min-width: 0;
+}
+
+.review-empty {
+  padding: 32px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+.review-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.review-item:first-child {
+  padding-top: 0;
+}
+
+.review-item .MuiRating-root {
+  color: var(--accent);
+}
+
+.review-author {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.review-author .you-badge {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.review-date {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.review-comment {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  white-space: pre-line;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .products-page .product-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .products-page .list-category-section {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Telefonda filtrlar gorizontal suriladigan qator bo'ladi */
+  .products-page .product-category {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 6px;
+  }
+
+  .products-page .filter-title {
+    display: none;
+  }
+
+  .products-page .filter-btn {
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .products-page .dishes-filter-box {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .chosen-product .product-container {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .chosen-product .chosen-product-slider,
+  .chosen-product .chosen-product-info {
+    width: 100%;
+  }
+
+  .reviews-layout {
+    flex-direction: column !important;
+  }
+
+  .review-form {
+    position: static;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .products-page .product-wrapper {
+    gap: 14px;
+  }
+
+  .products-page .top-text .title,
+  .chosen-product .product-name {
+    font-size: 26px;
+  }
+}

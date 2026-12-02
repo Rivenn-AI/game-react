@@ -1,0 +1,317 @@
+/* =========================================================
+   ORDER PAGE — Burak tuzilishi: chapda tablar, o'ngda a'zo va karta
+   ========================================================= */
+
+.order-page {
+  width: 100%;
+  background: var(--white);
+}
+
+.order-page .order-container {
+  padding-top: 48px;
+  padding-bottom: 48px;
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+}
+
+.order-page .order-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-page .order-right {
+  width: 340px;
+  flex-shrink: 0;
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Info qutilari — Burak'dagi "offset" soya */
+.order-page .order-info-box {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-offset);
+}
+
+.order-page .member-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.order-page .order-user-avatar.MuiAvatar-root {
+  width: 96px;
+  height: 96px;
+  border-radius: 30px;
+}
+
+.order-page .order-user-name {
+  margin-top: 12px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.order-page .order-user-prof {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.order-page .liner {
+  margin: 18px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.order-page .order-user-address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.order-page .card-box-title {
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.order-page .cards-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-page .card-half-input-frame {
+  display: flex;
+  gap: 8px;
+}
+
+.order-page .cards-input input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.order-page .cards-logos {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.order-page .cards-logos img {
+  width: 40px;
+  height: 26px;
+  object-fit: contain;
+}
+
+/* Tablar — Burak'dagi table_list */
+.order-page .order-nav-frame {
+  border-bottom: 1px solid var(--line);
+}
+
+.order-page .table_list .MuiTab-root {
+  min-width: 0;
+  padding: 12px 18px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.order-page .table_list .MuiTab-root.Mui-selected {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.order-page .table_list .MuiTabs-indicator {
+  height: 3px;
+  border-radius: 3px;
+  background-color: var(--accent);
+}
+
+.order-page .order-main-content .MuiTabPanel-root {
+  padding: 24px 0 0;
+}
+
+/* Buyurtma kartasi */
+.order-page .order-main-box {
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.order-page .order-head {
+  padding: 14px 24px;
+  justify-content: space-between;
+  background: var(--soft);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.order-page .order-box-scroll {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.order-page .orders-name-price {
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.order-page .order-dish-img {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  object-fit: contain;
+  background: var(--white);
+}
+
+.order-page .order-dish-img.empty {
+  background: var(--soft);
+}
+
+.order-page .title-dish {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.order-page .price-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.order-page .price-box p {
+  margin: 0;
+}
+
+.order-page .price-box span {
+  color: var(--muted);
+}
+
+.order-page .price-box .line-total {
+  min-width: 80px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.order-page .total-price-box {
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+
+.order-page .box-total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.order-page .box-total span {
+  color: var(--muted);
+}
+
+.order-page .box-total .grand {
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.order-page .total-price-box .MuiButton-root {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 10px;
+}
+
+.order-page .verify-button.MuiButton-root {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.order-page .status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--soft);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.order-page .status-chip.done {
+  background: #e9f7ef;
+  color: var(--success);
+}
+
+.order-page .orders-empty {
+  padding: 40px 0;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.order-page .orders-empty img {
+  width: 220px;
+  height: 220px;
+  opacity: 0.7;
+}
+
+@media (max-width: 1000px) {
+  .order-page .order-container {
+    flex-direction: column-reverse;
+  }
+
+  .order-page .order-right {
+    width: 100%;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .order-page .orders-name-price {
+    flex-wrap: wrap;
+    padding: 10px 16px;
+  }
+
+  .order-page .price-box {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .order-page .total-price-box,
+  .order-page .order-head {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
