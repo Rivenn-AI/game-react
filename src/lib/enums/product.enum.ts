@@ -23,7 +23,7 @@ export enum ProductBrand {
   OTHER = "OTHER",
 }
 
-/** Enum qiymatlarini ekranda chiroyli ko'rsatish uchun */
+// Readable names of the enum values for the UI
 export const CollectionLabel: Record<ProductCollection, string> = {
   [ProductCollection.GAMING_PC]: "Gaming PCs",
   [ProductCollection.LAPTOP]: "Laptops",

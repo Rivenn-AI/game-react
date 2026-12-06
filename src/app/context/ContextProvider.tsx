@@ -1,45 +1,35 @@
-import React, { ReactNode, useState } from "react";
+import { ReactNode, useState } from "react";
 import { Member } from "../../lib/types/member";
 import { GlobalContext } from "../hooks/useGlobals";
 
-const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [authMember, setAuthMember] = useState<Member | null>(() => {
-    const storedMember = localStorage.getItem("memberData");
+// Reads the saved member from localStorage when the app starts
+const getSavedMember = (): Member | null => {
+  try {
+    const saved = localStorage.getItem("memberData");
+    return saved ? JSON.parse(saved) : null;
+  } catch {
+    localStorage.removeItem("memberData");
+    return null;
+  }
+};
 
-    if (!storedMember) return null;
+const ContextProvider = ({ children }: { children: ReactNode }) => {
+  const [authMember, setAuthMemberState] = useState<Member | null>(
+    getSavedMember,
+  );
+  // Changing this date tells the order lists and notifications to reload
+  const [orderBuilder, setOrderBuilder] = useState<Date>(new Date());
 
-    try {
-      const parsed = JSON.parse(storedMember);
-      return parsed?.member ? parsed.member : parsed;
-    } catch (e) {
-      localStorage.removeItem("memberData");
-      return null;
-    }
-  });
-
-  const setAuthMemberHandler = (member: Member | null) => {
-    const cleanMember = (member as any)?.member
-      ? (member as any).member
-      : member;
-
-    // Yangi obyekt referensi bilan React da darhol qayta render bo'lishini ta'minlaymiz
-    setAuthMember(cleanMember ? { ...cleanMember } : null);
-    if (cleanMember) {
-      localStorage.setItem("memberData", JSON.stringify(cleanMember));
-    } else {
-      localStorage.removeItem("memberData");
-    }
+  // Keeps the logged in member in state and in localStorage
+  const setAuthMember = (member: Member | null) => {
+    setAuthMemberState(member);
+    if (member) localStorage.setItem("memberData", JSON.stringify(member));
+    else localStorage.removeItem("memberData");
   };
 
-  const [orderBuilder, setOrderBuilder] = useState<Date>(new Date());
   return (
     <GlobalContext.Provider
-      value={{
-        authMember,
-        setAuthMember: setAuthMemberHandler,
-        orderBuilder,
-        setOrderBuilder,
-      }}
+      value={{ authMember, setAuthMember, orderBuilder, setOrderBuilder }}
     >
       {children}
     </GlobalContext.Provider>

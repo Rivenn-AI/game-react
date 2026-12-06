@@ -1,20 +1,13 @@
 import { Box, Container, Stack } from "@mui/material";
 import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined";
 import { useSelector } from "react-redux";
-import { createSelector } from "reselect";
 import { retrieveTopUsers } from "./selector";
 import { tournaments } from "../../../lib/data/tournaments";
-import { serverApi } from "../../../lib/config";
-import { Member } from "../../../lib/types/member";
+import { memberImageUrl } from "../../../lib/config";
 import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 
-/** REDUX SLICE & SELECTOR */
-const topUsersRetriever = createSelector(retrieveTopUsers, (topUsers) => ({
-  topUsers,
-}));
-
 export default function Tournaments() {
-  const { topUsers } = useSelector(topUsersRetriever);
+  const topUsers = useSelector(retrieveTopUsers);
 
   return (
     <section className="home-section tournaments-frame">
@@ -57,7 +50,7 @@ export default function Tournaments() {
           ))}
         </Box>
 
-        {/* TOP GAMERS — GET /member/top-users */}
+        {/* Top 4 members by points */}
         {topUsers.length > 0 && (
           <Box className="leaderboard">
             <Stack
@@ -68,19 +61,11 @@ export default function Tournaments() {
             >
               <EmojiEventsOutlinedIcon /> Top gamers
             </Stack>
-            {/* 4 ta tik (bo'yiga uzun) karta: rasm + ism */}
             <Box className="lb-list">
-              {topUsers.slice(0, 4).map((member: Member, index: number) => (
+              {topUsers.slice(0, 4).map((member) => (
                 <Box key={member._id} className="lb-card">
                   <Box className="lb-photo">
-                    <img
-                      src={
-                        member.memberImage
-                          ? `${serverApi}/${member.memberImage}`
-                          : "/icons/default-user.svg"
-                      }
-                      alt={member.memberNick}
-                    />
+                    <img src={memberImageUrl(member)} alt={member.memberNick} />
                   </Box>
                   <Box className="lb-nick">{member.memberNick}</Box>
                   <Box className="lb-points">{member.memberPoints} pts</Box>

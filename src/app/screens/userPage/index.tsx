@@ -9,7 +9,7 @@ import { Navigate } from "react-router-dom";
 import dayjs from "dayjs";
 import { Settings } from "./Settings";
 import { useGlobals } from "../../hooks/useGlobals";
-import { serverApi } from "../../../lib/config";
+import { memberImageUrl } from "../../../lib/config";
 import "../../../css/userPage.css";
 
 export default function UserPage() {
@@ -21,7 +21,6 @@ export default function UserPage() {
     <div className="user-page">
       <Container>
         <Stack className="my-page-frame">
-          {/* CHAP: sozlamalar */}
           <Stack className="my-page-left">
             <Box className="page-eyebrow">Account</Box>
             <Box className="menu-name">Profile settings</Box>
@@ -30,16 +29,11 @@ export default function UserPage() {
             </Box>
           </Stack>
 
-          {/* O'NG: profil kartasi */}
           <Stack className="my-page-right">
             <Box className="order-info-box">
               <Stack alignItems="center">
                 <Avatar
-                  src={
-                    authMember.memberImage
-                      ? `${serverApi}/${authMember.memberImage}`
-                      : "/icons/default-user.svg"
-                  }
+                  src={memberImageUrl(authMember)}
                   alt={authMember.memberNick}
                   className="order-user-avatar"
                 />

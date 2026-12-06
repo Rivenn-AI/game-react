@@ -1,25 +1,10 @@
-import { createSelector } from "reselect";
 import { AppRootState } from "../../../lib/types/screen";
 
-/** Selector — butun global state ichidan aynan kerakli bo'lakni ajratib beradi */
-const selectHomePage = (state: AppRootState) => state.homePage;
+export const retrievePopularProducts = (state: AppRootState) =>
+  state.homePage.popularProducts;
 
-export const retrievePopularProducts = createSelector(
-  selectHomePage,
-  (HomePage) => HomePage.popularProducts,
-);
+export const retrieveNewProducts = (state: AppRootState) =>
+  state.homePage.newProducts;
 
-export const retrieveNewProducts = createSelector(
-  selectHomePage,
-  (HomePage) => HomePage.newProducts,
-);
-
-export const retrieveTopUsers = createSelector(
-  selectHomePage,
-  (HomePage) => HomePage.topUsers,
-);
-
-export const retrieveLatestReviews = createSelector(
-  selectHomePage,
-  (HomePage) => HomePage.latestReviews,
-);
+export const retrieveTopUsers = (state: AppRootState) =>
+  state.homePage.topUsers;

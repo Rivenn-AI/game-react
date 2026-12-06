@@ -3,32 +3,26 @@ import { Product } from "../../lib/types/product";
 import { Messages } from "../../lib/config";
 import { sweetErrorHandling } from "../../lib/sweetAlert";
 
-/** Taqqoslash ro'yxati — useBasket bilan bir xil usul, localStorage "compareData" */
+// Compare list, kept in localStorage like the cart (up to 4 products)
 const useCompare = () => {
-  const compareJson: string | null = localStorage.getItem("compareData");
-  const currentCompare = compareJson ? JSON.parse(compareJson) : [];
-  const [compareItems, setCompareItems] = useState<Product[]>(currentCompare);
+  const compareJson = localStorage.getItem("compareData");
+  const [compareItems, setCompareItems] = useState<Product[]>(
+    compareJson ? JSON.parse(compareJson) : [],
+  );
+
+  const saveCompare = (items: Product[]) => {
+    setCompareItems(items);
+    localStorage.setItem("compareData", JSON.stringify(items));
+  };
 
   const onCompareToggle = (input: Product) => {
-    // Ro'yxatda bormi?
-    const exist = compareItems.find((item: Product) => item._id === input._id);
-
+    const exist = compareItems.some((item) => item._id === input._id);
     if (exist) {
-      // bor bo'lsa -> olib tashlaymiz
-      const compareUpdate = compareItems.filter(
-        (item: Product) => item._id !== input._id,
-      );
-      setCompareItems(compareUpdate);
-      localStorage.setItem("compareData", JSON.stringify(compareUpdate));
+      saveCompare(compareItems.filter((item) => item._id !== input._id));
+    } else if (compareItems.length >= 4) {
+      sweetErrorHandling(new Error(Messages.error6));
     } else {
-      // yo'q bo'lsa -> qo'shamiz (ko'pi bilan 4 ta)
-      if (compareItems.length >= 4) {
-        sweetErrorHandling(new Error(Messages.error6)).then();
-        return;
-      }
-      const compareUpdate = [...compareItems, { ...input }];
-      setCompareItems(compareUpdate);
-      localStorage.setItem("compareData", JSON.stringify(compareUpdate));
+      saveCompare([...compareItems, { ...input }]);
     }
   };
 
@@ -37,11 +31,7 @@ const useCompare = () => {
     localStorage.removeItem("compareData");
   };
 
-  return {
-    compareItems,
-    onCompareToggle,
-    onCompareDeleteAll,
-  };
+  return { compareItems, onCompareToggle, onCompareDeleteAll };
 };
 
 export default useCompare;

@@ -4,39 +4,27 @@ import BalanceIcon from "@mui/icons-material/Balance";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import { useNavigate } from "react-router-dom";
 import { Product } from "../../../lib/types/product";
-import { CartItem } from "../../../lib/types/search";
+import { ProductActions } from "../../../lib/types/cart";
 import { BrandLabel, CollectionLabel } from "../../../lib/enums/product.enum";
-import { serverApi } from "../../../lib/config";
+import { imageUrl, toCartItem } from "../../../lib/config";
 import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 import "../../../css/compare.css";
 
-interface ComparePageProps {
-  onAdd: (item: CartItem) => void;
-  compareItems: Product[];
-  onCompareToggle: (item: Product) => void;
+interface ComparePageProps extends ProductActions {
   onCompareDeleteAll: () => void;
 }
 
-/** Taqqoslash — faqat frontend (localStorage "compareData"), backend API kerak emas */
+// Compare works only on the frontend (localStorage "compareData")
 export default function ComparePage(props: ComparePageProps) {
   const { onAdd, compareItems, onCompareToggle, onCompareDeleteAll } = props;
   const navigate = useNavigate();
 
-  // Eng arzon narxni ajratib ko'rsatamiz
-  const minPrice = Math.min(
-    ...compareItems.map((item: Product) => item.productPrice),
-  );
+  // The cheapest price is highlighted
+  const minPrice = Math.min(...compareItems.map((item) => item.productPrice));
 
-  /** HANDLERS */
   const addToCartHandler = (product: Product) => {
-    onAdd({
-      _id: product._id,
-      quantity: 1,
-      name: product.productName,
-      price: product.productPrice,
-      image: product.productImages[0],
-    });
-    sweetTopSmallSuccessAlert("Added to cart", 900).then();
+    onAdd(toCartItem(product));
+    sweetTopSmallSuccessAlert("Added to cart", 900);
   };
 
   return (
@@ -75,7 +63,7 @@ export default function ComparePage(props: ComparePageProps) {
               <thead>
                 <tr>
                   <th />
-                  {compareItems.map((product: Product) => (
+                  {compareItems.map((product) => (
                     <th key={product._id}>
                       <Box className="compare-head">
                         <IconButton
@@ -87,7 +75,7 @@ export default function ComparePage(props: ComparePageProps) {
                           <CloseIcon fontSize="small" />
                         </IconButton>
                         <img
-                          src={`${serverApi}/${product.productImages[0]}`}
+                          src={imageUrl(product.productImages[0])}
                           alt={product.productName}
                           onClick={() => navigate(`/products/${product._id}`)}
                         />
@@ -104,7 +92,7 @@ export default function ComparePage(props: ComparePageProps) {
               <tbody>
                 <tr>
                   <td className="row-label">Price</td>
-                  {compareItems.map((product: Product) => (
+                  {compareItems.map((product) => (
                     <td
                       key={product._id}
                       className={
@@ -120,13 +108,13 @@ export default function ComparePage(props: ComparePageProps) {
                 </tr>
                 <tr>
                   <td className="row-label">Brand</td>
-                  {compareItems.map((product: Product) => (
+                  {compareItems.map((product) => (
                     <td key={product._id}>{BrandLabel[product.productBrand]}</td>
                   ))}
                 </tr>
                 <tr>
                   <td className="row-label">Category</td>
-                  {compareItems.map((product: Product) => (
+                  {compareItems.map((product) => (
                     <td key={product._id}>
                       {CollectionLabel[product.productCollection]}
                     </td>
@@ -134,7 +122,7 @@ export default function ComparePage(props: ComparePageProps) {
                 </tr>
                 <tr>
                   <td className="row-label">In stock</td>
-                  {compareItems.map((product: Product) => (
+                  {compareItems.map((product) => (
                     <td key={product._id}>
                       {product.productLeftCount > 0
                         ? `${product.productLeftCount} pcs`
@@ -144,21 +132,21 @@ export default function ComparePage(props: ComparePageProps) {
                 </tr>
                 <tr>
                   <td className="row-label">Views</td>
-                  {compareItems.map((product: Product) => (
+                  {compareItems.map((product) => (
                     <td key={product._id}>{product.productViews}</td>
                   ))}
                 </tr>
                 <tr>
                   <td className="row-label">Description</td>
-                  {compareItems.map((product: Product) => (
+                  {compareItems.map((product) => (
                     <td key={product._id}>
-                      {product.productDesc ? product.productDesc : "—"}
+                      {product.productDesc || "—"}
                     </td>
                   ))}
                 </tr>
                 <tr>
                   <td />
-                  {compareItems.map((product: Product) => (
+                  {compareItems.map((product) => (
                     <td key={product._id}>
                       <Button
                         variant="contained"

@@ -5,11 +5,9 @@ import Pagination from "@mui/material/Pagination";
 import PaginationItem from "@mui/material/PaginationItem";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { createSelector } from "reselect";
 import { useDispatch, useSelector } from "react-redux";
-import { Dispatch } from "@reduxjs/toolkit";
 import { useSearchParams } from "react-router-dom";
-import { Product, ProductInquiry } from "../../../lib/types/product";
+import { ProductInquiry } from "../../../lib/types/product";
 import { setProducts } from "./slice";
 import { retrieveProducts } from "./selector";
 import ProductService from "../../services/ProductService";
@@ -19,32 +17,20 @@ import {
   ProductBrand,
   ProductCollection,
 } from "../../../lib/enums/product.enum";
-import { CartItem } from "../../../lib/types/search";
+import { ProductActions } from "../../../lib/types/cart";
 import ProductCard from "../../components/productCard";
 
-/** REDUX SLICE & SELECTOR */
-/// actionDispatch — Redux ma'lumotlarini yangilash
-const actionDispatch = (dispatch: Dispatch) => ({
-  setProducts: (data: Product[]) => dispatch(setProducts(data)),
-});
+const sortOptions = [
+  { order: "createdAt", label: "New" },
+  { order: "productPrice", label: "Price" },
+  { order: "productViews", label: "Popular" },
+];
 
-/// productsRetriever — Redux'dan ma'lumot olish
-const productsRetriever = createSelector(retrieveProducts, (products) => ({
-  products,
-}));
+export default function Products(props: ProductActions) {
+  const dispatch = useDispatch();
+  const products = useSelector(retrieveProducts);
 
-interface ProductsProps {
-  onAdd: (item: CartItem) => void;
-  compareItems: Product[];
-  onCompareToggle: (item: Product) => void;
-}
-
-export default function Products(props: ProductsProps) {
-  const { onAdd, compareItems, onCompareToggle } = props;
-  const { setProducts } = actionDispatch(useDispatch()); /// Redux'ga ma'lumot yuborish
-  const { products } = useSelector(productsRetriever); /// Redux store'dan ma'lumot olish
-
-  // Bosh sahifadagi havolalar (?order=..., ?collection=...) birinchi ochilishda o'qiladi
+  // Links from the home page (?order=..., ?collection=...) set the first filters
   const [searchParams] = useSearchParams();
   const [productSearch, setProductSearch] = useState<ProductInquiry>({
     page: 1,
@@ -58,66 +44,36 @@ export default function Products(props: ProductsProps) {
 
   const [searchText, setSearchText] = useState<string>("");
 
-  ///////////////////////////////////////// CALL
+  // Load the products again every time a filter changes
   useEffect(() => {
-    // productSearch o'zgarganda backend'dan qayta olib kelamiz
-    const product = new ProductService();
-    product
+    new ProductService()
       .getProducts(productSearch)
-      .then((data) => setProducts(data))
+      .then((data) => dispatch(setProducts(data)))
       .catch((err) => console.log(err));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [productSearch]); /// dependency array: productSearch o'zgarganda qayta ishlaydi
+  }, [productSearch]);
 
-  // Qidiruv maydoni tozalansa — qidiruvsiz natijalarga qaytamiz
+  // A new filter always starts again from page 1
+  const updateSearch = (changes: Partial<ProductInquiry>) => {
+    setProductSearch({ ...productSearch, page: 1, ...changes });
+  };
+
+  // When the search box is cleared, show the results without search again
   useEffect(() => {
-    if (searchText === "") {
-      productSearch.search = "";
-      setProductSearch({ ...productSearch }); /// spread operator
-    }
+    if (searchText === "") setProductSearch({ ...productSearch, search: "" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchText]);
 
-  /** HANDLERS */
-  /// Kategoriya bo'yicha
-  const searchCollectionHandler = (collection?: ProductCollection) => {
-    productSearch.page = 1;
-    productSearch.productCollection = collection;
-    setProductSearch({ ...productSearch });
-  };
+  const searchProductHandler = () => updateSearch({ search: searchText });
 
-  /// Brend bo'yicha
-  const searchBrandHandler = (brand?: ProductBrand) => {
-    productSearch.page = 1;
-    productSearch.productBrand = brand;
-    setProductSearch({ ...productSearch });
-  };
-
-  /// Tartiblash
-  const searchOrderHandler = (order: string) => {
-    productSearch.page = 1;
-    productSearch.order = order;
-    setProductSearch({ ...productSearch });
-  };
-
-  /// Qidiruv tugmasi bosilganda
-  const searchProductHandler = () => {
-    productSearch.page = 1;
-    productSearch.search = searchText;
-    setProductSearch({ ...productSearch });
-  };
-
-  /// Sahifalar orasida o'tish
-  const paginationHandler = (e: ChangeEvent<any>, value: number) => {
-    productSearch.page = value;
-    setProductSearch({ ...productSearch });
+  const paginationHandler = (e: ChangeEvent<unknown>, page: number) => {
+    setProductSearch({ ...productSearch, page: page });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <div className="products">
       <Container>
-        {/* TOP: sarlavha + qidiruv */}
         <Stack className="top-text">
           <Box>
             <Box className="page-eyebrow">Shop</Box>
@@ -161,7 +117,6 @@ export default function Products(props: ProductsProps) {
         </Stack>
 
         <Stack className="list-category-section">
-          {/* CHAP: filtrlar */}
           <Stack className="product-category">
             <Box className="filter-title">Category</Box>
             <button
@@ -170,12 +125,12 @@ export default function Products(props: ProductsProps) {
                   ? "filter-btn active"
                   : "filter-btn"
               }
-              onClick={() => searchCollectionHandler(undefined)}
+              onClick={() => updateSearch({ productCollection: undefined })}
             >
               All
             </button>
             {Object.values(ProductCollection).map(
-              (collection: ProductCollection) => (
+              (collection) => (
                 <button
                   key={collection}
                   className={
@@ -183,7 +138,7 @@ export default function Products(props: ProductsProps) {
                       ? "filter-btn active"
                       : "filter-btn"
                   }
-                  onClick={() => searchCollectionHandler(collection)}
+                  onClick={() => updateSearch({ productCollection: collection })}
                 >
                   {CollectionLabel[collection]}
                 </button>
@@ -195,11 +150,11 @@ export default function Products(props: ProductsProps) {
               className={
                 !productSearch.productBrand ? "filter-btn active" : "filter-btn"
               }
-              onClick={() => searchBrandHandler(undefined)}
+              onClick={() => updateSearch({ productBrand: undefined })}
             >
               All brands
             </button>
-            {Object.values(ProductBrand).map((brand: ProductBrand) => (
+            {Object.values(ProductBrand).map((brand) => (
               <button
                 key={brand}
                 className={
@@ -207,57 +162,35 @@ export default function Products(props: ProductsProps) {
                     ? "filter-btn active"
                     : "filter-btn"
                 }
-                onClick={() => searchBrandHandler(brand)}
+                onClick={() => updateSearch({ productBrand: brand })}
               >
                 {BrandLabel[brand]}
               </button>
             ))}
           </Stack>
 
-          {/* O'NG: tartiblash + mahsulotlar */}
           <Stack className="product-main">
             <Stack className="dishes-filter-box">
               <span className="sort-label">Sort by</span>
-              <button
-                className={
-                  productSearch.order === "createdAt" ? "order active" : "order"
-                }
-                onClick={() => searchOrderHandler("createdAt")}
-              >
-                New
-              </button>
-              <button
-                className={
-                  productSearch.order === "productPrice"
-                    ? "order active"
-                    : "order"
-                }
-                onClick={() => searchOrderHandler("productPrice")}
-              >
-                Price
-              </button>
-              <button
-                className={
-                  productSearch.order === "productViews"
-                    ? "order active"
-                    : "order"
-                }
-                onClick={() => searchOrderHandler("productViews")}
-              >
-                Popular
-              </button>
+              {sortOptions.map((option) => (
+                <button
+                  key={option.order}
+                  className={
+                    productSearch.order === option.order
+                      ? "order active"
+                      : "order"
+                  }
+                  onClick={() => updateSearch({ order: option.order })}
+                >
+                  {option.label}
+                </button>
+              ))}
             </Stack>
 
             {products.length !== 0 ? (
               <Box className="product-wrapper">
-                {products.map((product: Product) => (
-                  <ProductCard
-                    key={product._id}
-                    product={product}
-                    onAdd={onAdd}
-                    compareItems={compareItems}
-                    onCompareToggle={onCompareToggle}
-                  />
+                {products.map((product) => (
+                  <ProductCard key={product._id} product={product} {...props} />
                 ))}
               </Box>
             ) : (

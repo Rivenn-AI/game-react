@@ -1,5 +1,3 @@
-/** REACT APP STATE */
-
 import { Member } from "./member";
 import { Order } from "./order";
 import { Product } from "./product";
@@ -18,7 +16,6 @@ export interface HomePageState {
   popularProducts: Product[];
   newProducts: Product[];
   topUsers: Member[];
-  latestReviews: Review[];
 }
 
 /** PRODUCTS PAGE */

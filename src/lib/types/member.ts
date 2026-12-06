@@ -38,5 +38,5 @@ export interface MemberUpdateInput {
   memberPassword?: string;
   memberAddress?: string;
   memberDesc?: string;
-  memberImage?: any; // eski rasm yo'li (string) yoki yangi tanlangan File
+  memberImage?: string | File; // old image path or a newly chosen file
 }

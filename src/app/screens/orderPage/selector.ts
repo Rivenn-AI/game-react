@@ -1,24 +1,13 @@
-import { createSelector } from "reselect";
 import { AppRootState } from "../../../lib/types/screen";
 
-const selectOrdersPage = (state: AppRootState) => state.ordersPage;
+export const retrievePausedOrders = (state: AppRootState) =>
+  state.ordersPage.pausedOrders;
 
-export const retrievePausedOrders = createSelector(
-  selectOrdersPage,
-  (OrdersPage) => OrdersPage.pausedOrders,
-);
+export const retrieveProcessOrders = (state: AppRootState) =>
+  state.ordersPage.processOrders;
 
-export const retrieveProcessOrders = createSelector(
-  selectOrdersPage,
-  (OrdersPage) => OrdersPage.processOrders,
-);
+export const retrieveShippedOrders = (state: AppRootState) =>
+  state.ordersPage.shippedOrders;
 
-export const retrieveShippedOrders = createSelector(
-  selectOrdersPage,
-  (OrdersPage) => OrdersPage.shippedOrders,
-);
-
-export const retrieveFinishedOrders = createSelector(
-  selectOrdersPage,
-  (OrdersPage) => OrdersPage.finishedOrders,
-);
+export const retrieveFinishedOrders = (state: AppRootState) =>
+  state.ordersPage.finishedOrders;

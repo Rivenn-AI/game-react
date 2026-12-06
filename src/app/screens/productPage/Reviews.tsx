@@ -1,53 +1,27 @@
 import { useState } from "react";
 import { Avatar, Box, Button, IconButton, Rating, Stack } from "@mui/material";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
-import { createSelector } from "reselect";
 import { useDispatch, useSelector } from "react-redux";
-import { Dispatch } from "@reduxjs/toolkit";
 import dayjs from "dayjs";
 import { retrieveReviews } from "./selector";
 import { setReviews } from "./slice";
-import { Review, ReviewInput } from "../../../lib/types/review";
-import { T } from "../../../lib/types/common";
+import { ReviewInput } from "../../../lib/types/review";
 import ReviewService from "../../services/ReviewService";
 import { useGlobals } from "../../hooks/useGlobals";
-import { Messages, serverApi } from "../../../lib/config";
+import { Messages, imageUrl } from "../../../lib/config";
 import {
   sweetConfirm,
   sweetErrorHandling,
   sweetTopSmallSuccessAlert,
 } from "../../../lib/sweetAlert";
 
-/** REDUX SLICE & SELECTOR */
-const actionDispatch = (dispatch: Dispatch) => ({
-  setReviews: (data: Review[]) => dispatch(setReviews(data)),
-});
-
-const reviewsRetriever = createSelector(retrieveReviews, (reviews) => ({
-  reviews,
-}));
-
-interface ReviewsProps {
-  productId: string;
-}
-
-/** Sharhlar (comment): ro'yxat, yozish va o'z sharhini o'chirish */
-export default function Reviews(props: ReviewsProps) {
-  const { productId } = props;
-  const { setReviews } = actionDispatch(useDispatch());
-  const { reviews } = useSelector(reviewsRetriever);
+// Reviews of a product: the list, a form to write one and deleting your own
+export default function Reviews({ productId }: { productId: string }) {
+  const dispatch = useDispatch();
+  const reviews = useSelector(retrieveReviews);
   const { authMember } = useGlobals();
   const [rating, setRating] = useState<number | null>(5);
   const [comment, setComment] = useState<string>("");
-
-  /** HANDLERS */
-  const ratingHandler = (e: T, value: number | null) => {
-    setRating(value);
-  };
-
-  const commentHandler = (e: T) => {
-    setComment(e.target.value);
-  };
 
   const submitReviewHandler = async () => {
     try {
@@ -63,15 +37,14 @@ export default function Reviews(props: ReviewsProps) {
       const review = new ReviewService();
       await review.createReview(input);
 
-      // Ro'yxatni qayta olib, Redux'ga yozamiz
       const data = await review.getProductReviews(productId);
-      setReviews(data);
+      dispatch(setReviews(data));
       setComment("");
       setRating(5);
-      sweetTopSmallSuccessAlert("Thanks for your review!", 1200).then();
+      sweetTopSmallSuccessAlert("Thanks for your review!", 1200);
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err).then();
+      sweetErrorHandling(err);
     }
   };
 
@@ -83,11 +56,11 @@ export default function Reviews(props: ReviewsProps) {
         await review.deleteReview(reviewId);
 
         const data = await review.getProductReviews(productId);
-        setReviews(data);
+        dispatch(setReviews(data));
       }
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err).then();
+      sweetErrorHandling(err);
     }
   };
 
@@ -98,17 +71,20 @@ export default function Reviews(props: ReviewsProps) {
       </Box>
 
       <Stack className="reviews-layout">
-        {/* Sharh yozish */}
         <Box className="review-form">
           <Box className="review-form-title">Write a review</Box>
           {authMember ? (
             <>
-              <Rating value={rating} onChange={ratingHandler} size="large" />
+              <Rating
+                value={rating}
+                onChange={(_, value) => setRating(value)}
+                size="large"
+              />
               <textarea
                 placeholder="What did you like or dislike?"
                 value={comment}
                 maxLength={1000}
-                onChange={commentHandler}
+                onChange={(e) => setComment(e.target.value)}
               />
               <Button variant="contained" onClick={submitReviewHandler}>
                 Submit
@@ -119,23 +95,18 @@ export default function Reviews(props: ReviewsProps) {
           )}
         </Box>
 
-        {/* Ro'yxat */}
         <Stack className="review-list">
-          {reviews.length === 0 ? (
+          {reviews.length === 0 && (
             <Box className="review-empty">Be the first to review this product.</Box>
-          ) : null}
-          {reviews.map((review: Review) => {
+          )}
+          {reviews.map((review) => {
             const author = review.memberData;
             const isMine = !!authMember && review.memberId === authMember._id;
             return (
               <Box key={review._id} className="review-item">
                 <Stack direction="row" alignItems="center" gap={1.25}>
                   <Avatar
-                    src={
-                      author?.memberImage
-                        ? `${serverApi}/${author.memberImage}`
-                        : undefined
-                    }
+                    src={author?.memberImage ? imageUrl(author.memberImage) : undefined}
                     alt={author?.memberNick}
                     sx={{ width: 40, height: 40 }}
                   >

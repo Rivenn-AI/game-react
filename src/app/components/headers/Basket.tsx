@@ -1,14 +1,11 @@
-import React from "react";
-import { Box, Button, Stack } from "@mui/material";
-import IconButton from "@mui/material/IconButton";
-import Badge from "@mui/material/Badge";
-import Menu from "@mui/material/Menu";
+import { useState } from "react";
+import { Badge, Box, Button, IconButton, Menu, Stack } from "@mui/material";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import CloseIcon from "@mui/icons-material/Close";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import { useNavigate } from "react-router-dom";
-import { CartItem } from "../../../lib/types/search";
-import { serverApi } from "../../../lib/config";
+import { CartItem } from "../../../lib/types/cart";
+import { imageUrl } from "../../../lib/config";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
@@ -29,42 +26,31 @@ export default function Basket(props: BasketProps) {
   const navigate = useNavigate();
 
   const itemsPrice = cartItems.reduce(
-    (a: number, c: CartItem) => a + c.quantity * c.price,
-    0,
-  ); // Savatdagi mahsulotlar narxi
-  const shippingCost: number = itemsPrice < 100 ? 5 : 0; // backend'dagi qoida bilan bir xil
-  const totalPrice = itemsPrice + shippingCost;
-  const itemsCount = cartItems.reduce(
-    (a: number, c: CartItem) => a + c.quantity,
+    (sum, item) => sum + item.quantity * item.price,
     0,
   );
+  const shippingCost = itemsPrice < 100 ? 5 : 0; // same rule as the backend
+  const totalPrice = itemsPrice + shippingCost;
+  const itemsCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
-  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
-
-  /** HANDLERS **/
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    setAnchorEl(e.currentTarget);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
+  const handleClose = () => setAnchorEl(null);
 
   const proceedOrderHandler = async () => {
     try {
       handleClose();
       if (!authMember) {
-        setLoginOpen(true); // login bo'lmagan bo'lsa — login oynasi ochiladi
+        setLoginOpen(true);
         return;
       }
-      const order = new OrderService();
-      await order.createOrder(cartItems);
+      await new OrderService().createOrder(cartItems);
       onDeleteAll();
       setOrderBuilder(new Date());
       navigate("/orders");
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err).then();
+      sweetErrorHandling(err);
     }
   };
 
@@ -75,7 +61,7 @@ export default function Basket(props: BasketProps) {
         aria-label="cart"
         aria-haspopup="true"
         aria-expanded={open ? "true" : undefined}
-        onClick={handleClick}
+        onClick={(e) => setAnchorEl(e.currentTarget)}
       >
         <Badge badgeContent={itemsCount} color="secondary">
           <ShoppingCartOutlinedIcon />
@@ -110,11 +96,14 @@ export default function Basket(props: BasketProps) {
           </Box>
 
           <Box className="orders-wrapper">
-            {cartItems.map((item: CartItem) => {
-              const imagePath = `${serverApi}/${item.image}`;
+            {cartItems.map((item) => {
               return (
                 <Box className="basket-info-box" key={item._id}>
-                  <img src={imagePath} className="product-img" alt={item.name} />
+                  <img
+                    src={imageUrl(item.image)}
+                    className="product-img"
+                    alt={item.name}
+                  />
                   <Box className="product-info">
                     <span className="product-name">{item.name}</span>
                     <span className="product-price">
@@ -143,7 +132,7 @@ export default function Basket(props: BasketProps) {
             })}
           </Box>
 
-          {cartItems.length !== 0 ? (
+          {cartItems.length !== 0 && (
             <Box className="basket-order">
               <Box className="price">
                 <span>
@@ -161,7 +150,7 @@ export default function Basket(props: BasketProps) {
                 Order
               </Button>
             </Box>
-          ) : null}
+          )}
         </Stack>
       </Menu>
     </Box>

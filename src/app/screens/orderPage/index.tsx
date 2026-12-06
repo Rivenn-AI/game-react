@@ -1,8 +1,7 @@
-import { SyntheticEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Avatar, Box, Container, Stack, Tab, Tabs } from "@mui/material";
 import TabContext from "@mui/lab/TabContext";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
-import { Dispatch } from "@reduxjs/toolkit";
 import { useDispatch } from "react-redux";
 import { Navigate, useSearchParams } from "react-router-dom";
 import PausedOrders from "./PausedOrders";
@@ -15,80 +14,46 @@ import {
   setProcessOrders,
   setShippedOrders,
 } from "./slice";
-import { Order, OrderInquiry } from "../../../lib/types/order";
+import { Order } from "../../../lib/types/order";
 import { OrderStatus } from "../../../lib/enums/order.enum";
 import OrderService from "../../services/OrderService";
 import { useGlobals } from "../../hooks/useGlobals";
-import { serverApi } from "../../../lib/config";
+import { memberImageUrl } from "../../../lib/config";
 import "../../../css/order.css";
 
-/** REDUX SLICE & SELECTOR */
-const actionDispatch = (dispatch: Dispatch) => ({
-  setPausedOrders: (data: Order[]) => dispatch(setPausedOrders(data)),
-  setProcessOrders: (data: Order[]) => dispatch(setProcessOrders(data)),
-  setShippedOrders: (data: Order[]) => dispatch(setShippedOrders(data)),
-  setFinishedOrders: (data: Order[]) => dispatch(setFinishedOrders(data)),
-});
-
 export default function OrdersPage() {
-  const {
-    setPausedOrders,
-    setProcessOrders,
-    setShippedOrders,
-    setFinishedOrders,
-  } = actionDispatch(useDispatch());
+  const dispatch = useDispatch();
   const { orderBuilder, authMember } = useGlobals();
   const [searchParams] = useSearchParams();
   const [value, setValue] = useState<string>("1");
-  const [orderInquiry] = useState<OrderInquiry>({
-    page: 1,
-    limit: 20,
-    orderStatus: OrderStatus.PAUSE,
-  });
 
-  // Bildirishnomadan kelinsa (/orders?tab=shipped) "Shipped" tabini ochamiz
+  // Coming from a notification (/orders?tab=shipped) opens the "Shipped" tab
   const tab = searchParams.get("tab");
   useEffect(() => {
     if (tab === "shipped") setValue("3");
   }, [tab]);
 
-  // orderBuilder o'zgarganda (buyurtma yaratildi / statusi o'zgardi) ro'yxatlar qayta yuklanadi
+  // Reload all lists when an order is created or its status changes (orderBuilder)
   useEffect(() => {
-    const order = new OrderService();
+    const loadOrders = (orderStatus: OrderStatus, save: (data: Order[]) => void) => {
+      new OrderService()
+        .getMyOrders({ page: 1, limit: 20, orderStatus: orderStatus })
+        .then(save)
+        .catch((err) => console.log(err));
+    };
 
-    order
-      .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.PAUSE })
-      .then((data) => setPausedOrders(data))
-      .catch((err) => console.log(err));
-
-    order
-      .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.PROCESS })
-      .then((data) => setProcessOrders(data))
-      .catch((err) => console.log(err));
-
-    order
-      .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.SHIPPED })
-      .then((data) => setShippedOrders(data))
-      .catch((err) => console.log(err));
-
-    order
-      .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.FINISH })
-      .then((data) => setFinishedOrders(data))
-      .catch((err) => console.log(err));
+    loadOrders(OrderStatus.PAUSE, (data) => dispatch(setPausedOrders(data)));
+    loadOrders(OrderStatus.PROCESS, (data) => dispatch(setProcessOrders(data)));
+    loadOrders(OrderStatus.SHIPPED, (data) => dispatch(setShippedOrders(data)));
+    loadOrders(OrderStatus.FINISH, (data) => dispatch(setFinishedOrders(data)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [orderInquiry, orderBuilder]);
-
-  /** HANDLERS */
-  const handleChange = (e: SyntheticEvent, newValue: string) => {
-    setValue(newValue);
-  };
+  }, [orderBuilder]);
 
   if (!authMember) return <Navigate to="/" replace />;
 
   return (
     <div className="order-page">
       <Container className="order-container">
-        {/* CHAP: tablar */}
         <Stack className="order-left">
           <Box className="page-eyebrow">Account</Box>
           <Box className="page-title">My orders</Box>
@@ -96,7 +61,7 @@ export default function OrdersPage() {
             <Box className="order-nav-frame">
               <Tabs
                 value={value}
-                onChange={handleChange}
+                onChange={(_, newValue: string) => setValue(newValue)}
                 variant="scrollable"
                 scrollButtons="auto"
                 className="table_list"
@@ -116,16 +81,11 @@ export default function OrdersPage() {
           </TabContext>
         </Stack>
 
-        {/* O'NG: a'zo ma'lumotlari va to'lov kartasi (Burak'dagi kabi) */}
         <Stack className="order-right">
           <Box className="order-info-box">
             <Box className="member-box">
               <Avatar
-                src={
-                  authMember.memberImage
-                    ? `${serverApi}/${authMember.memberImage}`
-                    : "/icons/default-user.svg"
-                }
+                src={memberImageUrl(authMember)}
                 alt={authMember.memberNick}
                 className="order-user-avatar"
               />
@@ -137,9 +97,7 @@ export default function OrdersPage() {
             <Box className="liner" />
             <Box className="order-user-address">
               <LocationOnOutlinedIcon fontSize="small" />
-              {authMember.memberAddress
-                ? authMember.memberAddress
-                : "No address yet"}
+              {authMember.memberAddress || "No address yet"}
             </Box>
           </Box>
 

@@ -1,85 +1,54 @@
 import { useEffect } from "react";
-import { useDispatch } from "react-redux";
-import { Dispatch } from "@reduxjs/toolkit";
-import BestSellers from "./BestSellers";
-import NewArrivals from "./NewArrivals";
+import { useDispatch, useSelector } from "react-redux";
+import ProductSection from "./ProductSection";
 import Guide from "./Guide";
 import Tournaments from "./Tournaments";
-import {
-  setNewProducts,
-  setPopularProducts,
-  setTopUsers,
-} from "./slice";
-import { Product } from "../../../lib/types/product";
-import { Member } from "../../../lib/types/member";
-import { CartItem } from "../../../lib/types/search";
+import { setNewProducts, setPopularProducts, setTopUsers } from "./slice";
+import { retrieveNewProducts, retrievePopularProducts } from "./selector";
+import { ProductActions } from "../../../lib/types/cart";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
 import "../../../css/home.css";
 
-/** REDUX SLICE & SELECTOR */
-const actionDispatch = (dispatch: Dispatch) => ({
-  setPopularProducts: (data: Product[]) => dispatch(setPopularProducts(data)),
-  setNewProducts: (data: Product[]) => dispatch(setNewProducts(data)),
-  setTopUsers: (data: Member[]) => dispatch(setTopUsers(data)),
-});
+export default function HomePage(props: ProductActions) {
+  const dispatch = useDispatch();
+  const popularProducts = useSelector(retrievePopularProducts);
+  const newProducts = useSelector(retrieveNewProducts);
 
-interface HomePageProps {
-  onAdd: (item: CartItem) => void;
-  compareItems: Product[];
-  onCompareToggle: (item: Product) => void;
-}
-
-export default function HomePage(props: HomePageProps) {
-  const { onAdd, compareItems, onCompareToggle } = props;
-  const { setPopularProducts, setNewProducts, setTopUsers } = actionDispatch(
-    useDispatch(),
-  );
-
-  /// *** 1 *** useEffect — komponent ishga tushdi
   useEffect(() => {
     const product = new ProductService();
-    /// *** 2 *** Backend'dan ma'lumot olib kelish
     product
-      .getProducts({
-        page: 1,
-        limit: 4,
-        order: "productViews",
-      })
-      .then((data) => {
-        /// *** 3 *** Dispatch orqali Redux action chaqirildi
-        setPopularProducts(data);
-      })
+      .getProducts({ page: 1, limit: 4, order: "productViews" })
+      .then((data) => dispatch(setPopularProducts(data)))
       .catch((err) => console.log(err));
 
     product
-      .getProducts({
-        page: 1,
-        limit: 4,
-        order: "createdAt",
-      })
-      .then((data) => setNewProducts(data))
+      .getProducts({ page: 1, limit: 4, order: "createdAt" })
+      .then((data) => dispatch(setNewProducts(data)))
       .catch((err) => console.log(err));
 
-    const member = new MemberService();
-    member
+    new MemberService()
       .getTopUsers()
-      .then((data) => setTopUsers(data))
+      .then((data) => dispatch(setTopUsers(data)))
       .catch((err) => console.log(err));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <div className="homepage">
-      <BestSellers
-        onAdd={onAdd}
-        compareItems={compareItems}
-        onCompareToggle={onCompareToggle}
+      <ProductSection
+        title="Best Sellers"
+        seeAllLink="/products?order=productViews"
+        emptyText="Best sellers are not available yet"
+        products={popularProducts}
+        {...props}
       />
-      <NewArrivals
-        onAdd={onAdd}
-        compareItems={compareItems}
-        onCompareToggle={onCompareToggle}
+      <ProductSection
+        title="New Arrivals"
+        seeAllLink="/products"
+        emptyText="New products are not available yet"
+        products={newProducts}
+        {...props}
       />
       <Guide />
       <Tournaments />

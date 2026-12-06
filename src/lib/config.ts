@@ -1,4 +1,7 @@
-// Vite'da env o'zgaruvchilari import.meta.env orqali o'qiladi (CRA'dagi process.env o'rniga)
+import { Member } from "./types/member";
+import { Product } from "./types/product";
+import { CartItem } from "./types/cart";
+
 export const serverApi: string = `${import.meta.env.VITE_API_URL}`;
 
 export const Messages = {
@@ -9,3 +12,18 @@ export const Messages = {
   error5: "Only images with jpeg, jpg, png format allowed!",
   error6: "You can compare up to 4 products!",
 };
+
+// Full URL of an image saved on the backend
+export const imageUrl = (path: string) => `${serverApi}/${path}`;
+
+// Member photo, or the default avatar when there is none
+export const memberImageUrl = (member: Member) =>
+  member.memberImage ? imageUrl(member.memberImage) : "/icons/default-user.svg";
+
+export const toCartItem = (product: Product): CartItem => ({
+  _id: product._id,
+  quantity: 1,
+  name: product.productName,
+  price: product.productPrice,
+  image: product.productImages[0],
+});

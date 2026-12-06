@@ -10,10 +10,6 @@ import theme from "./app/MaterialTheme";
 import ContextProvider from "./app/context/ContextProvider";
 import "./css/index.css";
 
-/**
- * Kirish nuqtasi (Burak'dagi index.tsx bilan bir xil tartib):
- * Redux Provider -> Context -> MUI Theme -> Router -> App
- */
 const container = document.getElementById("root")!;
 const root = createRoot(container);
 root.render(

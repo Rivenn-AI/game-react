@@ -1,9 +1,8 @@
-import { useState } from "react";
+import { ChangeEvent, useState } from "react";
 import { Box, Button } from "@mui/material";
 import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
-import { Messages, serverApi } from "../../../lib/config";
+import { Messages, memberImageUrl } from "../../../lib/config";
 import { MemberUpdateInput } from "../../../lib/types/member";
-import { T } from "../../../lib/types/common";
 import {
   sweetErrorHandling,
   sweetTopSmallSuccessAlert,
@@ -14,9 +13,7 @@ import { useGlobals } from "../../hooks/useGlobals";
 export function Settings() {
   const { authMember, setAuthMember } = useGlobals();
   const [memberImage, setMemberImage] = useState<string>(
-    authMember?.memberImage
-      ? `${serverApi}/${authMember.memberImage}`
-      : "/icons/default-user.svg",
+    authMember ? memberImageUrl(authMember) : "/icons/default-user.svg",
   );
   const [memberUpdateInput, setMemberUpdateInput] = useState<MemberUpdateInput>(
     {
@@ -28,25 +25,14 @@ export function Settings() {
     },
   );
 
-  /** HANDLERS **/
-  const memberNickHandler = (e: T) => {
-    memberUpdateInput.memberNick = e.target.value;
-    setMemberUpdateInput({ ...memberUpdateInput });
-  };
-
-  const memberPhoneHandler = (e: T) => {
-    memberUpdateInput.memberPhone = e.target.value;
-    setMemberUpdateInput({ ...memberUpdateInput });
-  };
-
-  const memberAddressHandler = (e: T) => {
-    memberUpdateInput.memberAddress = e.target.value;
-    setMemberUpdateInput({ ...memberUpdateInput });
-  };
-
-  const memberDescriptionHandler = (e: T) => {
-    memberUpdateInput.memberDesc = e.target.value;
-    setMemberUpdateInput({ ...memberUpdateInput });
+  // One handler for all text fields: the input's "name" is the field to change
+  const inputHandler = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    setMemberUpdateInput({
+      ...memberUpdateInput,
+      [e.target.name]: e.target.value,
+    });
   };
 
   const handleSubmitButton = async () => {
@@ -72,21 +58,18 @@ export function Settings() {
     }
   };
 
-  const memberImageViewer = (e: T) => {
+  // Shows the chosen photo right away; it is uploaded on "Save changes"
+  const memberImageViewer = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    console.log("file:", file);
-    const fileType = file.type;
-    const validateImageTypes = ["image/jpg", "image/jpeg", "image/png"];
-
-    if (!validateImageTypes.includes(fileType)) {
-      sweetErrorHandling(new Error(Messages.error5)).then();
+    const imageTypes = ["image/jpg", "image/jpeg", "image/png"];
+    if (!imageTypes.includes(file.type)) {
+      sweetErrorHandling(new Error(Messages.error5));
       return;
     }
 
-    memberUpdateInput.memberImage = file;
-    setMemberUpdateInput({ ...memberUpdateInput });
+    setMemberUpdateInput({ ...memberUpdateInput, memberImage: file });
     setMemberImage(URL.createObjectURL(file));
   };
 
@@ -124,7 +107,7 @@ export function Settings() {
             name="memberNick"
             placeholder={authMember?.memberNick ?? "Username"}
             value={memberUpdateInput.memberNick ?? ""}
-            onChange={memberNickHandler}
+            onChange={inputHandler}
           />
         </div>
       </Box>
@@ -137,7 +120,7 @@ export function Settings() {
             name="memberPhone"
             placeholder={authMember?.memberPhone ?? "no phone"}
             value={memberUpdateInput.memberPhone ?? ""}
-            onChange={memberPhoneHandler}
+            onChange={inputHandler}
           />
         </div>
         <div className="short-input">
@@ -148,7 +131,7 @@ export function Settings() {
             name="memberAddress"
             placeholder="City, street"
             value={memberUpdateInput.memberAddress ?? ""}
-            onChange={memberAddressHandler}
+            onChange={inputHandler}
           />
         </div>
       </Box>
@@ -160,7 +143,7 @@ export function Settings() {
             name="memberDesc"
             placeholder="Favourite games, your setup..."
             value={memberUpdateInput.memberDesc ?? ""}
-            onChange={memberDescriptionHandler}
+            onChange={inputHandler}
           />
         </div>
       </Box>

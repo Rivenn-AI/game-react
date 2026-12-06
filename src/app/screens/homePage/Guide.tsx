@@ -11,7 +11,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useNavigate } from "react-router-dom";
 import { guides } from "../../../lib/data/guides";
 
-/** G:guide — to'liq fon rasmli "dream setup" kartalari, markazdagisi kattaroq */
+// "Dream setup" cards with a full background image; the middle one is bigger
 export default function Guide() {
   const navigate = useNavigate();
 
@@ -22,7 +22,9 @@ export default function Guide() {
           <Box className="category-title">
             G<span className="accent">:</span>guide
           </Box>
-          <Box className="section-sub">Dream setups to inspire your next build</Box>
+          <Box className="section-sub">
+            Dream setups to inspire your next build
+          </Box>
         </Stack>
       </Container>
 

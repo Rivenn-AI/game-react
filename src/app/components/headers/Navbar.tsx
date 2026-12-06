@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import {
   Badge,
   Box,
@@ -18,16 +18,16 @@ import BalanceIcon from "@mui/icons-material/Balance";
 import AdminPanelSettingsOutlinedIcon from "@mui/icons-material/AdminPanelSettingsOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import Basket from "./Basket";
 import Notifications from "./Notifications";
-import { CartItem } from "../../../lib/types/search";
+import { CartItem } from "../../../lib/types/cart";
 import { Product } from "../../../lib/types/product";
-import { serverApi } from "../../../lib/config";
+import { memberImageUrl } from "../../../lib/config";
 import { MemberType } from "../../../lib/enums/member.enum";
 import { useGlobals } from "../../hooks/useGlobals";
 
-interface HomeNavbarProps {
+interface NavbarProps {
   cartItems: CartItem[];
   onAdd: (item: CartItem) => void;
   onRemove: (item: CartItem) => void;
@@ -36,17 +36,15 @@ interface HomeNavbarProps {
   compareItems: Product[];
   setSignupOpen: (isOpen: boolean) => void;
   setLoginOpen: (isOpen: boolean) => void;
-  handleLogoutClick: (e: React.MouseEvent<HTMLElement>) => void;
-  anchorEl: HTMLElement | null;
-  handleCloseLogout: () => void;
-  handleLogoutRequest: () => void;
+  onLogout: () => void;
 }
 
-/**
- * Bosh sahifa navbari — butun ekranni egallaydigan hero.
- * Fon rasmi CSS'da: .home-navbar { background: url("/img/hero.jpg") }
- */
-export default function HomeNavbar(props: HomeNavbarProps) {
+const navClass = ({ isActive }: { isActive: boolean }) =>
+  isActive ? "nav-pill active" : "nav-pill";
+
+// On the home page the navbar is a full screen hero (background image is in CSS),
+// on other pages it is a small bar
+export default function Navbar(props: NavbarProps) {
   const {
     cartItems,
     onAdd,
@@ -56,28 +54,27 @@ export default function HomeNavbar(props: HomeNavbarProps) {
     compareItems,
     setSignupOpen,
     setLoginOpen,
-    handleLogoutClick,
-    anchorEl,
-    handleCloseLogout,
-    handleLogoutRequest,
+    onLogout,
   } = props;
   const { authMember } = useGlobals();
-  const isAdmin = authMember?.memberType === MemberType.ADMIN;
   const navigate = useNavigate();
+  const isHome = useLocation().pathname === "/";
+  const isAdmin = authMember?.memberType === MemberType.ADMIN;
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
-  /** HANDLERS */
-  // Pastdagi strelka — keyingi bo'limga silliq tushiradi
+  // The arrow at the bottom of the hero scrolls to the next section
   const scrollToContent = () => {
     const hero = document.querySelector(".home-navbar");
-    if (hero)
+    if (hero) {
       window.scrollTo({
         top: hero.getBoundingClientRect().height,
         behavior: "smooth",
       });
+    }
   };
 
   return (
-    <div className="home-navbar">
+    <div className={isHome ? "home-navbar" : "other-navbar"}>
       <Container className="navbar-container">
         <Stack className="menu">
           <NavLink to="/" className="brand-logo">
@@ -85,56 +82,29 @@ export default function HomeNavbar(props: HomeNavbarProps) {
           </NavLink>
 
           <Stack className="links">
-            <NavLink
-              to="/"
-              end
-              className={({ isActive }) =>
-                isActive ? "nav-pill active" : "nav-pill"
-              }
-            >
+            <NavLink to="/" end className={navClass}>
               Home
             </NavLink>
-            <NavLink
-              to="/products"
-              className={({ isActive }) =>
-                isActive ? "nav-pill active" : "nav-pill"
-              }
-            >
+            <NavLink to="/products" className={navClass}>
               Shop
             </NavLink>
-            {authMember ? (
-              <NavLink
-                to="/orders"
-                className={({ isActive }) =>
-                  isActive ? "nav-pill active" : "nav-pill"
-                }
-              >
+            {authMember && (
+              <NavLink to="/orders" className={navClass}>
                 Orders
               </NavLink>
-            ) : null}
-            {authMember ? (
-              <NavLink
-                to="/member-page"
-                className={({ isActive }) =>
-                  isActive ? "nav-pill active" : "nav-pill"
-                }
-              >
+            )}
+            {authMember && (
+              <NavLink to="/member-page" className={navClass}>
                 My Page
               </NavLink>
-            ) : null}
-            <NavLink
-              to="/help"
-              className={({ isActive }) =>
-                isActive ? "nav-pill active" : "nav-pill"
-              }
-            >
+            )}
+            <NavLink to="/help" className={navClass}>
               Help
             </NavLink>
           </Stack>
 
           <Stack className="icons">
-            {/* COMPARE */}
-            {compareItems.length > 0 ? (
+            {compareItems.length > 0 && (
               <IconButton
                 className="icon-circle"
                 aria-label="compare"
@@ -144,10 +114,9 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                   <BalanceIcon />
                 </Badge>
               </IconButton>
-            ) : null}
+            )}
 
-            {/* WISHLIST */}
-            {authMember ? (
+            {authMember && (
               <IconButton
                 className="icon-circle"
                 aria-label="wishlist"
@@ -155,12 +124,10 @@ export default function HomeNavbar(props: HomeNavbarProps) {
               >
                 <FavoriteBorderIcon />
               </IconButton>
-            ) : null}
+            )}
 
-            {/* NOTIFICATIONS */}
-            {authMember ? <Notifications /> : null}
+            {authMember && <Notifications />}
 
-            {/* BASKET */}
             <Basket
               cartItems={cartItems}
               onAdd={onAdd}
@@ -180,33 +147,29 @@ export default function HomeNavbar(props: HomeNavbarProps) {
               </Button>
             ) : (
               <Stack direction="row" alignItems="center" gap={1}>
-                {/* ADMIN bo'lsa — avatar yonida belgi */}
-                {isAdmin ? (
+                {isAdmin && (
                   <span className="admin-badge">
                     <AdminPanelSettingsOutlinedIcon /> Admin
                   </span>
-                ) : null}
+                )}
                 <Box
                   component="img"
                   className={isAdmin ? "user-avatar admin" : "user-avatar"}
                   alt={authMember.memberNick}
-                  src={
-                    authMember.memberImage
-                      ? `${serverApi}/${authMember.memberImage}`
-                      : "/icons/default-user.svg"
-                  }
+                  src={memberImageUrl(authMember)}
                   aria-haspopup="true"
-                  onClick={handleLogoutClick}
+                  onClick={(e) => setAnchorEl(e.currentTarget)}
                 />
               </Stack>
             )}
 
+            {/* Account menu. It closes by itself when the member logs out */}
             <Menu
               anchorEl={anchorEl}
               id="account-menu"
-              open={Boolean(anchorEl)}
-              onClose={handleCloseLogout}
-              onClick={handleCloseLogout}
+              open={Boolean(anchorEl) && Boolean(authMember)}
+              onClose={() => setAnchorEl(null)}
+              onClick={() => setAnchorEl(null)}
               transformOrigin={{ horizontal: "right", vertical: "top" }}
               anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
               slotProps={{ paper: { className: "dropdown-paper" } }}
@@ -229,7 +192,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                 </ListItemIcon>
                 Wishlist
               </MenuItem>
-              <MenuItem onClick={handleLogoutRequest} className="logout-item">
+              <MenuItem onClick={onLogout} className="logout-item">
                 <ListItemIcon>
                   <Logout fontSize="small" color="secondary" />
                 </ListItemIcon>
@@ -239,49 +202,53 @@ export default function HomeNavbar(props: HomeNavbarProps) {
           </Stack>
         </Stack>
 
-        <Stack className="header-frame">
-          <Stack className="detail">
-            <Box className="hero-eyebrow">Gaming PCs · Laptops · Gear</Box>
-            <Box className="head-main-text">
-              Level up
-              <br />
-              your setup<span></span>
-            </Box>
-            <Box className="hero-sub">
-              Hand-picked hardware for players who take their games seriously.
-              Free delivery from $100.
-            </Box>
-            <Stack className="signup" direction="row" gap={1.5}>
-              {!authMember ? (
-                <Button
-                  variant="contained"
-                  className="signup-button"
-                  onClick={() => setSignupOpen(true)}
-                >
-                  Sign up
-                </Button>
-              ) : null}
-              <Button
-                variant="outlined"
-                className="shop-button"
-                endIcon={<ArrowForwardIcon />}
-                onClick={() => navigate("/products")}
-              >
-                Shop now
-              </Button>
+        {isHome && (
+          <>
+            <Stack className="header-frame">
+              <Stack className="detail">
+                <Box className="hero-eyebrow">Gaming PCs · Laptops · Gear</Box>
+                <Box className="head-main-text">
+                  Level up
+                  <br />
+                  your setup<span></span>
+                </Box>
+                <Box className="hero-sub">
+                  Hand-picked hardware for players who take their games
+                  seriously. Free delivery from $100.
+                </Box>
+                <Stack className="signup" direction="row" gap={1.5}>
+                  {!authMember && (
+                    <Button
+                      variant="contained"
+                      className="signup-button"
+                      onClick={() => setSignupOpen(true)}
+                    >
+                      Sign up
+                    </Button>
+                  )}
+                  <Button
+                    variant="outlined"
+                    className="shop-button"
+                    endIcon={<ArrowForwardIcon />}
+                    onClick={() => navigate("/products")}
+                  >
+                    Shop now
+                  </Button>
+                </Stack>
+              </Stack>
             </Stack>
-          </Stack>
-        </Stack>
 
-        <Box
-          component="button"
-          className="scroll-hint"
-          onClick={scrollToContent}
-          sx={{ border: 0, background: "none", fontFamily: "inherit" }}
-        >
-          Scroll
-          <KeyboardArrowDownIcon />
-        </Box>
+            <Box
+              component="button"
+              className="scroll-hint"
+              onClick={scrollToContent}
+              sx={{ border: 0, background: "none", fontFamily: "inherit" }}
+            >
+              Scroll
+              <KeyboardArrowDownIcon />
+            </Box>
+          </>
+        )}
       </Container>
     </div>
   );

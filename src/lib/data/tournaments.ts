@@ -1,4 +1,4 @@
-/** Tournaments — bosh sahifadagi turnirlar (statik ma'lumot) */
+// Tournament cards on the home page
 export interface Tournament {
   id: number;
   game: string;

@@ -1,6 +1,6 @@
 import { ProductCollection } from "../enums/product.enum";
 
-/** G:guide — bosh sahifadagi "dream setup" slaydlari (statik ma'lumot) */
+// Slides of the home page "G:guide" section
 export interface Guide {
   id: number;
   tag: string;

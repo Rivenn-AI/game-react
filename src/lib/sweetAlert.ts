@@ -1,11 +1,10 @@
-/** SweetAlert Handling **/
 import Swal from "sweetalert2";
 import { Messages } from "./config";
 
 const ACCENT = "#ff0a78";
 
 export const sweetErrorHandling = async (err: any) => {
-  // axios xatosi bo'lsa backend'ning { code, message } javobini olamiz
+  // For an axios error, use the backend's { code, message } answer
   const error = err?.response?.data ?? err;
   const message =
     typeof error === "string" ? error : (error?.message ?? Messages.error1);
@@ -13,19 +12,6 @@ export const sweetErrorHandling = async (err: any) => {
     icon: "error",
     text: message,
     showConfirmButton: false,
-  });
-};
-
-export const sweetTopSuccessAlert = async (
-  msg: string,
-  duration: number = 2000,
-) => {
-  await Swal.fire({
-    position: "top-end",
-    icon: "success",
-    title: msg,
-    showConfirmButton: false,
-    timer: duration,
   });
 };
 
@@ -47,7 +33,7 @@ export const sweetTopSmallSuccessAlert = async (
   });
 };
 
-/** window.confirm o'rniga chiroyli tasdiqlash oynasi */
+// A nicer window.confirm: resolves to true when the user confirms
 export const sweetConfirm = async (
   title: string,
   confirmText: string = "Yes",

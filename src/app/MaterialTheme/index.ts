@@ -1,10 +1,6 @@
 import { createTheme } from "@mui/material/styles";
 
-/**
- * LIGHT THEME — faqat kunduzgi (oq) rejim.
- * primary   = qora (#141414)   — asosiy matn va tugmalar
- * secondary = pushti (#ff0a78) — aksent: narx, "Add to cart", faol holatlar
- */
+// primary = black (text and buttons), secondary = pink (prices, "Add to cart", active states)
 const theme = createTheme({
   palette: {
     mode: "light",
