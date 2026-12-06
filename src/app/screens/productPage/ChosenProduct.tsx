@@ -192,7 +192,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
             <Swiper
               loop={chosenProduct.productImages.length > 1}
               spaceBetween={10}
-              navigation={true}
+              navigation={chosenProduct.productImages.length > 1}
               thumbs={{
                 swiper:
                   thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null,

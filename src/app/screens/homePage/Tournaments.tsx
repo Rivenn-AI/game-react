@@ -1,4 +1,4 @@
-import { Avatar, Box, Container, Stack } from "@mui/material";
+import { Box, Container, Stack } from "@mui/material";
 import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
@@ -20,7 +20,6 @@ export default function Tournaments() {
     <section className="home-section tournaments-frame">
       <Container>
         <Stack className="section-head center">
-          <Box className="section-eyebrow">Join in</Box>
           <Box className="category-title">Tournaments</Box>
         </Stack>
 
@@ -46,7 +45,9 @@ export default function Tournaments() {
                 <button
                   className="t-join"
                   onClick={() =>
-                    sweetTopSmallSuccessAlert(`Registration for ${t.title} opens soon`)
+                    sweetTopSmallSuccessAlert(
+                      `Registration for ${t.title} opens soon`,
+                    )
                   }
                 >
                   Join
@@ -59,29 +60,31 @@ export default function Tournaments() {
         {/* TOP GAMERS — GET /member/top-users */}
         {topUsers.length > 0 && (
           <Box className="leaderboard">
-            <Stack direction="row" alignItems="center" gap={1} className="lb-title">
+            <Stack
+              direction="row"
+              alignItems="center"
+              gap={1}
+              className="lb-title"
+            >
               <EmojiEventsOutlinedIcon /> Top gamers
             </Stack>
+            {/* 4 ta tik (bo'yiga uzun) karta: rasm + ism */}
             <Box className="lb-list">
-              {topUsers.map((member: Member, index: number) => (
-                <Stack key={member._id} direction="row" className="lb-item">
-                  <span className="lb-rank">{index + 1}</span>
-                  <Avatar
-                    src={
-                      member.memberImage
-                        ? `${serverApi}/${member.memberImage}`
-                        : undefined
-                    }
-                    alt={member.memberNick}
-                    sx={{ width: 40, height: 40 }}
-                  >
-                    {member.memberNick[0]?.toUpperCase()}
-                  </Avatar>
-                  <Box>
-                    <Box className="lb-nick">{member.memberNick}</Box>
-                    <Box className="lb-points">{member.memberPoints} pts</Box>
+              {topUsers.slice(0, 4).map((member: Member, index: number) => (
+                <Box key={member._id} className="lb-card">
+                  <Box className="lb-photo">
+                    <img
+                      src={
+                        member.memberImage
+                          ? `${serverApi}/${member.memberImage}`
+                          : "/icons/default-user.svg"
+                      }
+                      alt={member.memberNick}
+                    />
                   </Box>
-                </Stack>
+                  <Box className="lb-nick">{member.memberNick}</Box>
+                  <Box className="lb-points">{member.memberPoints} pts</Box>
+                </Box>
               ))}
             </Box>
           </Box>

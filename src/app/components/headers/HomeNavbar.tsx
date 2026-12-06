@@ -15,6 +15,7 @@ import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
 import BalanceIcon from "@mui/icons-material/Balance";
+import AdminPanelSettingsOutlinedIcon from "@mui/icons-material/AdminPanelSettingsOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { NavLink, useNavigate } from "react-router-dom";
@@ -23,6 +24,7 @@ import Notifications from "./Notifications";
 import { CartItem } from "../../../lib/types/search";
 import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
+import { MemberType } from "../../../lib/enums/member.enum";
 import { useGlobals } from "../../hooks/useGlobals";
 
 interface HomeNavbarProps {
@@ -60,6 +62,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
     handleLogoutRequest,
   } = props;
   const { authMember } = useGlobals();
+  const isAdmin = authMember?.memberType === MemberType.ADMIN;
   const navigate = useNavigate();
 
   /** HANDLERS */
@@ -176,18 +179,26 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                 Login
               </Button>
             ) : (
-              <Box
-                component="img"
-                className="user-avatar"
-                alt={authMember.memberNick}
-                src={
-                  authMember.memberImage
-                    ? `${serverApi}/${authMember.memberImage}`
-                    : "/icons/default-user.svg"
-                }
-                aria-haspopup="true"
-                onClick={handleLogoutClick}
-              />
+              <Stack direction="row" alignItems="center" gap={1}>
+                {/* ADMIN bo'lsa — avatar yonida belgi */}
+                {isAdmin ? (
+                  <span className="admin-badge">
+                    <AdminPanelSettingsOutlinedIcon /> Admin
+                  </span>
+                ) : null}
+                <Box
+                  component="img"
+                  className={isAdmin ? "user-avatar admin" : "user-avatar"}
+                  alt={authMember.memberNick}
+                  src={
+                    authMember.memberImage
+                      ? `${serverApi}/${authMember.memberImage}`
+                      : "/icons/default-user.svg"
+                  }
+                  aria-haspopup="true"
+                  onClick={handleLogoutClick}
+                />
+              </Stack>
             )}
 
             <Menu

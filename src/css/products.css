@@ -215,6 +215,8 @@
 }
 
 .chosen-product .swiper-area .swiper-slide {
+  /* padding slayd kengligiga qo'shilib, qo'shni rasm chiqib qolmasin */
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -227,12 +229,30 @@
   object-fit: contain;
 }
 
+/* strelkalar qora rasm ustida ham ko'rinsin: oq doira ichida */
+.chosen-product .swiper-area .swiper-button-prev,
+.chosen-product .swiper-area .swiper-button-next {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px rgba(20, 20, 20, 0.15);
+  color: var(--ink);
+}
+
+.chosen-product .swiper-area .swiper-button-prev::after,
+.chosen-product .swiper-area .swiper-button-next::after {
+  font-size: 16px;
+  font-weight: 700;
+}
+
 .chosen-product .thumbs-area {
   margin-top: 12px;
   width: 100%;
 }
 
 .chosen-product .thumbs-area .swiper-slide {
+  box-sizing: border-box;
   aspect-ratio: 1 / 1;
   padding: 8px;
   border: 1px solid var(--line);

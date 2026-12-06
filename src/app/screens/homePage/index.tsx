@@ -4,21 +4,17 @@ import { Dispatch } from "@reduxjs/toolkit";
 import BestSellers from "./BestSellers";
 import NewArrivals from "./NewArrivals";
 import Guide from "./Guide";
-import Testimonials from "./Testimonials";
 import Tournaments from "./Tournaments";
 import {
-  setLatestReviews,
   setNewProducts,
   setPopularProducts,
   setTopUsers,
 } from "./slice";
 import { Product } from "../../../lib/types/product";
 import { Member } from "../../../lib/types/member";
-import { Review } from "../../../lib/types/review";
 import { CartItem } from "../../../lib/types/search";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
-import ReviewService from "../../services/ReviewService";
 import "../../../css/home.css";
 
 /** REDUX SLICE & SELECTOR */
@@ -26,7 +22,6 @@ const actionDispatch = (dispatch: Dispatch) => ({
   setPopularProducts: (data: Product[]) => dispatch(setPopularProducts(data)),
   setNewProducts: (data: Product[]) => dispatch(setNewProducts(data)),
   setTopUsers: (data: Member[]) => dispatch(setTopUsers(data)),
-  setLatestReviews: (data: Review[]) => dispatch(setLatestReviews(data)),
 });
 
 interface HomePageProps {
@@ -37,8 +32,9 @@ interface HomePageProps {
 
 export default function HomePage(props: HomePageProps) {
   const { onAdd, compareItems, onCompareToggle } = props;
-  const { setPopularProducts, setNewProducts, setTopUsers, setLatestReviews } =
-    actionDispatch(useDispatch());
+  const { setPopularProducts, setNewProducts, setTopUsers } = actionDispatch(
+    useDispatch(),
+  );
 
   /// *** 1 *** useEffect — komponent ishga tushdi
   useEffect(() => {
@@ -70,12 +66,6 @@ export default function HomePage(props: HomePageProps) {
       .getTopUsers()
       .then((data) => setTopUsers(data))
       .catch((err) => console.log(err));
-
-    const review = new ReviewService();
-    review
-      .getLatestReviews()
-      .then((data) => setLatestReviews(data))
-      .catch((err) => console.log(err));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -92,7 +82,6 @@ export default function HomePage(props: HomePageProps) {
         onCompareToggle={onCompareToggle}
       />
       <Guide />
-      <Testimonials />
       <Tournaments />
     </div>
   );

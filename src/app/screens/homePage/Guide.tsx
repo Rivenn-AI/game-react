@@ -7,24 +7,11 @@ import "swiper/css";
 import "swiper/css/navigation";
 //@ts-ignore
 import "swiper/css/pagination";
-import DesktopWindowsOutlinedIcon from "@mui/icons-material/DesktopWindowsOutlined";
-import LaptopMacOutlinedIcon from "@mui/icons-material/LaptopMacOutlined";
-import MonitorOutlinedIcon from "@mui/icons-material/MonitorOutlined";
-import MouseOutlinedIcon from "@mui/icons-material/MouseOutlined";
-import MemoryOutlinedIcon from "@mui/icons-material/MemoryOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useNavigate } from "react-router-dom";
-import { Guide as GuideItem, guides } from "../../../lib/data/guides";
+import { guides } from "../../../lib/data/guides";
 
-const icons: Record<GuideItem["icon"], React.ReactNode> = {
-  pc: <DesktopWindowsOutlinedIcon />,
-  laptop: <LaptopMacOutlinedIcon />,
-  monitor: <MonitorOutlinedIcon />,
-  mouse: <MouseOutlinedIcon />,
-  chip: <MemoryOutlinedIcon />,
-};
-
-/** G:guide — markazdagi katta slayd, yonlarida kichikroq (wireframe bo'yicha) */
+/** G:guide — to'liq fon rasmli "dream setup" kartalari, markazdagisi kattaroq */
 export default function Guide() {
   const navigate = useNavigate();
 
@@ -35,7 +22,7 @@ export default function Guide() {
           <Box className="category-title">
             G<span className="accent">:</span>guide
           </Box>
-          <Box className="section-sub">Short tips before you buy</Box>
+          <Box className="section-sub">Dream setups to inspire your next build</Box>
         </Stack>
       </Container>
 
@@ -57,17 +44,21 @@ export default function Guide() {
         {guides.map((guide) => (
           <SwiperSlide key={guide.id}>
             <Box
-              className={`guide-card tone-${guide.id % 3}`}
+              className="guide-card"
               onClick={() =>
                 navigate(`/products?collection=${guide.collection}`)
               }
             >
-              <Box className="guide-icon">{icons[guide.icon]}</Box>
-              <Box className="guide-tag">{guide.tag}</Box>
-              <Box className="guide-title">{guide.title}</Box>
-              <Box className="guide-text">{guide.text}</Box>
-              <Box className="guide-link">
-                Shop {guide.tag.toLowerCase()} <ArrowForwardIcon />
+              <img className="guide-bg" src={guide.image} alt={guide.title} />
+
+              <Box className="guide-content">
+                <Box className="guide-tag">{guide.tag}</Box>
+                <Box className="guide-title">{guide.title}</Box>
+                <Box className="guide-text">{guide.text}</Box>
+
+                <Box className="guide-link">
+                  Shop this setup <ArrowForwardIcon />
+                </Box>
               </Box>
             </Box>
           </SwiperSlide>

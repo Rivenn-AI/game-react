@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import axios from "axios";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
@@ -20,7 +21,10 @@ import MemberService from "./services/MemberService";
 import WishlistService from "./services/WishlistService";
 import { setWishlist } from "./screens/wishlistPage/slice";
 import { Wishlist } from "../lib/types/wishlist";
-import { sweetTopSmallSuccessAlert } from "../lib/sweetAlert";
+import {
+  sweetErrorHandling,
+  sweetTopSmallSuccessAlert,
+} from "../lib/sweetAlert";
 import "../css/app.css";
 import "../css/navbar.css";
 import "../css/footer.css";
@@ -64,12 +68,47 @@ function App() {
 
       await sweetTopSmallSuccessAlert("See you soon!", 900);
       setAuthMember(null);
+      onDeleteAll(); // savat localStorage'da — keyingi foydalanuvchiga o'tib qolmasin
     } catch (err) {
       console.log(err);
       // Token eskirgan bo'lsa backend 401 qaytaradi — baribir frontend'dan chiqaramiz
       setAuthMember(null);
+      onDeleteAll();
     }
   };
+
+  /////////////////////////////////////// BLOCK / TOKEN ESKIRISHI
+  // Har qanday so'rovga backend 401 (NOT_AUTHENTICATED) yoki 403 (BLOCKED_USER)
+  // qaytarsa va foydalanuvchi frontend'da hali "login" bo'lib turgan bo'lsa —
+  // darhol chiqarib yuboramiz. (Login oynasidagi "wrong password" 401 bunga
+  // tushmaydi, chunki u paytda memberData yo'q.)
+  useEffect(() => {
+    const interceptor = axios.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        const status = error?.response?.status;
+        if (
+          (status === 401 || status === 403) &&
+          localStorage.getItem("memberData")
+        ) {
+          setAuthMember(null);
+          setAnchorEl(null);
+          onDeleteAll();
+          sweetErrorHandling(error).then();
+        }
+        return Promise.reject(error);
+      },
+    );
+    return () => axios.interceptors.response.eject(interceptor);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Sahifa almashganda statusni tekshiramiz: bloklangan bo'lsa interceptor chiqaradi
+  useEffect(() => {
+    if (!authMember) return;
+    new MemberService().getMemberDetail().catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
 
   /////////////////////////////////////// WISHLIST (yurakchalar uchun)
   // Login holati o'zgarganda sevimlilar ro'yxatini Redux'ga yuklaymiz

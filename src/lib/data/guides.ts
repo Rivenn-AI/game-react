@@ -1,54 +1,46 @@
 import { ProductCollection } from "../enums/product.enum";
 
-/** G:guide — bosh sahifadagi qo'llanma slaydlari (statik ma'lumot) */
+/** G:guide — bosh sahifadagi "dream setup" slaydlari (statik ma'lumot) */
 export interface Guide {
   id: number;
   tag: string;
   title: string;
   text: string;
   collection: ProductCollection;
-  icon: "pc" | "laptop" | "monitor" | "mouse" | "chip";
+  image: string;
 }
 
 export const guides: Guide[] = [
   {
     id: 1,
-    tag: "Gaming PCs",
-    title: "Pick a PC for the games you actually play",
-    text: "Esports titles love a fast CPU, open worlds love a strong GPU. Start from your favourite game, then match the parts.",
+    tag: "Dream setup",
+    title: "Neon battle station",
+    text: "A glass-case tower, a fast monitor and RGB everywhere. Start with the PC and build the desk around it.",
     collection: ProductCollection.GAMING_PC,
-    icon: "pc",
+    image: "/images/guide-gaming-pc.jpg",
   },
   {
     id: 2,
-    tag: "Laptops",
-    title: "Desktop power you can carry",
-    text: "Look at the GPU wattage, not only the model name. A well cooled laptop keeps its speed in long sessions.",
-    collection: ProductCollection.LAPTOP,
-    icon: "laptop",
+    tag: "Dream setup",
+    title: "Clean white build",
+    text: "White parts, quiet fans and a tidy desk. Pick components that match in colour and keep the cables hidden.",
+    collection: ProductCollection.COMPONENT,
+    image: "/images/guide-laptop.jpeg",
   },
   {
     id: 3,
-    tag: "Monitors",
-    title: "Refresh rate beats resolution in shooters",
-    text: "144 Hz is the new minimum for competitive play. Go 1440p when you want both sharp image and high FPS.",
+    tag: "Dream setup",
+    title: "Cozy room, big screens",
+    text: "Two monitors for play and chat, a big screen for the couch. A high refresh rate makes every game feel smoother.",
     collection: ProductCollection.MONITOR,
-    icon: "monitor",
+    image: "/images/guide-monitor.jpg",
   },
   {
     id: 4,
-    tag: "Accessories",
-    title: "Your mouse is your aim",
-    text: "Light mice for flick shots, heavier ones for tracking. Pick the shape that fits your grip first.",
+    tag: "Dream setup",
+    title: "RGB gear that ties it together",
+    text: "Keyboard, mouse and headset finish the look. Choose gear that fits your hands first, then match the lights.",
     collection: ProductCollection.ACCESSORY,
-    icon: "mouse",
-  },
-  {
-    id: 5,
-    tag: "Components",
-    title: "Upgrade one part at a time",
-    text: "More RAM or a faster SSD often gives the biggest boost for the smallest price. Check compatibility before buying.",
-    collection: ProductCollection.COMPONENT,
-    icon: "chip",
+    image: "/images/guide-accessory.jpg",
   },
 ];

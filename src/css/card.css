@@ -31,11 +31,15 @@
   justify-content: center;
   padding: 22px;
   background: var(--white);
+  /* tik (portret) rasm maydonni cho'zib yubormasligi uchun: doim kvadrat */
+  min-height: 0;
+  flex-shrink: 0;
 }
 
 .product-card .card-media img {
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: contain;
   transition: transform 0.3s ease;
 }
@@ -133,10 +137,12 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--accent);
+  margin-bottom: 16px;
 }
 
+/* tugma doim kartaning eng pastida turadi */
 .product-card .card-cart-btn.MuiButton-root {
-  margin-top: 16px;
+  margin-top: auto;
   height: 48px;
   border-radius: 12px;
   font-size: 16px;

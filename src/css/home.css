@@ -87,46 +87,52 @@
   opacity: 1;
 }
 
+/* to'liq fon rasmli karta: rasm butun kartani egallaydi, matn pastda */
 .guide-card {
   position: relative;
-  height: 340px;
-  padding: 36px;
-  display: flex;
-  flex-direction: column;
+  height: 440px;
   border-radius: 24px;
-  border: 1px solid var(--line);
   overflow: hidden;
   cursor: pointer;
-}
-
-.guide-card.tone-0 {
-  background: var(--soft);
-}
-
-.guide-card.tone-1 {
   background: var(--ink);
   color: var(--white);
-  border-color: var(--ink);
 }
 
-.guide-card.tone-2 {
-  background: var(--accent-soft);
-  border-color: var(--accent-soft);
-}
-
-.guide-card .guide-icon {
+.guide-card .guide-bg {
   position: absolute;
-  right: -10px;
-  bottom: -24px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
 }
 
-.guide-card .guide-icon svg {
-  font-size: 200px;
-  opacity: 0.08;
+.guide-card:hover .guide-bg {
+  transform: scale(1.05);
 }
 
-.guide-card.tone-1 .guide-icon svg {
-  opacity: 0.14;
+/* matn o'qilishi uchun pastdan qoraygan gradient */
+.guide-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.5) 45%,
+    rgba(0, 0, 0, 0) 75%
+  );
+}
+
+.guide-card .guide-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
 }
 
 .guide-card .guide-tag {
@@ -138,28 +144,28 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .guide-card .guide-title {
-  margin-top: 22px;
-  max-width: 440px;
-  font-size: 28px;
+  margin-top: 14px;
+  max-width: 480px;
+  font-size: 30px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
 .guide-card .guide-text {
-  margin-top: 12px;
-  max-width: 440px;
+  margin-top: 10px;
+  max-width: 480px;
   font-size: 15px;
   line-height: 1.6;
-  opacity: 0.75;
+  opacity: 0.85;
 }
 
 .guide-card .guide-link {
-  margin-top: auto;
+  margin-top: 18px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -169,50 +175,6 @@
 
 .guide-card .guide-link svg {
   font-size: 18px;
-}
-
-/* LOVED BY GAMERS — COMMENT kartalar */
-/* flex + center: sharh 1-2 ta bo'lsa ham o'rtada turadi */
-.comments-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
-}
-
-.comment-card {
-  flex: 0 1 calc((100% - 48px) / 3);
-  min-width: 0;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-offset);
-}
-
-.comment-card .MuiRating-root {
-  color: var(--accent);
-}
-
-.comment-card .comment-text {
-  flex: 1;
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--ink-soft);
-}
-
-.comment-card .comment-name {
-  font-weight: 600;
-  font-size: 15px;
-}
-
-.comment-card .comment-date {
-  font-size: 12px;
-  color: var(--muted);
 }
 
 /* TOURNAMENTS */
@@ -308,42 +270,68 @@
 }
 
 .leaderboard .lb-list {
-  margin-top: 16px;
+  margin-top: 10px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
 }
 
-.leaderboard .lb-item {
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  border-radius: 12px;
+/* tik karta: rasm bo'yiga uzun (3:4), ostida ism */
+.leaderboard .lb-card {
+  padding: 40px 8px 70px;
+  border-radius: 16px;
   background: var(--white);
+  text-align: center;
+}
+
+.leaderboard .lb-photo {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--soft);
+  margin: 0 auto;
+}
+
+.leaderboard .lb-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 .leaderboard .lb-rank {
-  width: 22px;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 13px;
   font-weight: 800;
-  color: var(--accent);
 }
 
 .leaderboard .lb-nick {
-  font-weight: 600;
-  font-size: 14px;
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .leaderboard .lb-points {
-  font-size: 12px;
+  margin-top: 2px;
+  font-size: 13px;
   color: var(--muted);
 }
 
 /* RESPONSIVE */
 @media (max-width: 1000px) {
-  .comment-card {
-    flex-basis: 100%;
-  }
-
   .tournament-grid,
   .leaderboard .lb-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -360,16 +348,22 @@
   }
 
   .guide-card {
-    height: 300px;
-    padding: 26px;
+    height: 380px;
+  }
+
+  .guide-card .guide-content {
+    padding: 24px;
   }
 
   .guide-card .guide-title {
     font-size: 22px;
   }
 
-  .tournament-grid,
-  .leaderboard .lb-list {
+  .tournament-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .leaderboard .lb-list {
+    gap: 12px;
   }
 }
