@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   Backdrop,
   Box,
@@ -10,6 +10,7 @@ import {
   TextField,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
+import { T } from "../../../lib/types/common";
 import { Messages } from "../../../lib/config";
 import { LoginInput, MemberInput } from "../../../lib/types/member";
 import MemberService from "../../services/MemberService";
@@ -21,28 +22,13 @@ import { useGlobals } from "../../hooks/useGlobals";
 import "../../../css/auth.css";
 
 interface AuthenticationModalProps {
+  /// App'dan props orqali keladi
   signupOpen: boolean;
   loginOpen: boolean;
   handleSignupClose: () => void;
   handleLoginClose: () => void;
   setSignupOpen: (isOpen: boolean) => void;
   setLoginOpen: (isOpen: boolean) => void;
-}
-
-/** Chap tomondagi qora panel (Burak'dagi rasm o'rniga — minimalizm) */
-function AuthSide({ title, text }: { title: string; text: string }) {
-  return (
-    <Box className="auth-side">
-      <Box className="auth-logo">
-        GAME<span>STORE</span>
-        <i />
-      </Box>
-      <Box>
-        <Box className="auth-side-title">{title}</Box>
-        <Box className="auth-side-text">{text}</Box>
-      </Box>
-    </Box>
-  );
 }
 
 export default function AuthenticationModal(props: AuthenticationModalProps) {
@@ -54,80 +40,37 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
     setSignupOpen,
     setLoginOpen,
   } = props;
-  const { setAuthMember } = useGlobals();
 
-  /** INPUT HANDLING */
-  const [memberNick, setMemberNick] = useState("");
-  const [memberPhone, setMemberPhone] = useState("");
-  const [memberPassword, setMemberPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  /////////////////////////////////////// INPUT HANDLING
+  const [memberNick, setMemberNick] = useState<string>("");
+  const [memberPhone, setMemberPhone] = useState<string>("");
+  const [memberPassword, setMemberPassword] = useState<string>("");
+  const { setAuthMember } = useGlobals(); // Global holat
 
+  /** HANDLERS **/
+  const handleUsername = (e: T) => {
+    setMemberNick(e.target.value);
+  };
+  const handlePassword = (e: T) => {
+    setMemberPassword(e.target.value);
+  };
+  const handlePhone = (e: T) => {
+    setMemberPhone(e.target.value);
+  };
+  const handlePasswordKeyDown = (e: T) => {
+    ///// Enter tugmasi
+    if (e.key === "Enter" && signupOpen) {
+      handleSignupRequest().then();
+    } else if (e.key === "Enter" && loginOpen) {
+      handleLoginRequest().then();
+    }
+  };
+
+  // Modal yopilgach eski qiymatlar qolib ketmasin
   const resetInputs = () => {
     setMemberNick("");
     setMemberPhone("");
     setMemberPassword("");
-  };
-
-  const handlePasswordKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key !== "Enter") return;
-    if (signupOpen) handleSignupRequest();
-    else if (loginOpen) handleLoginRequest();
-  };
-
-  /** SIGN UP REQUEST */
-  const handleSignupRequest = async () => {
-    try {
-      const isFill =
-        memberNick.trim() !== "" &&
-        memberPhone.trim() !== "" &&
-        memberPassword !== "";
-      if (!isFill) throw new Error(Messages.error3);
-
-      setLoading(true);
-      const signupInput: MemberInput = {
-        memberNick: memberNick.trim(),
-        memberPhone: memberPhone.trim(),
-        memberPassword,
-      };
-      const member = new MemberService();
-      const result = await member.signup(signupInput);
-
-      setAuthMember(result); // AUTHENTICATION
-      handleSignupClose();
-      resetInputs();
-      sweetTopSmallSuccessAlert(`Welcome, ${result.memberNick}!`, 1200);
-    } catch (err) {
-      console.log(err);
-      sweetErrorHandling(err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  /** LOGIN REQUEST */
-  const handleLoginRequest = async () => {
-    try {
-      const isFill = memberNick.trim() !== "" && memberPassword !== "";
-      if (!isFill) throw new Error(Messages.error3);
-
-      setLoading(true);
-      const loginInput: LoginInput = {
-        memberNick: memberNick.trim(),
-        memberPassword,
-      };
-      const member = new MemberService();
-      const result = await member.login(loginInput);
-
-      setAuthMember(result); // AUTHENTICATION
-      handleLoginClose();
-      resetInputs();
-      sweetTopSmallSuccessAlert(`Welcome back, ${result.memberNick}!`, 1200);
-    } catch (err) {
-      console.log(err);
-      sweetErrorHandling(err);
-    } finally {
-      setLoading(false);
-    }
   };
 
   const switchToLogin = () => {
@@ -137,6 +80,58 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   const switchToSignup = () => {
     handleLoginClose();
     setSignupOpen(true);
+  };
+
+  /////////////////////////////////////// SIGN UP REQUEST
+  const handleSignupRequest = async () => {
+    try {
+      const isFill =
+        memberNick !== "" && memberPhone !== "" && memberPassword !== "";
+      if (!isFill) {
+        throw new Error(Messages.error3);
+      }
+      const signupInput: MemberInput = {
+        memberNick: memberNick,
+        memberPhone: memberPhone,
+        memberPassword: memberPassword,
+      };
+      const member = new MemberService();
+      const result = await member.signup(signupInput);
+      // Saving authenticated user
+      setAuthMember(result); ///// AUTHENTICATION
+      handleSignupClose();
+      resetInputs();
+      sweetTopSmallSuccessAlert(`Welcome, ${result.memberNick}!`, 1200).then();
+    } catch (err) {
+      console.log(err);
+      sweetErrorHandling(err).then();
+    }
+  };
+
+  /////////////////////////////////////// LOGIN REQUEST
+  const handleLoginRequest = async () => {
+    try {
+      const isFill = memberNick !== "" && memberPassword !== "";
+      if (!isFill) {
+        throw new Error(Messages.error3);
+      }
+      const loginInput: LoginInput = {
+        memberNick: memberNick,
+        memberPassword: memberPassword,
+      };
+      const member = new MemberService();
+      const result = await member.login(loginInput);
+      setAuthMember(result); ///// AUTHENTICATION
+      handleLoginClose();
+      resetInputs();
+      sweetTopSmallSuccessAlert(
+        `Welcome back, ${result.memberNick}!`,
+        1200,
+      ).then();
+    } catch (err) {
+      console.log(err);
+      sweetErrorHandling(err).then();
+    }
   };
 
   return (
@@ -152,10 +147,20 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       >
         <Fade in={signupOpen}>
           <Stack className="auth-paper" direction="row">
-            <AuthSide
-              title="Join the squad"
-              text="Track orders, save favourites and collect points with every purchase."
-            />
+            {/* Chap tomondagi qora panel (Burak'dagi rasm o'rniga) */}
+            <Box className="auth-side">
+              <Box className="auth-logo">
+                GAME<span>STORE</span>
+                <i />
+              </Box>
+              <Box>
+                <Box className="auth-side-title">Join the squad</Box>
+                <Box className="auth-side-text">
+                  Track orders, save favourites and collect points with every
+                  purchase.
+                </Box>
+              </Box>
+            </Box>
             <Stack className="auth-form">
               <IconButton
                 className="auth-close"
@@ -169,27 +174,26 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
                 label="Username"
                 variant="outlined"
                 value={memberNick}
-                onChange={(e) => setMemberNick(e.target.value)}
+                onChange={handleUsername}
               />
               <TextField
                 label="Phone number"
                 variant="outlined"
                 value={memberPhone}
-                onChange={(e) => setMemberPhone(e.target.value)}
+                onChange={handlePhone}
               />
               <TextField
                 label="Password"
                 type="password"
                 variant="outlined"
                 value={memberPassword}
-                onChange={(e) => setMemberPassword(e.target.value)}
+                onChange={handlePassword}
                 onKeyDown={handlePasswordKeyDown}
               />
               <Button
                 variant="contained"
                 color="secondary"
                 className="auth-submit"
-                disabled={loading}
                 onClick={handleSignupRequest}
               >
                 Sign up
@@ -214,10 +218,18 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       >
         <Fade in={loginOpen}>
           <Stack className="auth-paper" direction="row">
-            <AuthSide
-              title="Welcome back"
-              text="Log in to continue where you left off."
-            />
+            <Box className="auth-side">
+              <Box className="auth-logo">
+                GAME<span>STORE</span>
+                <i />
+              </Box>
+              <Box>
+                <Box className="auth-side-title">Welcome back</Box>
+                <Box className="auth-side-text">
+                  Log in to continue where you left off.
+                </Box>
+              </Box>
+            </Box>
             <Stack className="auth-form">
               <IconButton
                 className="auth-close"
@@ -231,21 +243,20 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
                 label="Username"
                 variant="outlined"
                 value={memberNick}
-                onChange={(e) => setMemberNick(e.target.value)}
+                onChange={handleUsername}
               />
               <TextField
                 label="Password"
                 type="password"
                 variant="outlined"
                 value={memberPassword}
-                onChange={(e) => setMemberPassword(e.target.value)}
+                onChange={handlePassword}
                 onKeyDown={handlePasswordKeyDown}
               />
               <Button
                 variant="contained"
                 color="secondary"
                 className="auth-submit"
-                disabled={loading}
                 onClick={handleLoginRequest}
               >
                 Log in

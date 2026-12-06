@@ -9,38 +9,55 @@ class ReviewService {
     this.path = serverApi;
   }
 
-  /** GET /review/:productId — hamma uchun ochiq */
+  /** Bosh sahifa uchun eng oxirgi 3 ta sharh */
+  public async getLatestReviews(): Promise<Review[]> {
+    try {
+      const url = `${this.path}/review/latest`;
+      const result = await axios.get(url);
+      console.log("getLatestReviews", result);
+
+      return result.data;
+    } catch (err) {
+      console.log("Error, getLatestReviews", err);
+      throw err;
+    }
+  }
+
   public async getProductReviews(productId: string): Promise<Review[]> {
     try {
       const url = `${this.path}/review/${productId}`;
       const result = await axios.get(url);
+      console.log("getProductReviews", result);
+
       return result.data;
     } catch (err) {
-      console.log("Error, getProductReviews:", err);
+      console.log("Error, getProductReviews", err);
       throw err;
     }
   }
 
-  /** POST /review/create — body: { productId, rating (1-5), comment } */
   public async createReview(input: ReviewInput): Promise<Review> {
     try {
       const url = `${this.path}/review/create`;
       const result = await axios.post(url, input, { withCredentials: true });
+      console.log("createReview", result);
+
       return result.data;
     } catch (err) {
-      console.log("Error, createReview:", err);
+      console.log("Error, createReview", err);
       throw err;
     }
   }
 
-  /** DELETE /review/:id — faqat o'z sharhini o'chira oladi */
   public async deleteReview(reviewId: string): Promise<Review> {
     try {
       const url = `${this.path}/review/${reviewId}`;
       const result = await axios.delete(url, { withCredentials: true });
+      console.log("deleteReview", result);
+
       return result.data;
     } catch (err) {
-      console.log("Error, deleteReview:", err);
+      console.log("Error, deleteReview", err);
       throw err;
     }
   }

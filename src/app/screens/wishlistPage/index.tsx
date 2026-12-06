@@ -1,12 +1,13 @@
 import { useEffect } from "react";
 import { Box, Button, Container } from "@mui/material";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import { createSelector, Dispatch } from "@reduxjs/toolkit";
+import { createSelector } from "reselect";
 import { useDispatch, useSelector } from "react-redux";
+import { Dispatch } from "@reduxjs/toolkit";
 import { Navigate, useNavigate } from "react-router-dom";
 import { setWishlist } from "./slice";
 import { retrieveWishlist } from "./selector";
-import { WishlistItem } from "../../../lib/types/wishlist";
+import { Wishlist } from "../../../lib/types/wishlist";
 import { Product } from "../../../lib/types/product";
 import { CartItem } from "../../../lib/types/search";
 import WishlistService from "../../services/WishlistService";
@@ -16,53 +17,57 @@ import "../../../css/wishlist.css";
 
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
-  setWishlist: (data: WishlistItem[]) => dispatch(setWishlist(data)),
+  setWishlist: (data: Wishlist[]) => dispatch(setWishlist(data)),
 });
+
 const wishlistRetriever = createSelector(retrieveWishlist, (wishlist) => ({
   wishlist,
 }));
 
 interface WishlistPageProps {
   onAdd: (item: CartItem) => void;
+  compareItems: Product[];
+  onCompareToggle: (item: Product) => void;
 }
 
-/** Sevimlilar — GET /wishlist/all */
-export default function WishlistPage({ onAdd }: WishlistPageProps) {
+/** Sevimlilar (Like bosilgan mahsulotlar) — GET /wishlist/all */
+export default function WishlistPage(props: WishlistPageProps) {
+  const { onAdd, compareItems, onCompareToggle } = props;
   const { setWishlist } = actionDispatch(useDispatch());
   const { wishlist } = useSelector(wishlistRetriever);
-  const { authMember, wishlistIds } = useGlobals();
+  const { authMember } = useGlobals();
   const navigate = useNavigate();
 
-  // Yurakcha bosilib, ID'lar o'zgarsa ro'yxatni qayta yuklaymiz
-  const idsKey = wishlistIds.join(",");
   useEffect(() => {
     if (!authMember) return;
-    new WishlistService()
+    const wishlistService = new WishlistService();
+    wishlistService
       .getMyWishlist()
-      .then(setWishlist)
+      .then((data) => setWishlist(data))
       .catch((err) => console.log(err));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [idsKey, authMember?._id]);
+  }, []);
 
   if (!authMember) return <Navigate to="/" replace />;
-
-  // O'chirilgan mahsulotlar populate'da null bo'lib keladi — ularni chiqarib tashlaymiz
-  const products: Product[] = wishlist
-    .map((item) => item.productId)
-    .filter((p): p is Product => p !== null);
 
   return (
     <div className="wishlist-page">
       <Container>
         <Box className="page-eyebrow">Saved</Box>
         <Box className="page-title">
-          Wishlist <span className="count">{products.length}</span>
+          Wishlist <span className="count">{wishlist.length}</span>
         </Box>
 
-        {products.length ? (
+        {wishlist.length !== 0 ? (
           <Box className="cards-grid">
-            {products.map((product) => (
-              <ProductCard key={product._id} product={product} onAdd={onAdd} />
+            {wishlist.map((item: Wishlist) => (
+              <ProductCard
+                key={item._id}
+                product={item.productData}
+                onAdd={onAdd}
+                compareItems={compareItems}
+                onCompareToggle={onCompareToggle}
+              />
             ))}
           </Box>
         ) : (

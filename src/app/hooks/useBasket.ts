@@ -1,58 +1,57 @@
 import { useState } from "react";
 import { CartItem } from "../../lib/types/search";
 
-/** Savat — Burak'dagi useBasket bilan bir xil mantiq, localStorage "cartData" da saqlanadi */
 const useBasket = () => {
-  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
-    try {
-      const cartJson = localStorage.getItem("cartData");
-      return cartJson ? JSON.parse(cartJson) : [];
-    } catch {
-      localStorage.removeItem("cartData");
-      return [];
-    }
-  });
+  const cartJson: string | null = localStorage.getItem("cartData"); // savat browser localStorage'da saqlanadi
+  const currentCart = cartJson ? JSON.parse(cartJson) : []; // JSON string -> JavaScript massiv
+  const [cartItems, setCartItems] = useState<CartItem[]>(currentCart);
 
-  const save = (items: CartItem[]) => {
-    setCartItems(items);
-    localStorage.setItem("cartData", JSON.stringify(items));
-  };
-
-  /** Mahsulot qo'shish: bor bo'lsa sonini +1, yo'q bo'lsa yangi qator */
   const onAdd = (input: CartItem) => {
-    const exist = cartItems.find((item) => item._id === input._id);
+    // Savatda shu mahsulot bormi?
+    const exist = cartItems.find((item: CartItem) => item._id === input._id);
+
     if (exist) {
-      save(
-        cartItems.map((item) =>
-          item._id === input._id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item,
-        ),
+      const cartUpdate = cartItems.map((item: CartItem) =>
+        item._id === input._id // ID mos kelsa -> quantity +1
+          ? { ...item, quantity: item.quantity + 1 }
+          : item, // mos kelmasa -> o'zgarishsiz
       );
+      setCartItems(cartUpdate);
+      localStorage.setItem("cartData", JSON.stringify(cartUpdate));
     } else {
-      save([...cartItems, { ...input }]);
+      const cartUpdate = [...cartItems, { ...input }]; // eski + yangi mahsulot
+      setCartItems(cartUpdate);
+      localStorage.setItem("cartData", JSON.stringify(cartUpdate));
     }
   };
 
-  /** Sonini -1, 1 ta qolgan bo'lsa savatdan olib tashlaydi */
   const onRemove = (input: CartItem) => {
-    const exist = cartItems.find((item) => item._id === input._id);
-    if (!exist) return;
+    const exist: any = cartItems.find(
+      (item: CartItem) => item._id === input._id,
+    );
     if (exist.quantity === 1) {
-      save(cartItems.filter((item) => item._id !== input._id));
-    } else {
-      save(
-        cartItems.map((item) =>
-          item._id === input._id
-            ? { ...item, quantity: item.quantity - 1 }
-            : item,
-        ),
+      const cartUpdate = cartItems.filter(
+        (item: CartItem) => item._id !== input._id,
       );
+      setCartItems(cartUpdate);
+      localStorage.setItem("cartData", JSON.stringify(cartUpdate));
+    } else {
+      const cartUpdate = cartItems.map((item: CartItem) =>
+        item._id === input._id
+          ? { ...exist, quantity: exist.quantity - 1 }
+          : item,
+      );
+      setCartItems(cartUpdate);
+      localStorage.setItem("cartData", JSON.stringify(cartUpdate));
     }
   };
 
   const onDelete = (input: CartItem) => {
-    save(cartItems.filter((item) => item._id !== input._id));
+    const cartUpdate = cartItems.filter(
+      (item: CartItem) => item._id !== input._id,
+    );
+    setCartItems(cartUpdate);
+    localStorage.setItem("cartData", JSON.stringify(cartUpdate));
   };
 
   const onDeleteAll = () => {
@@ -60,7 +59,13 @@ const useBasket = () => {
     localStorage.removeItem("cartData");
   };
 
-  return { cartItems, onAdd, onRemove, onDelete, onDeleteAll };
+  return {
+    cartItems,
+    onAdd,
+    onRemove,
+    onDelete,
+    onDeleteAll,
+  };
 };
 
 export default useBasket;

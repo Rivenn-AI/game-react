@@ -9,26 +9,30 @@ class NotificationService {
     this.path = serverApi;
   }
 
-  /** GET /notification/all — oxirgi 50 ta xabar, eng yangisi birinchi */
+  /** Buyurtma jo'natilganda admin tomonidan yaratilgan xabarlar */
   public async getMyNotifications(): Promise<Notification[]> {
     try {
       const url = `${this.path}/notification/all`;
       const result = await axios.get(url, { withCredentials: true });
+      console.log("getMyNotifications", result);
+
       return result.data;
     } catch (err) {
-      console.log("Error, getMyNotifications:", err);
+      console.log("Error, getMyNotifications", err);
       throw err;
     }
   }
 
-  /** POST /notification/read — hammasini o'qilgan deb belgilaydi, javob: { read: true } */
+  /** Hammasini o'qilgan deb belgilaydi — javob: { read: true } */
   public async readMyNotifications(): Promise<boolean> {
     try {
       const url = `${this.path}/notification/read`;
       const result = await axios.post(url, {}, { withCredentials: true });
+      console.log("readMyNotifications", result);
+
       return result.data.read;
     } catch (err) {
-      console.log("Error, readMyNotifications:", err);
+      console.log("Error, readMyNotifications", err);
       throw err;
     }
   }

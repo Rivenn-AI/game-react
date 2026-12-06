@@ -1,80 +1,44 @@
-import { ReactNode, useState } from "react";
+import React, { ReactNode, useState } from "react";
 import { Member } from "../../lib/types/member";
-import { Product } from "../../lib/types/product";
 import { GlobalContext } from "../hooks/useGlobals";
-import { sweetErrorHandling } from "../../lib/sweetAlert";
 
-const MAX_COMPARE = 4;
+const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const [authMember, setAuthMember] = useState<Member | null>(() => {
+    const storedMember = localStorage.getItem("memberData");
 
-/** localStorage'dan xavfsiz o'qish: buzilgan JSON bo'lsa tozalab, default qaytaradi */
-function readStorage<V>(key: string, fallback: V): V {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as V) : fallback;
-  } catch {
-    localStorage.removeItem(key);
-    return fallback;
-  }
-}
+    if (!storedMember) return null;
 
-const ContextProvider = ({ children }: { children: ReactNode }) => {
-  /** AUTH MEMBER */
-  const [authMember, setAuthMemberState] = useState<Member | null>(() =>
-    readStorage<Member | null>("memberData", null),
-  );
+    try {
+      const parsed = JSON.parse(storedMember);
+      return parsed?.member ? parsed.member : parsed;
+    } catch (e) {
+      localStorage.removeItem("memberData");
+      return null;
+    }
+  });
 
-  const setAuthMember = (member: Member | null) => {
-    setAuthMemberState(member ? { ...member } : null);
-    if (member) localStorage.setItem("memberData", JSON.stringify(member));
-    else localStorage.removeItem("memberData");
+  const setAuthMemberHandler = (member: Member | null) => {
+    const cleanMember = (member as any)?.member
+      ? (member as any).member
+      : member;
+
+    // Yangi obyekt referensi bilan React da darhol qayta render bo'lishini ta'minlaymiz
+    setAuthMember(cleanMember ? { ...cleanMember } : null);
+    if (cleanMember) {
+      localStorage.setItem("memberData", JSON.stringify(cleanMember));
+    } else {
+      localStorage.removeItem("memberData");
+    }
   };
 
-  /** ORDER BUILDER */
   const [orderBuilder, setOrderBuilder] = useState<Date>(new Date());
-
-  /** WISHLIST IDS */
-  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
-
-  /** COMPARE */
-  const [compareItems, setCompareItems] = useState<Product[]>(() =>
-    readStorage<Product[]>("compareData", []),
-  );
-
-  const saveCompare = (items: Product[]) => {
-    setCompareItems(items);
-    localStorage.setItem("compareData", JSON.stringify(items));
-  };
-
-  const onCompareToggle = (product: Product) => {
-    const exist = compareItems.some((item) => item._id === product._id);
-    if (exist) {
-      saveCompare(compareItems.filter((item) => item._id !== product._id));
-      return;
-    }
-    if (compareItems.length >= MAX_COMPARE) {
-      sweetErrorHandling(`You can compare up to ${MAX_COMPARE} products.`);
-      return;
-    }
-    saveCompare([...compareItems, product]);
-  };
-
-  const onCompareClear = () => {
-    setCompareItems([]);
-    localStorage.removeItem("compareData");
-  };
-
   return (
     <GlobalContext.Provider
       value={{
         authMember,
-        setAuthMember,
+        setAuthMember: setAuthMemberHandler,
         orderBuilder,
         setOrderBuilder,
-        wishlistIds,
-        setWishlistIds,
-        compareItems,
-        onCompareToggle,
-        onCompareClear,
       }}
     >
       {children}

@@ -1,11 +1,22 @@
 import { useEffect, useState } from "react";
-import { Box, Button, Container, IconButton, Rating, Stack } from "@mui/material";
+import {
+  Box,
+  Button,
+  Container,
+  IconButton,
+  Rating,
+  Stack,
+} from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { FreeMode, Navigation, Thumbs } from "swiper/modules";
+//@ts-ignore
 import "swiper/css";
+//@ts-ignore
 import "swiper/css/free-mode";
+//@ts-ignore
 import "swiper/css/navigation";
+//@ts-ignore
 import "swiper/css/thumbs";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -15,12 +26,14 @@ import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import { createSelector, Dispatch } from "@reduxjs/toolkit";
+import { createSelector } from "reselect";
 import { useDispatch, useSelector } from "react-redux";
+import { Dispatch } from "@reduxjs/toolkit";
 import { Link, useParams } from "react-router-dom";
 import { Product } from "../../../lib/types/product";
 import { Member } from "../../../lib/types/member";
 import { Review } from "../../../lib/types/review";
+import { Wishlist } from "../../../lib/types/wishlist";
 import { CartItem } from "../../../lib/types/search";
 import { setChosenProduct, setReviews, setStore } from "./slice";
 import {
@@ -28,42 +41,65 @@ import {
   retrieveReviews,
   retrieveStore,
 } from "./selector";
+import { setWishlist } from "../wishlistPage/slice";
+import { retrieveWishlist } from "../wishlistPage/selector";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
 import ReviewService from "../../services/ReviewService";
-import { formatPrice, imageUrl } from "../../../lib/config";
+import WishlistService from "../../services/WishlistService";
+import { Messages, serverApi } from "../../../lib/config";
 import { BrandLabel, CollectionLabel } from "../../../lib/enums/product.enum";
-import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
-import useWishlist from "../../hooks/useWishlist";
+import {
+  sweetErrorHandling,
+  sweetTopSmallSuccessAlert,
+} from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
 import Reviews from "./Reviews";
 
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
-  setStore: (data: Member | null) => dispatch(setStore(data)),
+  setStore: (data: Member) => dispatch(setStore(data)),
   setChosenProduct: (data: Product | null) => dispatch(setChosenProduct(data)),
   setReviews: (data: Review[]) => dispatch(setReviews(data)),
+  setWishlist: (data: Wishlist[]) => dispatch(setWishlist(data)),
 });
 
 const chosenProductRetriever = createSelector(
   retrieveChosenProduct,
-  retrieveStore,
-  retrieveReviews,
-  (chosenProduct, store, reviews) => ({ chosenProduct, store, reviews }),
+  (chosenProduct) => ({ chosenProduct }),
 );
+
+const storeRetriever = createSelector(retrieveStore, (store) => ({
+  store,
+}));
+
+const reviewsRetriever = createSelector(retrieveReviews, (reviews) => ({
+  reviews,
+}));
+
+const wishlistRetriever = createSelector(retrieveWishlist, (wishlist) => ({
+  wishlist,
+}));
 
 interface ChosenProductProps {
   onAdd: (item: CartItem) => void;
+  compareItems: Product[];
+  onCompareToggle: (item: Product) => void;
 }
 
-export default function ChosenProduct({ onAdd }: ChosenProductProps) {
+export default function ChosenProduct(props: ChosenProductProps) {
+  const { onAdd, compareItems, onCompareToggle } = props;
   const { productId } = useParams<{ productId: string }>();
-  const { setStore, setChosenProduct, setReviews } = actionDispatch(useDispatch());
-  const { chosenProduct, store, reviews } = useSelector(chosenProductRetriever);
-  const { isLiked, toggleWishlist } = useWishlist();
-  const { compareItems, onCompareToggle } = useGlobals();
+
+  const { setStore, setChosenProduct, setReviews, setWishlist } =
+    actionDispatch(useDispatch());
+  const { chosenProduct } = useSelector(chosenProductRetriever);
+  const { store } = useSelector(storeRetriever);
+  const { reviews } = useSelector(reviewsRetriever);
+  const { wishlist } = useSelector(wishlistRetriever);
+  const { authMember } = useGlobals();
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
-  const [notFound, setNotFound] = useState(false);
+  const [notFound, setNotFound] = useState<boolean>(false);
 
   useEffect(() => {
     if (!productId) return;
@@ -105,21 +141,42 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
   if (!chosenProduct) return <Box className="page-loading" />;
 
   const average = reviews.length
-    ? reviews.reduce((a, r) => a + r.rating, 0) / reviews.length
+    ? reviews.reduce((a: number, r: Review) => a + r.rating, 0) /
+      reviews.length
     : 0;
-  const liked = isLiked(chosenProduct._id);
-  const compared = compareItems.some((item) => item._id === chosenProduct._id);
+  const liked = wishlist.some(
+    (item: Wishlist) => item.productId === chosenProduct._id,
+  );
+  const compared = compareItems.some(
+    (item: Product) => item._id === chosenProduct._id,
+  );
   const soldOut = chosenProduct.productLeftCount <= 0;
 
-  const addToBasket = () => {
+  /** HANDLERS */
+  const addToBasketHandler = () => {
     onAdd({
       _id: chosenProduct._id,
       quantity: 1,
       name: chosenProduct.productName,
       price: chosenProduct.productPrice,
-      image: chosenProduct.productImages[0] ?? "",
+      image: chosenProduct.productImages[0],
     });
-    sweetTopSmallSuccessAlert("Added to cart", 900);
+    sweetTopSmallSuccessAlert("Added to cart", 900).then();
+  };
+
+  // Like / Unlike: backend'da toggle, keyin ro'yxatni qayta olib Redux'ga yozamiz
+  const likeHandler = async () => {
+    try {
+      if (!authMember) throw new Error(Messages.error2);
+
+      const wishlistService = new WishlistService();
+      await wishlistService.toggleWishlist(chosenProduct._id);
+      const data = await wishlistService.getMyWishlist();
+      setWishlist(data);
+    } catch (err) {
+      console.log(err);
+      sweetErrorHandling(err).then();
+    }
   };
 
   return (
@@ -135,40 +192,49 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
             <Swiper
               loop={chosenProduct.productImages.length > 1}
               spaceBetween={10}
-              navigation
+              navigation={true}
               thumbs={{
-                swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null,
+                swiper:
+                  thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null,
               }}
               modules={[FreeMode, Navigation, Thumbs]}
               className="swiper-area"
             >
-              {chosenProduct.productImages.map((ele: string, index: number) => (
-                <SwiperSlide key={index}>
-                  <img
-                    className="slider-image"
-                    src={imageUrl(ele)}
-                    alt={`${chosenProduct.productName} ${index + 1}`}
-                  />
-                </SwiperSlide>
-              ))}
+              {chosenProduct.productImages.map((ele: string, index: number) => {
+                const imagePath = `${serverApi}/${ele}`;
+                return (
+                  <SwiperSlide key={index}>
+                    <img
+                      className="slider-image"
+                      src={imagePath}
+                      alt={`${chosenProduct.productName} ${index + 1}`}
+                    />
+                  </SwiperSlide>
+                );
+              })}
             </Swiper>
-            {chosenProduct.productImages.length > 1 && (
+            {chosenProduct.productImages.length > 1 ? (
               <Swiper
                 onSwiper={setThumbsSwiper}
                 spaceBetween={10}
                 slidesPerView={4}
-                freeMode
-                watchSlidesProgress
+                freeMode={true}
+                watchSlidesProgress={true}
                 modules={[FreeMode, Navigation, Thumbs]}
                 className="thumbs-area"
               >
-                {chosenProduct.productImages.map((ele: string, index: number) => (
-                  <SwiperSlide key={index}>
-                    <img src={imageUrl(ele)} alt="" />
-                  </SwiperSlide>
-                ))}
+                {chosenProduct.productImages.map(
+                  (ele: string, index: number) => {
+                    const imagePath = `${serverApi}/${ele}`;
+                    return (
+                      <SwiperSlide key={index}>
+                        <img src={imagePath} alt="" />
+                      </SwiperSlide>
+                    );
+                  },
+                )}
               </Swiper>
-            )}
+            ) : null}
           </Stack>
 
           {/* O'NG: ma'lumotlar */}
@@ -199,14 +265,16 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
               </Box>
 
               <p className="product-desc">
-                {chosenProduct.productDesc || "No description"}
+                {chosenProduct.productDesc
+                  ? chosenProduct.productDesc
+                  : "No description"}
               </p>
 
               <Box className="product-price-row">
                 <Box>
                   <Box className="price-label">Price:</Box>
                   <Box className="product-price">
-                    {formatPrice(chosenProduct.productPrice)}
+                    ${chosenProduct.productPrice.toLocaleString("en-US")}
                   </Box>
                 </Box>
                 <span className={soldOut ? "stock out" : "stock"}>
@@ -223,14 +291,14 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
                   size="large"
                   startIcon={<ShoppingCartOutlinedIcon />}
                   disabled={soldOut}
-                  onClick={addToBasket}
+                  onClick={addToBasketHandler}
                 >
                   {soldOut ? "Sold out" : "Add to cart"}
                 </Button>
                 <IconButton
                   className={liked ? "round-btn liked" : "round-btn"}
                   aria-label="wishlist"
-                  onClick={() => toggleWishlist(chosenProduct._id)}
+                  onClick={likeHandler}
                 >
                   {liked ? <FavoriteIcon /> : <FavoriteBorderIcon />}
                 </IconButton>
@@ -248,7 +316,7 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
                   <LocalShippingOutlinedIcon />
                   <span>Free delivery on orders from $100</span>
                 </Stack>
-                {store && (
+                {store ? (
                   <Stack direction="row" gap={1.25} alignItems="center">
                     <StorefrontOutlinedIcon />
                     <span>
@@ -256,7 +324,7 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
                       {store.memberPhone ? ` · ${store.memberPhone}` : ""}
                     </span>
                   </Stack>
-                )}
+                ) : null}
               </Stack>
             </Box>
           </Stack>

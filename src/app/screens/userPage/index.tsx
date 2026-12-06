@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Avatar, Box, Container, Stack } from "@mui/material";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import InstagramIcon from "@mui/icons-material/Instagram";
@@ -10,22 +9,11 @@ import { Navigate } from "react-router-dom";
 import dayjs from "dayjs";
 import { Settings } from "./Settings";
 import { useGlobals } from "../../hooks/useGlobals";
-import MemberService from "../../services/MemberService";
-import { imageUrl } from "../../../lib/config";
+import { serverApi } from "../../../lib/config";
 import "../../../css/userPage.css";
 
 export default function UserPage() {
-  const { authMember, setAuthMember } = useGlobals();
-
-  /** Sahifa ochilganda eng so'nggi ma'lumotlarni olamiz (GET /member/detail) */
-  useEffect(() => {
-    if (!authMember) return;
-    new MemberService()
-      .getMemberDetail()
-      .then(setAuthMember)
-      .catch((err) => console.log(err));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const { authMember } = useGlobals();
 
   if (!authMember) return <Navigate to="/" replace />;
 
@@ -38,8 +26,7 @@ export default function UserPage() {
             <Box className="page-eyebrow">Account</Box>
             <Box className="menu-name">Profile settings</Box>
             <Box className="menu-content">
-              {/* key — a'zo yangilanganda forma ham yangi qiymatlar bilan qayta ochiladi */}
-              <Settings key={authMember.updatedAt} />
+              <Settings />
             </Box>
           </Stack>
 
@@ -48,7 +35,11 @@ export default function UserPage() {
             <Box className="order-info-box">
               <Stack alignItems="center">
                 <Avatar
-                  src={imageUrl(authMember.memberImage, "/icons/default-user.svg")}
+                  src={
+                    authMember.memberImage
+                      ? `${serverApi}/${authMember.memberImage}`
+                      : "/icons/default-user.svg"
+                  }
                   alt={authMember.memberNick}
                   className="order-user-avatar"
                 />

@@ -15,12 +15,12 @@ export interface Product {
   productDesc?: string;
   productImages: string[];
   productViews: number;
-  createdAt: string;
-  updatedAt: string;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface ProductInquiry {
-  order: "createdAt" | "productPrice" | "productViews";
+  order: string;
   page: number;
   limit: number;
   productCollection?: ProductCollection;

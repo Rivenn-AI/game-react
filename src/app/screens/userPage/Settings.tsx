@@ -1,8 +1,9 @@
-import { ChangeEvent, useEffect, useState } from "react";
+import { useState } from "react";
 import { Box, Button } from "@mui/material";
 import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
-import { imageUrl, Messages } from "../../../lib/config";
+import { Messages, serverApi } from "../../../lib/config";
 import { MemberUpdateInput } from "../../../lib/types/member";
+import { T } from "../../../lib/types/common";
 import {
   sweetErrorHandling,
   sweetTopSmallSuccessAlert,
@@ -10,69 +11,83 @@ import {
 import MemberService from "../../services/MemberService";
 import { useGlobals } from "../../hooks/useGlobals";
 
-const VALID_IMAGE_TYPES = ["image/jpg", "image/jpeg", "image/png"];
-
 export function Settings() {
   const { authMember, setAuthMember } = useGlobals();
   const [memberImage, setMemberImage] = useState<string>(
-    imageUrl(authMember?.memberImage, "/icons/default-user.svg"),
+    authMember?.memberImage
+      ? `${serverApi}/${authMember.memberImage}`
+      : "/icons/default-user.svg",
   );
-  const [saving, setSaving] = useState(false);
-  const [memberUpdateInput, setMemberUpdateInput] = useState<MemberUpdateInput>({
-    memberNick: authMember?.memberNick ?? "",
-    memberPhone: authMember?.memberPhone ?? "",
-    memberAddress: authMember?.memberAddress ?? "",
-    memberDesc: authMember?.memberDesc ?? "",
-  });
+  const [memberUpdateInput, setMemberUpdateInput] = useState<MemberUpdateInput>(
+    {
+      memberNick: authMember?.memberNick,
+      memberPhone: authMember?.memberPhone,
+      memberAddress: authMember?.memberAddress,
+      memberDesc: authMember?.memberDesc,
+      memberImage: authMember?.memberImage,
+    },
+  );
 
-  /** Tanlangan rasm uchun yaratilgan vaqtinchalik URL'ni tozalaymiz (xotira oqmasin) */
-  useEffect(() => {
-    return () => {
-      if (memberImage.startsWith("blob:")) URL.revokeObjectURL(memberImage);
-    };
-  }, [memberImage]);
-
-  /** HANDLERS — bitta umumiy handler: input'ning name atributi bo'yicha */
-  const inputHandler = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    const { name, value } = e.target;
-    setMemberUpdateInput({ ...memberUpdateInput, [name]: value });
+  /** HANDLERS **/
+  const memberNickHandler = (e: T) => {
+    memberUpdateInput.memberNick = e.target.value;
+    setMemberUpdateInput({ ...memberUpdateInput });
   };
 
-  const memberImageViewer = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!VALID_IMAGE_TYPES.includes(file.type)) {
-      sweetErrorHandling(Messages.error5);
-      return;
-    }
-    setMemberUpdateInput({ ...memberUpdateInput, memberImage: file });
-    setMemberImage(URL.createObjectURL(file));
+  const memberPhoneHandler = (e: T) => {
+    memberUpdateInput.memberPhone = e.target.value;
+    setMemberUpdateInput({ ...memberUpdateInput });
+  };
+
+  const memberAddressHandler = (e: T) => {
+    memberUpdateInput.memberAddress = e.target.value;
+    setMemberUpdateInput({ ...memberUpdateInput });
+  };
+
+  const memberDescriptionHandler = (e: T) => {
+    memberUpdateInput.memberDesc = e.target.value;
+    setMemberUpdateInput({ ...memberUpdateInput });
   };
 
   const handleSubmitButton = async () => {
     try {
       if (!authMember) throw new Error(Messages.error2);
-      if (!memberUpdateInput.memberNick?.trim() || !memberUpdateInput.memberPhone?.trim()) {
-        throw new Error("Username and phone are required!");
+
+      if (
+        memberUpdateInput.memberNick === "" ||
+        memberUpdateInput.memberPhone === "" ||
+        memberUpdateInput.memberAddress === "" ||
+        memberUpdateInput.memberDesc === ""
+      ) {
+        throw new Error(Messages.error3);
       }
 
-      setSaving(true);
       const memberService = new MemberService();
-      const updatedMember = await memberService.updateMember({
-        ...memberUpdateInput,
-        memberNick: memberUpdateInput.memberNick.trim(),
-        memberPhone: memberUpdateInput.memberPhone.trim(),
-      });
+      const updatedMember = await memberService.updateMember(memberUpdateInput);
       setAuthMember(updatedMember);
       await sweetTopSmallSuccessAlert("Profile updated!", 900);
     } catch (err) {
       console.log(err);
       await sweetErrorHandling(err);
-    } finally {
-      setSaving(false);
     }
+  };
+
+  const memberImageViewer = (e: T) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    console.log("file:", file);
+    const fileType = file.type;
+    const validateImageTypes = ["image/jpg", "image/jpeg", "image/png"];
+
+    if (!validateImageTypes.includes(fileType)) {
+      sweetErrorHandling(new Error(Messages.error5)).then();
+      return;
+    }
+
+    memberUpdateInput.memberImage = file;
+    setMemberUpdateInput({ ...memberUpdateInput });
+    setMemberImage(URL.createObjectURL(file));
   };
 
   return (
@@ -107,8 +122,9 @@ export function Settings() {
             className="spec-input"
             type="text"
             name="memberNick"
+            placeholder={authMember?.memberNick ?? "Username"}
             value={memberUpdateInput.memberNick ?? ""}
-            onChange={inputHandler}
+            onChange={memberNickHandler}
           />
         </div>
       </Box>
@@ -119,8 +135,9 @@ export function Settings() {
             className="spec-input"
             type="text"
             name="memberPhone"
+            placeholder={authMember?.memberPhone ?? "no phone"}
             value={memberUpdateInput.memberPhone ?? ""}
-            onChange={inputHandler}
+            onChange={memberPhoneHandler}
           />
         </div>
         <div className="short-input">
@@ -131,7 +148,7 @@ export function Settings() {
             name="memberAddress"
             placeholder="City, street"
             value={memberUpdateInput.memberAddress ?? ""}
-            onChange={inputHandler}
+            onChange={memberAddressHandler}
           />
         </div>
       </Box>
@@ -143,7 +160,7 @@ export function Settings() {
             name="memberDesc"
             placeholder="Favourite games, your setup..."
             value={memberUpdateInput.memberDesc ?? ""}
-            onChange={inputHandler}
+            onChange={memberDescriptionHandler}
           />
         </div>
       </Box>
@@ -151,7 +168,6 @@ export function Settings() {
         <Button
           variant="contained"
           className="save-btn"
-          disabled={saving}
           onClick={handleSubmitButton}
         >
           Save changes

@@ -1,6 +1,5 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 import { WishlistPageState } from "../../../lib/types/screen";
-import { WishlistItem } from "../../../lib/types/wishlist";
 
 const initialState: WishlistPageState = {
   wishlist: [],
@@ -10,7 +9,7 @@ const wishlistPageSlice = createSlice({
   name: "wishlistPage",
   initialState,
   reducers: {
-    setWishlist: (state, action: PayloadAction<WishlistItem[]>) => {
+    setWishlist: (state, action) => {
       state.wishlist = action.payload;
     },
   },

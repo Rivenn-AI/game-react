@@ -1,13 +1,14 @@
 import { Avatar, Box, Container, Stack } from "@mui/material";
 import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined";
 import { useSelector } from "react-redux";
-import { createSelector } from "@reduxjs/toolkit";
+import { createSelector } from "reselect";
 import { retrieveTopUsers } from "./selector";
 import { tournaments } from "../../../lib/data/tournaments";
-import { imageUrl } from "../../../lib/config";
+import { serverApi } from "../../../lib/config";
+import { Member } from "../../../lib/types/member";
 import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 
-/** REDUX SELECTOR */
+/** REDUX SLICE & SELECTOR */
 const topUsersRetriever = createSelector(retrieveTopUsers, (topUsers) => ({
   topUsers,
 }));
@@ -62,11 +63,15 @@ export default function Tournaments() {
               <EmojiEventsOutlinedIcon /> Top gamers
             </Stack>
             <Box className="lb-list">
-              {topUsers.map((member, index) => (
+              {topUsers.map((member: Member, index: number) => (
                 <Stack key={member._id} direction="row" className="lb-item">
                   <span className="lb-rank">{index + 1}</span>
                   <Avatar
-                    src={imageUrl(member.memberImage) || undefined}
+                    src={
+                      member.memberImage
+                        ? `${serverApi}/${member.memberImage}`
+                        : undefined
+                    }
                     alt={member.memberNick}
                     sx={{ width: 40, height: 40 }}
                   >

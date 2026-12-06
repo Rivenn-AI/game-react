@@ -1,18 +1,15 @@
-/** Backend .populate("memberId", "memberNick memberImage") qiladi */
-export interface ReviewAuthor {
-  _id: string;
-  memberNick: string;
-  memberImage?: string | null;
-}
+import { Member } from "./member";
 
 export interface Review {
   _id: string;
-  memberId: ReviewAuthor | null; // a'zo o'chirilgan bo'lsa null keladi
+  memberId: string;
   productId: string;
   rating: number;
   comment: string;
-  createdAt: string;
-  updatedAt: string;
+  createdAt: Date;
+  updatedAt: Date;
+  /** Backend aggregate ($lookup) orqali qo'shiladi **/
+  memberData?: Member;
 }
 
 export interface ReviewInput {

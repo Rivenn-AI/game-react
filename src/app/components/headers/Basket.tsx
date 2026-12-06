@@ -8,11 +8,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import { useNavigate } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
-import {
-  formatPrice,
-  getDeliveryCost,
-  imageUrl,
-} from "../../../lib/config";
+import { serverApi } from "../../../lib/config";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
@@ -35,24 +31,30 @@ export default function Basket(props: BasketProps) {
   const itemsPrice = cartItems.reduce(
     (a: number, c: CartItem) => a + c.quantity * c.price,
     0,
-  );
-  const shippingCost = getDeliveryCost(itemsPrice);
+  ); // Savatdagi mahsulotlar narxi
+  const shippingCost: number = itemsPrice < 100 ? 5 : 0; // backend'dagi qoida bilan bir xil
   const totalPrice = itemsPrice + shippingCost;
-  const itemsCount = cartItems.reduce((a, c) => a + c.quantity, 0);
+  const itemsCount = cartItems.reduce(
+    (a: number, c: CartItem) => a + c.quantity,
+    0,
+  );
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
   /** HANDLERS **/
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) =>
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(e.currentTarget);
-  const handleClose = () => setAnchorEl(null);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 
   const proceedOrderHandler = async () => {
     try {
       handleClose();
       if (!authMember) {
-        setLoginOpen(true);
+        setLoginOpen(true); // login bo'lmagan bo'lsa — login oynasi ochiladi
         return;
       }
       const order = new OrderService();
@@ -62,7 +64,7 @@ export default function Basket(props: BasketProps) {
       navigate("/orders");
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err);
+      sweetErrorHandling(err).then();
     }
   };
 
@@ -99,7 +101,7 @@ export default function Basket(props: BasketProps) {
                   size="small"
                   color="inherit"
                   startIcon={<DeleteOutlineIcon />}
-                  onClick={onDeleteAll}
+                  onClick={() => onDeleteAll()}
                 >
                   Clear
                 </Button>
@@ -108,48 +110,47 @@ export default function Basket(props: BasketProps) {
           </Box>
 
           <Box className="orders-wrapper">
-            {cartItems.map((item: CartItem) => (
-              <Box className="basket-info-box" key={item._id}>
-                <img
-                  src={imageUrl(item.image)}
-                  className="product-img"
-                  alt={item.name}
-                />
-                <Box className="product-info">
-                  <span className="product-name">{item.name}</span>
-                  <span className="product-price">
-                    {formatPrice(item.price)} × {item.quantity}
-                  </span>
+            {cartItems.map((item: CartItem) => {
+              const imagePath = `${serverApi}/${item.image}`;
+              return (
+                <Box className="basket-info-box" key={item._id}>
+                  <img src={imagePath} className="product-img" alt={item.name} />
+                  <Box className="product-info">
+                    <span className="product-name">{item.name}</span>
+                    <span className="product-price">
+                      ${item.price.toLocaleString("en-US")} × {item.quantity}
+                    </span>
+                  </Box>
+                  <Box className="qty-box">
+                    <button onClick={() => onRemove(item)} aria-label="decrease">
+                      −
+                    </button>
+                    <span>{item.quantity}</span>
+                    <button onClick={() => onAdd(item)} aria-label="increase">
+                      +
+                    </button>
+                  </Box>
+                  <IconButton
+                    size="small"
+                    className="cancel-btn"
+                    aria-label="remove"
+                    onClick={() => onDelete(item)}
+                  >
+                    <CloseIcon fontSize="small" />
+                  </IconButton>
                 </Box>
-                <Box className="qty-box">
-                  <button onClick={() => onRemove(item)} aria-label="decrease">
-                    −
-                  </button>
-                  <span>{item.quantity}</span>
-                  <button onClick={() => onAdd(item)} aria-label="increase">
-                    +
-                  </button>
-                </Box>
-                <IconButton
-                  size="small"
-                  className="cancel-btn"
-                  aria-label="remove"
-                  onClick={() => onDelete(item)}
-                >
-                  <CloseIcon fontSize="small" />
-                </IconButton>
-              </Box>
-            ))}
+              );
+            })}
           </Box>
 
-          {cartItems.length !== 0 && (
+          {cartItems.length !== 0 ? (
             <Box className="basket-order">
               <Box className="price">
                 <span>
-                  Items {formatPrice(itemsPrice)} + delivery{" "}
-                  {formatPrice(shippingCost)}
+                  Items ${itemsPrice.toLocaleString("en-US")} + delivery $
+                  {shippingCost}
                 </span>
-                <strong>Total {formatPrice(totalPrice)}</strong>
+                <strong>Total ${totalPrice.toLocaleString("en-US")}</strong>
               </Box>
               <Button
                 startIcon={<ShoppingCartOutlinedIcon />}
@@ -160,7 +161,7 @@ export default function Basket(props: BasketProps) {
                 Order
               </Button>
             </Box>
-          )}
+          ) : null}
         </Stack>
       </Menu>
     </Box>

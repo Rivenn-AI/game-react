@@ -1,8 +1,5 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 import { HomePageState } from "../../../lib/types/screen";
-import { Product } from "../../../lib/types/product";
-import { Member } from "../../../lib/types/member";
-import { Review } from "../../../lib/types/review";
 
 const initialState: HomePageState = {
   popularProducts: [],
@@ -15,16 +12,17 @@ const homePageSlice = createSlice({
   name: "homePage",
   initialState,
   reducers: {
-    setPopularProducts: (state, action: PayloadAction<Product[]>) => {
+    setPopularProducts: (state, action) => {
       state.popularProducts = action.payload;
+      /// *** 4 *** Ma'lumot endi global Redux Store'da!
     },
-    setNewProducts: (state, action: PayloadAction<Product[]>) => {
+    setNewProducts: (state, action) => {
       state.newProducts = action.payload;
     },
-    setTopUsers: (state, action: PayloadAction<Member[]>) => {
+    setTopUsers: (state, action) => {
       state.topUsers = action.payload;
     },
-    setLatestReviews: (state, action: PayloadAction<Review[]>) => {
+    setLatestReviews: (state, action) => {
       state.latestReviews = action.payload;
     },
   },

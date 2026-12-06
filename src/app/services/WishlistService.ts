@@ -1,6 +1,6 @@
 import axios from "axios";
 import { serverApi } from "../../lib/config";
-import { WishlistItem, WishlistToggleResult } from "../../lib/types/wishlist";
+import { Wishlist } from "../../lib/types/wishlist";
 
 class WishlistService {
   private readonly path: string;
@@ -9,30 +9,33 @@ class WishlistService {
     this.path = serverApi;
   }
 
-  /** POST /wishlist/toggle — body: { productId }, javob: { liked: boolean } */
-  public async toggleWishlist(productId: string): Promise<WishlistToggleResult> {
+  /** Like / Unlike — javob: { liked: boolean } */
+  public async toggleWishlist(productId: string): Promise<boolean> {
     try {
       const url = `${this.path}/wishlist/toggle`;
       const result = await axios.post(
         url,
-        { productId },
+        { productId: productId },
         { withCredentials: true },
       );
-      return result.data;
+      console.log("toggleWishlist", result);
+
+      return result.data.liked;
     } catch (err) {
-      console.log("Error, toggleWishlist:", err);
+      console.log("Error, toggleWishlist", err);
       throw err;
     }
   }
 
-  /** GET /wishlist/all — productId ichida to'liq Product keladi (populate) */
-  public async getMyWishlist(): Promise<WishlistItem[]> {
+  public async getMyWishlist(): Promise<Wishlist[]> {
     try {
       const url = `${this.path}/wishlist/all`;
       const result = await axios.get(url, { withCredentials: true });
+      console.log("getMyWishlist", result);
+
       return result.data;
     } catch (err) {
-      console.log("Error, getMyWishlist:", err);
+      console.log("Error, getMyWishlist", err);
       throw err;
     }
   }

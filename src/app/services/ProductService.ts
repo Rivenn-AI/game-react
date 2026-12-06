@@ -9,37 +9,35 @@ class ProductService {
     this.path = serverApi;
   }
 
-  /** GET /product/all?order=&page=&limit=&productCollection=&productBrand=&search= */
+  /// *** 3 *** BACKENDDAN MA'LUMOT OLIB KELISH
   public async getProducts(input: ProductInquiry): Promise<Product[]> {
     try {
-      // URLSearchParams qiymatlarni o'zi encode qiladi (masalan, "rtx 4090" -> "rtx+4090")
-      const params = new URLSearchParams({
-        order: input.order,
-        page: String(input.page),
-        limit: String(input.limit),
-      });
+      let url = `${this.path}/product/all?order=${input.order}&page=${input.page}&limit=${input.limit}`;
       if (input.productCollection)
-        params.append("productCollection", input.productCollection);
-      if (input.productBrand) params.append("productBrand", input.productBrand);
-      if (input.search) params.append("search", input.search);
+        url += `&productCollection=${input.productCollection}`;
+      if (input.productBrand) url += `&productBrand=${input.productBrand}`;
+      if (input.search) url += `&search=${input.search}`;
 
-      const url = `${this.path}/product/all?${params.toString()}`;
       const result = await axios.get(url);
+      console.log("getProducts", result);
+
       return result.data;
     } catch (err) {
-      console.log("Error, getProducts:", err);
+      console.log("Error, getProducts", err);
       throw err;
     }
   }
 
-  /** GET /product/:id — retrieveAuth bor, shuning uchun cookie ham yuboramiz */
   public async getProduct(productId: string): Promise<Product> {
     try {
       const url = `${this.path}/product/${productId}`;
+      // Cookie yuboramiz — login bo'lgan bo'lsa backend ko'rishni (view) hisoblaydi
       const result = await axios.get(url, { withCredentials: true });
+      console.log("getProduct", result);
+
       return result.data;
     } catch (err) {
-      console.log("Error, getProduct:", err);
+      console.log("Error, getProduct", err);
       throw err;
     }
   }

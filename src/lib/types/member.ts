@@ -6,18 +6,25 @@ export interface Member {
   memberStatus: MemberStatus;
   memberNick: string;
   memberPhone: string;
-  memberAddress?: string | null;
-  memberDesc?: string | null;
-  memberImage?: string | null;
+  memberPassword?: string;
+  memberAddress?: string;
+  memberDesc?: string;
+  memberImage?: string;
   memberPoints: number;
-  createdAt: string;
-  updatedAt: string;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface MemberInput {
+  memberType?: MemberType;
+  memberStatus?: MemberStatus;
   memberNick: string;
   memberPhone: string;
   memberPassword: string;
+  memberAddress?: string;
+  memberDesc?: string;
+  memberImage?: string;
+  memberPoints?: number;
 }
 
 export interface LoginInput {
@@ -28,13 +35,8 @@ export interface LoginInput {
 export interface MemberUpdateInput {
   memberNick?: string;
   memberPhone?: string;
+  memberPassword?: string;
   memberAddress?: string;
   memberDesc?: string;
-  memberImage?: File;
-}
-
-/** Backend login/signup javobi: { member, accessToken } */
-export interface AuthResponse {
-  member: Member;
-  accessToken: string;
+  memberImage?: any; // eski rasm yo'li (string) yoki yangi tanlangan File
 }

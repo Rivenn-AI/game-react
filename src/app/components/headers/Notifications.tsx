@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Badge, Box, IconButton, Menu } from "@mui/material";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
@@ -11,45 +11,49 @@ import { useGlobals } from "../../hooks/useGlobals";
 
 dayjs.extend(relativeTime);
 
-const POLL_MS = 60_000; // har daqiqada yangi xabarlarni tekshiramiz
-
-/** Buyurtma jo'natilganda admin yaratgan xabarlar (GET /notification/all) */
+/** Admin buyurtmani jo'natganda (SHIPPED) yozilgan xabarlar — GET /notification/all */
 export default function Notifications() {
   const { orderBuilder } = useGlobals();
   const navigate = useNavigate();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
-  const unread = notifications.filter((n) => !n.isRead).length;
+  const unread = notifications.filter(
+    (item: Notification) => !item.isRead,
+  ).length;
 
-  const loadNotifications = useCallback(() => {
-    const service = new NotificationService();
-    service
-      .getMyNotifications()
-      .then(setNotifications)
-      .catch((err) => console.log(err));
-  }, []);
-
+  // Sahifa ochilganda va buyurtmalar o'zgarganda (orderBuilder) xabarlarni olamiz
   useEffect(() => {
-    loadNotifications();
-    const timer = setInterval(loadNotifications, POLL_MS);
-    return () => clearInterval(timer);
-  }, [loadNotifications, orderBuilder]);
+    const notification = new NotificationService();
+    notification
+      .getMyNotifications()
+      .then((data) => setNotifications(data))
+      .catch((err) => console.log(err));
+  }, [orderBuilder]);
 
-  /** Ochilganda hammasini o'qilgan deb belgilaymiz (POST /notification/read) */
+  /** HANDLERS */
+  // Qo'ng'iroqcha bosilganda: eng yangi ro'yxatni olamiz va o'qilgan deb belgilaymiz
   const handleOpen = async (e: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(e.currentTarget);
-    if (unread === 0) return;
     try {
-      const service = new NotificationService();
-      await service.readMyNotifications();
-      setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+      const notification = new NotificationService();
+      const data = await notification.getMyNotifications();
+      setNotifications(data);
+
+      const hasUnread = data.some((item: Notification) => !item.isRead);
+      if (hasUnread) await notification.readMyNotifications();
     } catch (err) {
       console.log(err);
     }
   };
 
-  const handleClose = () => setAnchorEl(null);
+  // Yopilganda hammasi o'qilgan bo'lib ko'rinadi
+  const handleClose = () => {
+    setAnchorEl(null);
+    setNotifications(
+      notifications.map((item: Notification) => ({ ...item, isRead: true })),
+    );
+  };
 
   return (
     <Box>
@@ -75,7 +79,7 @@ export default function Notifications() {
           {notifications.length === 0 ? (
             <Box className="notify-empty">No notifications yet</Box>
           ) : (
-            notifications.map((item) => (
+            notifications.map((item: Notification) => (
               <Box
                 key={item._id}
                 className={item.isRead ? "notify-item" : "notify-item unread"}

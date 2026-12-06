@@ -1,12 +1,14 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { configureStore, ThunkAction, Action } from "@reduxjs/toolkit";
+import reduxLogger from "redux-logger";
 import HomePageReducer from "./screens/homePage/slice";
 import ProductsPageReducer from "./screens/productPage/slice";
 import OrdersPageReducer from "./screens/orderPage/slice";
 import WishlistPageReducer from "./screens/wishlistPage/slice";
 
-// Redux DevTools configureStore ichida avtomatik yoqilgan —
-// brauzerda "Redux DevTools" kengaytmasi orqali har bir action'ni ko'rish mumkin.
 export const store = configureStore({
+  middleware: (getDefaultMiddleware) =>
+    //@ts-ignore
+    getDefaultMiddleware().concat(reduxLogger),
   reducer: {
     homePage: HomePageReducer,
     productsPage: ProductsPageReducer,
@@ -17,3 +19,9 @@ export const store = configureStore({
 
 export type AppDispatch = typeof store.dispatch;
 export type RootState = ReturnType<typeof store.getState>;
+export type AppThunk<ReturnType = void> = ThunkAction<
+  ReturnType,
+  RootState,
+  unknown,
+  Action<string>
+>;

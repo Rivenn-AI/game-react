@@ -1,6 +1,5 @@
 import { Box, Container, Stack } from "@mui/material";
-import { Link } from "react-router-dom";
-import Logo from "../logo";
+import { Link, NavLink } from "react-router-dom";
 import { useGlobals } from "../../hooks/useGlobals";
 
 export default function Footer() {
@@ -11,7 +10,9 @@ export default function Footer() {
       <Container>
         <Stack className="footer-top">
           <Stack className="footer-about">
-            <Logo />
+            <NavLink to="/" className="brand-logo">
+              GAME<span>STORE</span>
+            </NavLink>
             <Box className="foot-desc-txt">
               GameStore brings gaming PCs, laptops, monitors and gear to players
               who care about every frame. Built by gamers, for gamers.
@@ -44,7 +45,7 @@ export default function Footer() {
                 </Box>
                 <Box className="find-us">
                   <span>P.</span>
-                  <div>+998 90 000 00 00</div>
+                  <div>+82 010 000 00 00</div>
                 </Box>
                 <Box className="find-us">
                   <span>E.</span>

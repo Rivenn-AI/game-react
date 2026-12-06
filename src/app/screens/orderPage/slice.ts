@@ -1,6 +1,5 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 import { OrdersPageState } from "../../../lib/types/screen";
-import { Order } from "../../../lib/types/order";
 
 const initialState: OrdersPageState = {
   pausedOrders: [],
@@ -13,16 +12,16 @@ const ordersPageSlice = createSlice({
   name: "ordersPage",
   initialState,
   reducers: {
-    setPausedOrders: (state, action: PayloadAction<Order[]>) => {
+    setPausedOrders: (state, action) => {
       state.pausedOrders = action.payload;
     },
-    setProcessOrders: (state, action: PayloadAction<Order[]>) => {
+    setProcessOrders: (state, action) => {
       state.processOrders = action.payload;
     },
-    setShippedOrders: (state, action: PayloadAction<Order[]>) => {
+    setShippedOrders: (state, action) => {
       state.shippedOrders = action.payload;
     },
-    setFinishedOrders: (state, action: PayloadAction<Order[]>) => {
+    setFinishedOrders: (state, action) => {
       state.finishedOrders = action.payload;
     },
   },

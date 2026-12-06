@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { Avatar, Box, Button, IconButton, Rating, Stack } from "@mui/material";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
-import { createSelector, Dispatch } from "@reduxjs/toolkit";
+import { createSelector } from "reselect";
 import { useDispatch, useSelector } from "react-redux";
+import { Dispatch } from "@reduxjs/toolkit";
 import dayjs from "dayjs";
 import { retrieveReviews } from "./selector";
 import { setReviews } from "./slice";
-import { Review } from "../../../lib/types/review";
+import { Review, ReviewInput } from "../../../lib/types/review";
+import { T } from "../../../lib/types/common";
 import ReviewService from "../../services/ReviewService";
 import { useGlobals } from "../../hooks/useGlobals";
-import { imageUrl, Messages } from "../../../lib/config";
+import { Messages, serverApi } from "../../../lib/config";
 import {
   sweetConfirm,
   sweetErrorHandling,
@@ -20,53 +22,72 @@ import {
 const actionDispatch = (dispatch: Dispatch) => ({
   setReviews: (data: Review[]) => dispatch(setReviews(data)),
 });
-const reviewsRetriever = createSelector(retrieveReviews, (reviews) => ({ reviews }));
 
-/** Sharhlar: ro'yxat (GET /review/:productId), yozish (POST /review/create), o'chirish (DELETE /review/:id) */
-export default function Reviews({ productId }: { productId: string }) {
+const reviewsRetriever = createSelector(retrieveReviews, (reviews) => ({
+  reviews,
+}));
+
+interface ReviewsProps {
+  productId: string;
+}
+
+/** Sharhlar (comment): ro'yxat, yozish va o'z sharhini o'chirish */
+export default function Reviews(props: ReviewsProps) {
+  const { productId } = props;
   const { setReviews } = actionDispatch(useDispatch());
   const { reviews } = useSelector(reviewsRetriever);
   const { authMember } = useGlobals();
   const [rating, setRating] = useState<number | null>(5);
-  const [comment, setComment] = useState("");
-  const [sending, setSending] = useState(false);
+  const [comment, setComment] = useState<string>("");
 
-  const reloadReviews = async () => {
-    const review = new ReviewService();
-    setReviews(await review.getProductReviews(productId));
+  /** HANDLERS */
+  const ratingHandler = (e: T, value: number | null) => {
+    setRating(value);
   };
 
-  const submitHandler = async () => {
+  const commentHandler = (e: T) => {
+    setComment(e.target.value);
+  };
+
+  const submitReviewHandler = async () => {
     try {
       if (!authMember) throw new Error(Messages.error2);
-      if (!comment.trim()) throw new Error(Messages.error4);
-      if (!rating) throw new Error("Please choose a rating!");
+      if (comment.trim() === "") throw new Error(Messages.error4);
+      if (!rating) throw new Error(Messages.error3);
 
-      setSending(true);
+      const input: ReviewInput = {
+        productId: productId,
+        rating: rating,
+        comment: comment,
+      };
       const review = new ReviewService();
-      await review.createReview({ productId, rating, comment: comment.trim() });
+      await review.createReview(input);
+
+      // Ro'yxatni qayta olib, Redux'ga yozamiz
+      const data = await review.getProductReviews(productId);
+      setReviews(data);
       setComment("");
       setRating(5);
-      await reloadReviews();
-      sweetTopSmallSuccessAlert("Thanks for your review!", 1200);
+      sweetTopSmallSuccessAlert("Thanks for your review!", 1200).then();
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err);
-    } finally {
-      setSending(false);
+      sweetErrorHandling(err).then();
     }
   };
 
-  const deleteHandler = async (reviewId: string) => {
+  const deleteReviewHandler = async (reviewId: string) => {
     try {
-      const confirmed = await sweetConfirm("Delete your review?", "Delete");
-      if (!confirmed) return;
-      const review = new ReviewService();
-      await review.deleteReview(reviewId);
-      await reloadReviews();
+      const confirmation = await sweetConfirm("Delete your review?", "Delete");
+      if (confirmation) {
+        const review = new ReviewService();
+        await review.deleteReview(reviewId);
+
+        const data = await review.getProductReviews(productId);
+        setReviews(data);
+      }
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err);
+      sweetErrorHandling(err).then();
     }
   };
 
@@ -82,22 +103,14 @@ export default function Reviews({ productId }: { productId: string }) {
           <Box className="review-form-title">Write a review</Box>
           {authMember ? (
             <>
-              <Rating
-                value={rating}
-                onChange={(_e, value) => setRating(value)}
-                size="large"
-              />
+              <Rating value={rating} onChange={ratingHandler} size="large" />
               <textarea
                 placeholder="What did you like or dislike?"
                 value={comment}
                 maxLength={1000}
-                onChange={(e) => setComment(e.target.value)}
+                onChange={commentHandler}
               />
-              <Button
-                variant="contained"
-                disabled={sending}
-                onClick={submitHandler}
-              >
+              <Button variant="contained" onClick={submitReviewHandler}>
                 Submit
               </Button>
             </>
@@ -108,17 +121,21 @@ export default function Reviews({ productId }: { productId: string }) {
 
         {/* Ro'yxat */}
         <Stack className="review-list">
-          {reviews.length === 0 && (
+          {reviews.length === 0 ? (
             <Box className="review-empty">Be the first to review this product.</Box>
-          )}
-          {reviews.map((review) => {
-            const author = review.memberId;
-            const isMine = !!authMember && author?._id === authMember._id;
+          ) : null}
+          {reviews.map((review: Review) => {
+            const author = review.memberData;
+            const isMine = !!authMember && review.memberId === authMember._id;
             return (
               <Box key={review._id} className="review-item">
                 <Stack direction="row" alignItems="center" gap={1.25}>
                   <Avatar
-                    src={imageUrl(author?.memberImage) || undefined}
+                    src={
+                      author?.memberImage
+                        ? `${serverApi}/${author.memberImage}`
+                        : undefined
+                    }
                     alt={author?.memberNick}
                     sx={{ width: 40, height: 40 }}
                   >
@@ -127,22 +144,22 @@ export default function Reviews({ productId }: { productId: string }) {
                   <Box flex={1}>
                     <Box className="review-author">
                       {author?.memberNick ?? "Deleted user"}
-                      {isMine && <span className="you-badge">You</span>}
+                      {isMine ? <span className="you-badge">You</span> : null}
                     </Box>
                     <Box className="review-date">
                       {dayjs(review.createdAt).format("MMM D, YYYY")}
                     </Box>
                   </Box>
                   <Rating value={review.rating} readOnly size="small" />
-                  {isMine && (
+                  {isMine ? (
                     <IconButton
                       size="small"
                       aria-label="delete review"
-                      onClick={() => deleteHandler(review._id)}
+                      onClick={() => deleteReviewHandler(review._id)}
                     >
                       <DeleteOutlineIcon fontSize="small" />
                     </IconButton>
-                  )}
+                  ) : null}
                 </Stack>
                 <p className="review-comment">{review.comment}</p>
               </Box>

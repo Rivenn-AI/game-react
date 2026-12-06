@@ -19,10 +19,10 @@ import { Order, OrderInquiry } from "../../../lib/types/order";
 import { OrderStatus } from "../../../lib/enums/order.enum";
 import OrderService from "../../services/OrderService";
 import { useGlobals } from "../../hooks/useGlobals";
-import { imageUrl } from "../../../lib/config";
+import { serverApi } from "../../../lib/config";
 import "../../../css/order.css";
 
-/** REDUX SLICE */
+/** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
   setPausedOrders: (data: Order[]) => dispatch(setPausedOrders(data)),
   setProcessOrders: (data: Order[]) => dispatch(setProcessOrders(data)),
@@ -30,47 +30,58 @@ const actionDispatch = (dispatch: Dispatch) => ({
   setFinishedOrders: (data: Order[]) => dispatch(setFinishedOrders(data)),
 });
 
-const TAB_BY_NAME: Record<string, string> = {
-  paused: "1",
-  process: "2",
-  shipped: "3",
-  finished: "4",
-};
-
 export default function OrdersPage() {
-  const { setPausedOrders, setProcessOrders, setShippedOrders, setFinishedOrders } =
-    actionDispatch(useDispatch());
+  const {
+    setPausedOrders,
+    setProcessOrders,
+    setShippedOrders,
+    setFinishedOrders,
+  } = actionDispatch(useDispatch());
   const { orderBuilder, authMember } = useGlobals();
   const [searchParams] = useSearchParams();
-  const [value, setValue] = useState(
-    TAB_BY_NAME[searchParams.get("tab") ?? ""] ?? "1",
-  );
+  const [value, setValue] = useState<string>("1");
+  const [orderInquiry] = useState<OrderInquiry>({
+    page: 1,
+    limit: 20,
+    orderStatus: OrderStatus.PAUSE,
+  });
 
-  /** Bildirishnomadan kelinsa (?tab=shipped) kerakli tabni ochamiz */
-  const tabParam = searchParams.get("tab");
+  // Bildirishnomadan kelinsa (/orders?tab=shipped) "Shipped" tabini ochamiz
+  const tab = searchParams.get("tab");
   useEffect(() => {
-    if (tabParam && TAB_BY_NAME[tabParam]) setValue(TAB_BY_NAME[tabParam]);
-  }, [tabParam]);
+    if (tab === "shipped") setValue("3");
+  }, [tab]);
 
-  /** orderBuilder o'zgarganda (buyurtma yaratildi / statusi o'zgardi) 4 ta ro'yxatni qayta yuklaymiz */
+  // orderBuilder o'zgarganda (buyurtma yaratildi / statusi o'zgardi) ro'yxatlar qayta yuklanadi
   useEffect(() => {
-    if (!authMember) return;
     const order = new OrderService();
-    const inquiry = (orderStatus: OrderStatus): OrderInquiry => ({
-      page: 1,
-      limit: 20,
-      orderStatus,
-    });
 
-    order.getMyOrders(inquiry(OrderStatus.PAUSE)).then(setPausedOrders).catch(console.log);
-    order.getMyOrders(inquiry(OrderStatus.PROCESS)).then(setProcessOrders).catch(console.log);
-    order.getMyOrders(inquiry(OrderStatus.SHIPPED)).then(setShippedOrders).catch(console.log);
-    order.getMyOrders(inquiry(OrderStatus.FINISH)).then(setFinishedOrders).catch(console.log);
+    order
+      .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.PAUSE })
+      .then((data) => setPausedOrders(data))
+      .catch((err) => console.log(err));
+
+    order
+      .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.PROCESS })
+      .then((data) => setProcessOrders(data))
+      .catch((err) => console.log(err));
+
+    order
+      .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.SHIPPED })
+      .then((data) => setShippedOrders(data))
+      .catch((err) => console.log(err));
+
+    order
+      .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.FINISH })
+      .then((data) => setFinishedOrders(data))
+      .catch((err) => console.log(err));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [orderBuilder, authMember?._id]);
+  }, [orderInquiry, orderBuilder]);
 
   /** HANDLERS */
-  const handleChange = (_e: SyntheticEvent, newValue: string) => setValue(newValue);
+  const handleChange = (e: SyntheticEvent, newValue: string) => {
+    setValue(newValue);
+  };
 
   if (!authMember) return <Navigate to="/" replace />;
 
@@ -110,7 +121,11 @@ export default function OrdersPage() {
           <Box className="order-info-box">
             <Box className="member-box">
               <Avatar
-                src={imageUrl(authMember.memberImage, "/icons/default-user.svg")}
+                src={
+                  authMember.memberImage
+                    ? `${serverApi}/${authMember.memberImage}`
+                    : "/icons/default-user.svg"
+                }
                 alt={authMember.memberNick}
                 className="order-user-avatar"
               />
@@ -122,14 +137,20 @@ export default function OrdersPage() {
             <Box className="liner" />
             <Box className="order-user-address">
               <LocationOnOutlinedIcon fontSize="small" />
-              {authMember.memberAddress || "No address yet"}
+              {authMember.memberAddress
+                ? authMember.memberAddress
+                : "No address yet"}
             </Box>
           </Box>
 
           <Box className="order-info-box">
             <Box className="card-box-title">Payment card</Box>
             <Box className="cards-input">
-              <input type="text" placeholder="Card number: 5243 4090 2002 7495" readOnly />
+              <input
+                type="text"
+                placeholder="Card number: 5243 4090 2002 7495"
+                readOnly
+              />
               <Box className="card-half-input-frame">
                 <input type="text" placeholder="07 / 29" readOnly />
                 <input type="text" placeholder="CVV: 010" readOnly />

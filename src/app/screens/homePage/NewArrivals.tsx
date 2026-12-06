@@ -1,19 +1,26 @@
 import { Box, Container, Stack } from "@mui/material";
 import { useSelector } from "react-redux";
-import { createSelector } from "@reduxjs/toolkit";
+import { createSelector } from "reselect";
 import { Link } from "react-router-dom";
 import { retrieveNewProducts } from "./selector";
 import { Product } from "../../../lib/types/product";
 import { CartItem } from "../../../lib/types/search";
 import ProductCard from "../../components/productCard";
 
-/** REDUX SELECTOR */
+/** REDUX SLICE & SELECTOR */
 const newProductsRetriever = createSelector(
   retrieveNewProducts,
   (newProducts) => ({ newProducts }),
 );
 
-export default function NewArrivals({ onAdd }: { onAdd: (item: CartItem) => void }) {
+interface NewArrivalsProps {
+  onAdd: (item: CartItem) => void;
+  compareItems: Product[];
+  onCompareToggle: (item: Product) => void;
+}
+
+export default function NewArrivals(props: NewArrivalsProps) {
+  const { onAdd, compareItems, onCompareToggle } = props;
   const { newProducts } = useSelector(newProductsRetriever);
 
   return (
@@ -29,7 +36,13 @@ export default function NewArrivals({ onAdd }: { onAdd: (item: CartItem) => void
         {newProducts.length !== 0 ? (
           <Box className="cards-grid">
             {newProducts.map((product: Product) => (
-              <ProductCard key={product._id} product={product} onAdd={onAdd} />
+              <ProductCard
+                key={product._id}
+                product={product}
+                onAdd={onAdd}
+                compareItems={compareItems}
+                onCompareToggle={onCompareToggle}
+              />
             ))}
           </Box>
         ) : (

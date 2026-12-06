@@ -1,10 +1,10 @@
-/** REACT APP STATE — Redux store'ning to'liq shakli */
+/** REACT APP STATE */
 
 import { Member } from "./member";
 import { Order } from "./order";
 import { Product } from "./product";
 import { Review } from "./review";
-import { WishlistItem } from "./wishlist";
+import { Wishlist } from "./wishlist";
 
 export interface AppRootState {
   homePage: HomePageState;
@@ -39,5 +39,5 @@ export interface OrdersPageState {
 
 /** WISHLIST PAGE */
 export interface WishlistPageState {
-  wishlist: WishlistItem[];
+  wishlist: Wishlist[];
 }
