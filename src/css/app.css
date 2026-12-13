@@ -2,20 +2,23 @@
    SHARED — bir nechta sahifada ishlatiladigan klasslar
    ========================================================= */
 
-.page-eyebrow {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
+/* Sarlavhalar: keng va qalin Archivo */
+.page-title,
+.home-section .category-title,
+.products-page .top-text .title,
+.chosen-product .product-name,
+.reviews-title,
+.help-page .contact-head {
+  font-stretch: 122%;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
 .page-title {
-  margin: 4px 0 28px;
-  font-size: 36px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  margin: 0 0 32px;
+  font-size: clamp(28px, 3.4vw, 46px);
   color: var(--ink);
 }
 

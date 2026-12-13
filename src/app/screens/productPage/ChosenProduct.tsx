@@ -38,6 +38,7 @@ import { imageUrl, toCartItem } from "../../../lib/config";
 import { BrandLabel, CollectionLabel } from "../../../lib/enums/product.enum";
 import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 import useWishlist from "../../hooks/useWishlist";
+import ProductPrice from "../../components/productPrice";
 import Reviews from "./Reviews";
 
 export default function ChosenProduct(props: ProductActions) {
@@ -184,7 +185,7 @@ export default function ChosenProduct(props: ProductActions) {
                 <Box>
                   <Box className="price-label">Price:</Box>
                   <Box className="product-price">
-                    ${chosenProduct.productPrice.toLocaleString("en-US")}
+                    <ProductPrice product={chosenProduct} />
                   </Box>
                 </Box>
                 <span className={soldOut ? "stock out" : "stock"}>

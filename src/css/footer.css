@@ -4,9 +4,9 @@
 
 .footer {
   width: 100%;
-  margin-top: 40px;
+  margin-top: 72px;
   padding: 80px 0 32px;
-  background: var(--ink);
+  background: var(--room);
   color: #c5c8c9;
 }
 
@@ -116,8 +116,6 @@
 .footer-terms a {
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
   color: var(--white);
   text-decoration: none;
 }
@@ -130,7 +128,7 @@
   margin-top: 22px;
   text-align: center;
   font-size: 13px;
-  color: #77777f;
+  color: #8d879d;
 }
 
 @media (max-width: 820px) {

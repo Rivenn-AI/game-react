@@ -1,0 +1,202 @@
+/* HOME PAGE HERO: the 3D PC that comes apart while the page is scrolled */
+
+.hero {
+  height: 280svh;
+  /* The navbar is above the hero */
+  margin-top: calc(var(--navbar) * -1);
+  background: var(--room);
+  color: var(--white);
+}
+
+.hero-screen {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.hero-screen .pc3d,
+.hero-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The text must not stop dragging the PC, only the buttons can be clicked */
+.hero-content.MuiContainer-root {
+  position: relative;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  width: min(540px, 44%);
+  translate: 0 -46%;
+  transition:
+    opacity 0.45s ease,
+    translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hero-text a,
+.hero-text button,
+.hero-content .light-picker {
+  pointer-events: auto;
+}
+
+.hero-text[inert] {
+  opacity: 0;
+  translate: 0 -64%;
+}
+
+.hero-text[inert] * {
+  pointer-events: none;
+}
+
+.hero-text.second {
+  top: auto;
+  bottom: 40px;
+  width: min(400px, 40%);
+  translate: 0 0;
+}
+
+.hero-text.second[inert] {
+  translate: 0 40px;
+}
+
+.hero-text h1,
+.hero-text h2 {
+  margin: 0;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.hero-text h1 {
+  font-size: clamp(42px, 5.4vw, 84px);
+}
+
+.hero-text h2 {
+  font-size: clamp(28px, 2.8vw, 42px);
+}
+
+.hero-text p {
+  max-width: 42ch;
+  margin: 22px 0 0;
+  color: #d2cde0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.hero-text.second p {
+  margin-top: 14px;
+  font-size: 16px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.hero-text.second .hero-buttons {
+  margin-top: 22px;
+}
+
+.hero-buttons .MuiButton-root {
+  height: 54px;
+  padding: 0 28px;
+  font-size: 16px;
+}
+
+.hero-buttons .MuiButton-containedSecondary {
+  background: var(--accent-dark);
+}
+
+.hero-buttons .MuiButton-outlined {
+  border-color: #8f86a6;
+  color: var(--white);
+}
+
+.hero-buttons .MuiButton-outlined:hover {
+  border-color: var(--white);
+}
+
+.hero-signup {
+  margin-top: 22px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: #ffb3d4;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.hero-signup:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
+.hero-content .light-picker {
+  position: absolute;
+  right: 24px;
+  bottom: 40px;
+}
+
+@media (max-width: 1000px) {
+  .hero-text,
+  .hero-text.second {
+    top: auto;
+    bottom: 84px;
+    left: 20px;
+    right: 20px;
+    width: auto;
+    max-width: 560px;
+    translate: 0 0;
+  }
+
+  .hero-text[inert],
+  .hero-text.second[inert] {
+    translate: 0 24px;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(36px, 10vw, 60px);
+  }
+
+  .hero-text p {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    margin-top: 20px;
+  }
+
+  .hero-buttons .MuiButton-root {
+    height: 48px;
+    padding: 0 20px;
+  }
+
+  .hero-signup {
+    margin-top: 10px;
+  }
+
+  .hero-content .light-picker {
+    left: 20px;
+    right: auto;
+    bottom: 28px;
+  }
+}

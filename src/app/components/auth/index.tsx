@@ -1,6 +1,5 @@
-import { KeyboardEvent, ReactNode, useState } from "react";
+import { KeyboardEvent, ReactNode, useEffect, useState } from "react";
 import {
-  Backdrop,
   Box,
   Button,
   Fade,
@@ -12,10 +11,7 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import { Messages } from "../../../lib/config";
 import MemberService from "../../services/MemberService";
-import {
-  sweetErrorHandling,
-  sweetTopSmallSuccessAlert,
-} from "../../../lib/sweetAlert";
+import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
 import "../../../css/auth.css";
 
@@ -45,7 +41,6 @@ function AuthLayout(props: AuthLayoutProps) {
       open={open}
       onClose={onClose}
       closeAfterTransition
-      slots={{ backdrop: Backdrop }}
       slotProps={{ backdrop: { timeout: 400 } }}
     >
       <Fade in={open}>
@@ -80,7 +75,31 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   const [memberPhone, setMemberPhone] = useState<string>("");
   const [memberPassword, setMemberPassword] = useState<string>("");
 
+  const [problem, setProblem] = useState<string>(""); // shown in the form
+  const [waitSeconds, setWaitSeconds] = useState<number>(0);
+
+  // After too many wrong passwords the backend says how long to wait
+  useEffect(() => {
+    if (waitSeconds <= 0) return;
+    const timer = setTimeout(() => {
+      setWaitSeconds(waitSeconds - 1);
+      if (waitSeconds === 1) setProblem("");
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [waitSeconds]);
+
+  // 754 -> "12:34"
+  const waitText = `${Math.floor(waitSeconds / 60)}:${String(waitSeconds % 60).padStart(2, "0")}`;
+
+  // Our own errors have a message, the backend sends { message, waitSeconds }
+  const showProblem = (err: any) => {
+    const error = err?.response?.data ?? err;
+    setProblem(error?.message ?? Messages.error1);
+    setWaitSeconds(error?.waitSeconds ?? 0);
+  };
+
   const resetInputs = () => {
+    setProblem("");
     setMemberNick("");
     setMemberPhone("");
     setMemberPassword("");
@@ -102,7 +121,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       sweetTopSmallSuccessAlert(`Welcome, ${result.memberNick}!`, 1200);
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err);
+      showProblem(err);
     }
   };
 
@@ -120,7 +139,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       sweetTopSmallSuccessAlert(`Welcome back, ${result.memberNick}!`, 1200);
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(err);
+      showProblem(err);
     }
   };
 
@@ -128,15 +147,17 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   const handlePasswordKeyDown = (e: KeyboardEvent) => {
     if (e.key !== "Enter") return;
     if (signupOpen) handleSignupRequest();
-    else if (loginOpen) handleLoginRequest();
+    else if (loginOpen && waitSeconds === 0) handleLoginRequest();
   };
 
   const switchToLogin = () => {
+    if (waitSeconds === 0) setProblem("");
     setSignupOpen(false);
     setLoginOpen(true);
   };
 
   const switchToSignup = () => {
+    if (waitSeconds === 0) setProblem("");
     setLoginOpen(false);
     setSignupOpen(true);
   };
@@ -146,8 +167,19 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       label="Username"
       variant="outlined"
       value={memberNick}
-      onChange={(e) => setMemberNick(e.target.value)}
+      onChange={(e) => {
+        setMemberNick(e.target.value);
+        // The limit is for one username, another one can try at once
+        setProblem("");
+        setWaitSeconds(0);
+      }}
     />
+  );
+
+  const problemText = problem && (
+    <Box className="auth-problem" role="alert">
+      {problem}
+    </Box>
   );
 
   const passwordField = (
@@ -167,7 +199,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
         open={signupOpen}
         onClose={() => setSignupOpen(false)}
         sideTitle="Join the squad"
-        sideText="Track orders, save favourites and collect points with every purchase."
+        sideText="Get 10% off your first order, up to $50. Track orders and save favourites."
         title="Create account"
       >
         {usernameField}
@@ -178,6 +210,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
           onChange={(e) => setMemberPhone(e.target.value)}
         />
         {passwordField}
+        {problemText}
         <Button
           variant="contained"
           color="secondary"
@@ -201,13 +234,15 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       >
         {usernameField}
         {passwordField}
+        {problemText}
         <Button
           variant="contained"
           color="secondary"
           className="auth-submit"
+          disabled={waitSeconds > 0}
           onClick={handleLoginRequest}
         >
-          Log in
+          {waitSeconds > 0 ? `Please wait ${waitText}` : "Log in"}
         </Button>
         <Box className="auth-switch">
           New to GameStore?{" "}

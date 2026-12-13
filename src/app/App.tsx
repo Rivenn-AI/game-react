@@ -8,6 +8,7 @@ import OrdersPage from "./screens/orderPage";
 import UserPage from "./screens/userPage";
 import WishlistPage from "./screens/wishlistPage";
 import ComparePage from "./screens/comparePage";
+import BuildPage from "./screens/buildPage";
 import HelpPage from "./screens/helpPage";
 import AdminPage from "./screens/adminPage";
 import Navbar from "./components/headers/Navbar";
@@ -31,7 +32,8 @@ function App() {
   const location = useLocation();
   const dispatch = useDispatch();
   const { authMember, setAuthMember } = useGlobals();
-  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = useBasket();
+  const { cartItems, onAdd, onAddMany, onRemove, onDelete, onDeleteAll } =
+    useBasket();
   const { compareItems, onCompareToggle, onCompareDeleteAll } = useCompare();
   const [signupOpen, setSignupOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
@@ -105,7 +107,6 @@ function App() {
         onDelete={onDelete}
         onDeleteAll={onDeleteAll}
         compareItems={compareItems}
-        setSignupOpen={setSignupOpen}
         setLoginOpen={setLoginOpen}
         onLogout={handleLogout}
       />
@@ -124,9 +125,15 @@ function App() {
             />
           }
         />
+        <Route path="/build" element={<BuildPage onAddMany={onAddMany} />} />
         <Route path="/admin/*" element={<AdminPage />} />
         <Route path="/help" element={<HelpPage />} />
-        <Route path="/" element={<HomePage {...productProps} />} />
+        <Route
+          path="/"
+          element={
+            <HomePage {...productProps} setSignupOpen={setSignupOpen} />
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 

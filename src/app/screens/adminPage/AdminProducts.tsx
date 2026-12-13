@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Box, Button } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import { Link } from "react-router-dom";
+import ProductPrice from "../../components/productPrice";
 import AdminService from "../../services/AdminService";
 import { Product } from "../../../lib/types/product";
 import {
@@ -120,7 +121,9 @@ export default function AdminProducts() {
                       </div>
                     </Box>
                   </td>
-                  <td>${product.productPrice.toLocaleString("en-US")}</td>
+                  <td>
+                    <ProductPrice product={product} />
+                  </td>
                   <td className={product.productLeftCount === 0 ? "warn" : ""}>
                     {product.productLeftCount}
                   </td>

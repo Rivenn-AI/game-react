@@ -76,7 +76,6 @@ export default function Products(props: ProductActions) {
       <Container>
         <Stack className="top-text">
           <Box>
-            <Box className="page-eyebrow">Shop</Box>
             <Box className="title">
               {productSearch.productCollection
                 ? CollectionLabel[productSearch.productCollection]

@@ -22,6 +22,7 @@ export interface ProductFormInput {
   productCollection: string;
   productBrand: string;
   productPrice: string;
+  productDiscount: string;
   productLeftCount: string;
   productDesc: string;
   componentType: string;

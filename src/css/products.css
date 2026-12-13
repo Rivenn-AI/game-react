@@ -23,10 +23,7 @@
 }
 
 .products-page .top-text .title {
-  margin-top: 4px;
-  font-size: 36px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: clamp(28px, 3.4vw, 46px);
 }
 
 /* Burak'dagi pill qidiruv */
@@ -96,11 +93,9 @@
 
 .products-page .filter-title {
   margin: 18px 0 8px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .products-page .filter-title:first-child {
@@ -286,10 +281,7 @@
 
 .chosen-product .product-name {
   margin: 18px 0 0;
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(26px, 2.8vw, 38px);
 }
 
 .chosen-product .rating-box {
@@ -390,7 +382,6 @@
 
 .reviews-title {
   font-size: 28px;
-  font-weight: 700;
 }
 
 .reviews-title span {
@@ -574,8 +565,4 @@
     gap: 14px;
   }
 
-  .products-page .top-text .title,
-  .chosen-product .product-name {
-    font-size: 26px;
-  }
 }

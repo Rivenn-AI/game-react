@@ -10,16 +10,35 @@
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  overflow: hidden;
   cursor: pointer;
   transition:
     box-shadow 0.25s ease,
-    transform 0.25s ease;
+    transform 0.18s ease-out;
 }
 
-.product-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 36px rgba(20, 20, 20, 0.07);
+/* 3D: karta sichqoncha tomonga buriladi, rasm esa oldinga chiqadi */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-card:hover {
+    z-index: 1;
+    transform-style: preserve-3d;
+    transform: perspective(900px) rotateX(calc(var(--y, 0) * -12deg))
+      rotateY(calc(var(--x, 0) * 14deg));
+    box-shadow: calc(var(--x, 0) * -40px) calc(26px - var(--y, 0) * 30px) 50px
+      rgba(40, 14, 60, 0.16);
+  }
+
+  .product-card:hover .card-media {
+    transform-style: preserve-3d;
+  }
+
+  .product-card:hover .card-media img {
+    transform: translateZ(46px);
+  }
+
+  .product-card:hover .card-actions,
+  .product-card:hover .card-discount {
+    transform: translateZ(60px);
+  }
 }
 
 /* Rasm maydoni */
@@ -30,7 +49,6 @@
   align-items: center;
   justify-content: center;
   padding: 22px;
-  background: var(--white);
   /* tik (portret) rasm maydonni cho'zib yubormasligi uchun: doim kvadrat */
   min-height: 0;
   flex-shrink: 0;
@@ -44,10 +62,6 @@
   transition: transform 0.3s ease;
 }
 
-.product-card:hover .card-media img {
-  transform: scale(1.03);
-}
-
 .product-card .card-noimage {
   color: var(--muted);
   font-size: 14px;
@@ -59,6 +73,19 @@
   top: 12px;
   right: 12px;
   gap: 8px;
+}
+
+/* Chegirma foizi */
+.product-card .card-discount {
+  position: absolute;
+  top: 16px;
+  left: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-dark);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 /* Rasm ostidagi chiziqchalar — qaysi rasm ko'rinayotgani */
@@ -125,17 +152,12 @@
   font-size: 15px;
 }
 
-.product-card .card-price-label {
-  margin-top: 14px;
-  font-size: 14px;
-  color: var(--muted);
-}
-
 .product-card .card-price {
-  margin-top: 2px;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  margin-top: 14px;
+  font-size: 24px;
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--accent);
   margin-bottom: 16px;
 }

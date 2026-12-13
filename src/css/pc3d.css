@@ -1,0 +1,56 @@
+/* THE 3D PC (home page and Build PC page) */
+
+.pc3d,
+.pc3d-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.pc3d {
+  background: var(--room);
+}
+
+.pc3d canvas {
+  cursor: grab;
+}
+
+.pc3d canvas:active {
+  cursor: grabbing;
+}
+
+.pc3d-loading {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #b4aec4;
+  font-size: 14px;
+}
+
+.light-picker {
+  display: flex;
+  gap: 10px;
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 3px solid var(--room);
+  border-radius: 50%;
+  outline: 1px solid #57506a;
+  cursor: pointer;
+}
+
+.swatch.rainbow {
+  background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red)
+    border-box;
+}
+
+.swatch[aria-pressed="true"] {
+  outline: 2px solid var(--white);
+}
+
+.swatch:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}

@@ -12,6 +12,11 @@ import {
   sweetTopSmallSuccessAlert,
 } from "../../../lib/sweetAlert";
 
+const getDiscount = (order: AdminOrder) =>
+  Math.round(
+    ((order.orderPcDiscount ?? 0) + (order.orderFirstDiscount ?? 0)) * 100,
+  ) / 100;
+
 export default function AdminOrders() {
   const [orders, setOrders] = useState<AdminOrder[] | null>(null);
   // The filter is kept in the URL: /admin/orders?status=PROCESS
@@ -112,6 +117,7 @@ export default function AdminOrders() {
 
           <Box className="admin-order-foot">
             <span>
+              {getDiscount(order) > 0 && `Discount -$${getDiscount(order)}, `}
               Delivery ${order.orderDelivery}
               <b>${order.orderTotal.toLocaleString("en-US")}</b>
             </span>

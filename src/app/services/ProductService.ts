@@ -14,6 +14,12 @@ class ProductService {
     return result.data;
   }
 
+  // Everything the "Build your own PC" page can use
+  public async getParts(): Promise<Product[]> {
+    const result = await axios.get(`${serverApi}/product/parts`);
+    return result.data;
+  }
+
   public async getProduct(productId: string): Promise<Product> {
     // The cookie is sent so the backend can count the view of a logged in member
     const result = await axios.get(`${serverApi}/product/${productId}`, {

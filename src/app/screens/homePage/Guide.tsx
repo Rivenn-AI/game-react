@@ -1,17 +1,25 @@
 import { Box, Container, Stack } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import {
+  Autoplay,
+  EffectCoverflow,
+  Navigation,
+} from "swiper/modules";
 //@ts-ignore
 import "swiper/css";
 //@ts-ignore
-import "swiper/css/navigation";
+import "swiper/css/effect-coverflow";
 //@ts-ignore
-import "swiper/css/pagination";
+import "swiper/css/navigation";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useNavigate } from "react-router-dom";
 import { guides } from "../../../lib/data/guides";
 
-// "Dream setup" cards with a full background image; the middle one is bigger
+// The endless loop needs more slides than we have, so each one is used twice
+const slides = [...guides, ...guides];
+
+// "Dream setup" cards with a full background image. The cards on the sides
+// are turned in 3D
 export default function Guide() {
   const navigate = useNavigate();
 
@@ -30,7 +38,14 @@ export default function Guide() {
 
       <Swiper
         className="guide-swiper"
-        modules={[Autoplay, Navigation, Pagination]}
+        modules={[Autoplay, EffectCoverflow, Navigation]}
+        effect="coverflow"
+        coverflowEffect={{
+          rotate: 32,
+          depth: 160,
+          stretch: 0,
+          slideShadows: false,
+        }}
         centeredSlides
         loop
         slidesPerView={1.15}
@@ -41,10 +56,9 @@ export default function Guide() {
         }}
         autoplay={{ delay: 4500, disableOnInteraction: false }}
         navigation
-        pagination={{ clickable: true }}
       >
-        {guides.map((guide) => (
-          <SwiperSlide key={guide.id}>
+        {slides.map((guide, index) => (
+          <SwiperSlide key={index}>
             <Box
               className="guide-card"
               onClick={() =>

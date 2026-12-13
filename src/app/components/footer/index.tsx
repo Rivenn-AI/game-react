@@ -31,6 +31,7 @@ export default function Footer() {
               <Box className="foot-category-link">
                 <Link to="/">Home</Link>
                 <Link to="/products">Shop</Link>
+                <Link to="/build">Build PC</Link>
                 {authMember && <Link to="/orders">Orders</Link>}
                 {authMember && <Link to="/wishlist">Wishlist</Link>}
                 <Link to="/help">Help</Link>

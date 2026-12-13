@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import Hero from "./Hero";
 import ProductSection from "./ProductSection";
 import Guide from "./Guide";
 import Tournaments from "./Tournaments";
@@ -10,7 +11,12 @@ import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
 import "../../../css/home.css";
 
-export default function HomePage(props: ProductActions) {
+interface HomePageProps extends ProductActions {
+  setSignupOpen: (isOpen: boolean) => void;
+}
+
+export default function HomePage(allProps: HomePageProps) {
+  const { setSignupOpen, ...props } = allProps;
   const dispatch = useDispatch();
   const popularProducts = useSelector(retrievePopularProducts);
   const newProducts = useSelector(retrieveNewProducts);
@@ -36,15 +42,16 @@ export default function HomePage(props: ProductActions) {
 
   return (
     <div className="homepage">
+      <Hero setSignupOpen={setSignupOpen} />
       <ProductSection
-        title="Best Sellers"
+        title="Best sellers"
         seeAllLink="/products?order=productViews"
         emptyText="Best sellers are not available yet"
         products={popularProducts}
         {...props}
       />
       <ProductSection
-        title="New Arrivals"
+        title="New arrivals"
         seeAllLink="/products"
         emptyText="New products are not available yet"
         products={newProducts}

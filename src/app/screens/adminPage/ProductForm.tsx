@@ -25,6 +25,14 @@ const MAX_IMAGES = 5;
 const MAX_SIZE = 5 * 1024 * 1024; // 5 MB, same as the backend
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
+// Which parts of the "Build your own PC" page each category can have
+const { MONITOR, KEYBOARD, MOUSE, ...insideParts } = ComponentType;
+const PART_OPTIONS: Record<string, ComponentType[]> = {
+  [ProductCollection.COMPONENT]: Object.values(insideParts),
+  [ProductCollection.ACCESSORY]: [KEYBOARD, MOUSE],
+  [ProductCollection.MONITOR]: [MONITOR],
+};
+
 // Which extra fields each PC part needs
 const SOCKET_PARTS = ["CPU", "MOTHERBOARD"];
 const RAM_PARTS = ["RAM", "MOTHERBOARD"];
@@ -41,6 +49,7 @@ const emptyForm: ProductFormInput = {
   productCollection: ProductCollection.GAMING_PC,
   productBrand: ProductBrand.ASUS_ROG,
   productPrice: "",
+  productDiscount: "0",
   productLeftCount: "",
   productDesc: "",
   componentType: "",
@@ -75,6 +84,7 @@ export default function ProductForm() {
           productCollection: product.productCollection,
           productBrand: product.productBrand,
           productPrice: String(product.productPrice),
+          productDiscount: String(product.productDiscount ?? 0),
           productLeftCount: String(product.productLeftCount),
           productDesc: product.productDesc ?? "",
           componentType: product.componentType ?? "",
@@ -91,7 +101,8 @@ export default function ProductForm() {
 
   const imagesCount = keptImages.length + newImages.length;
   const part = input.componentType;
-  const isPart = input.productCollection === ProductCollection.COMPONENT;
+  const partOptions = PART_OPTIONS[input.productCollection] ?? [];
+  const isPart = partOptions.some((item) => item === part);
   const needsSocket = isPart && SOCKET_PARTS.includes(part);
   const needsRam = isPart && RAM_PARTS.includes(part);
   const needsWatt = isPart && WATT_PARTS.includes(part);
@@ -252,17 +263,17 @@ export default function ProductForm() {
           </select>
         </label>
 
-        {isPart && (
+        {partOptions.length > 0 && (
           <label>
-            PC part
+            Place in &quot;Build PC&quot;
             <select
               className="admin-input"
               name="componentType"
-              value={input.componentType}
+              value={isPart ? part : ""}
               onChange={inputHandler}
             >
-              <option value="">Not a PC part</option>
-              {Object.values(ComponentType).map((item) => (
+              <option value="">Not used there</option>
+              {partOptions.map((item) => (
                 <option key={item} value={item}>
                   {ComponentLabel[item]}
                 </option>
@@ -324,6 +335,20 @@ export default function ProductForm() {
             step="0.01"
             name="productPrice"
             value={input.productPrice}
+            onChange={inputHandler}
+            required
+          />
+        </label>
+        <label>
+          Discount (%)
+          <input
+            className="admin-input"
+            type="number"
+            min="0"
+            max="90"
+            step="1"
+            name="productDiscount"
+            value={input.productDiscount}
             onChange={inputHandler}
             required
           />

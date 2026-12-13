@@ -21,11 +21,17 @@ export const imageUrl = (path: string) => `${serverApi}/${path}`;
 export const memberImageUrl = (member: Member) =>
   member.memberImage ? imageUrl(member.memberImage) : "/icons/default-user.svg";
 
+// The price after the product's own discount (%), same rule as the backend
+export const getSalePrice = (product: Product): number => {
+  const discount = product.productDiscount ?? 0;
+  return Math.round(product.productPrice * (100 - discount)) / 100;
+};
+
 export const toCartItem = (product: Product): CartItem => ({
   _id: product._id,
   quantity: 1,
   name: product.productName,
-  price: product.productPrice,
+  price: getSalePrice(product),
   image: product.productImages[0],
   stock: product.productLeftCount,
 });

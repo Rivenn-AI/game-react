@@ -32,7 +32,6 @@ export default function WishlistPage(props: ProductActions) {
   return (
     <div className="wishlist-page">
       <Container>
-        <Box className="page-eyebrow">Saved</Box>
         <Box className="page-title">
           Wishlist <span className="count">{wishlist.length}</span>
         </Box>

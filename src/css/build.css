@@ -1,0 +1,640 @@
+/* BUILD YOUR OWN PC PAGE */
+
+.build-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(380px, 32vw, 480px);
+  align-items: start;
+}
+
+/* ---------- STAGE: the dark room with the PC ---------- */
+
+.build-stage {
+  position: sticky;
+  top: var(--navbar);
+  height: calc(100svh - var(--navbar));
+  min-height: 460px;
+  overflow: hidden;
+  background: var(--room);
+  color: var(--white);
+}
+
+.stage-view {
+  position: absolute;
+  inset: 0;
+}
+
+/* The text must not stop dragging the PC */
+.stage-title {
+  position: absolute;
+  top: 36px;
+  left: 40px;
+  right: 40px;
+  pointer-events: none;
+}
+.stage-title h1 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 44px);
+  font-stretch: 122%;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+.stage-title p {
+  margin: 10px 0 0;
+  color: #c3bdd2;
+  font-size: 15px;
+}
+
+/* The flat picture, only for devices without 3D */
+.pc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 110px 24px 90px;
+}
+
+.pc text {
+  font-family: var(--font);
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+/* The whole case moves to the side when the desk is shown */
+.tower {
+  transition: transform 0.6s ease-in-out;
+}
+.tower.centered {
+  transform: translateX(190px);
+}
+
+/* Empty places: only the open step and the motherboard are marked */
+.slot-outline {
+  visibility: hidden;
+}
+.slot.active .slot-outline,
+.slot[data-slot="MOTHERBOARD"] .slot-outline {
+  visibility: visible;
+}
+.slot-outline > * {
+  fill: rgba(255, 255, 255, 0.02);
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+}
+
+/* The place of the step that is open now */
+.slot.active .slot-outline > * {
+  fill: rgba(255, 10, 120, 0.12);
+  stroke: var(--accent);
+}
+
+.slot.slot.filled .slot-outline {
+  visibility: hidden;
+}
+
+.slot-part {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: part-in 0.35s ease-out both;
+}
+
+@keyframes part-in {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+/* Materials */
+.pc .desk {
+  stroke: #2c2c35;
+  stroke-width: 2;
+}
+.pc .case {
+  fill: #2a2b35;
+  stroke: #6b6d7e;
+  stroke-width: 2;
+}
+.pc .case-in {
+  fill: #17181f;
+}
+.pc .shroud {
+  fill: #262731;
+}
+.pc .board {
+  fill: #2c3345;
+  stroke: #56607a;
+}
+.pc .socket {
+  fill: #171b27;
+  stroke: #5a647d;
+}
+.pc .metal {
+  fill: #4c5264;
+}
+.pc .metal-dark {
+  fill: #14161d;
+  stroke: #5b6276;
+}
+.pc .blade {
+  fill: #474e60;
+}
+.pc .cpu-base {
+  fill: #2f6b4f;
+}
+.pc .cpu-lid {
+  fill: #c9ccd4;
+}
+.pc .cpu-text {
+  fill: #30333b;
+  font-size: 13px;
+}
+.pc .ssd,
+.pc .ram {
+  fill: #12141a;
+  stroke: #7a8298;
+}
+.pc .tube {
+  fill: none;
+  stroke: #07080a;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.pc .radiator {
+  fill: #12141a;
+  stroke: #5b6276;
+}
+.pc .gpu {
+  fill: #394052;
+  stroke: #78819a;
+}
+.pc .gpu-text {
+  fill: #c9ccd4;
+  font-size: 13px;
+}
+.pc .psu {
+  fill: #1a1c24;
+  stroke: #78819a;
+}
+.pc .psu-grill {
+  stroke: #4c5264;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.pc .psu-text {
+  fill: #c9ccd4;
+  font-size: 20px;
+}
+.pc .cable {
+  fill: none;
+  stroke: #454c5e;
+  stroke-width: 7;
+}
+.pc .pump-text {
+  fill: var(--white);
+  font-size: 19px;
+}
+
+/* Lights: gray when off, the chosen color when on */
+.pc .light {
+  fill: none;
+  stroke: #5d6477;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.pc .light.ring {
+  stroke-width: 4;
+}
+.pc .light.thick,
+.pc .light.keys {
+  stroke-width: 6;
+}
+.pc .light.keys {
+  stroke-dasharray: 4 10;
+}
+.pc .light.dot {
+  stroke-width: 4;
+}
+
+.pc.on .light {
+  animation: light-on 0.6s var(--delay) both;
+}
+
+/* A short flicker, like a real lamp */
+@keyframes light-on {
+  0%,
+  30% {
+    stroke: #5d6477;
+    filter: none;
+  }
+  15%,
+  45%,
+  100% {
+    stroke: var(--rgb);
+    filter: drop-shadow(0 0 6px var(--rgb));
+  }
+}
+
+/* Fans */
+.pc .fan-blades {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pc.on .fan-blades {
+  animation: fan-spin 0.7s var(--delay) linear infinite;
+}
+@keyframes fan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Monitor */
+.pc .screen {
+  fill: #07070a;
+}
+.pc .screen-on {
+  opacity: 0;
+}
+.pc.on .screen-on {
+  opacity: 1;
+  transition: opacity 0.6s 2.8s;
+}
+.pc .screen-glow {
+  fill: var(--rgb);
+  opacity: 0.22;
+}
+.pc .screen-title {
+  fill: var(--white);
+  font-size: 38px;
+  font-weight: 800;
+}
+.pc .screen-text {
+  fill: #d5d7de;
+  font-size: 15px;
+}
+
+/* Rainbow: --rgb is registered as a color, so it can change smoothly */
+@property --rgb {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff0a78;
+}
+.build-stage.rainbow .pc.on {
+  animation: rainbow 6s linear infinite;
+}
+@keyframes rainbow {
+  0%,
+  100% {
+    --rgb: #ff0a78;
+  }
+  17% {
+    --rgb: #ff8a1f;
+  }
+  33% {
+    --rgb: #f5e626;
+  }
+  50% {
+    --rgb: #3dff7a;
+  }
+  67% {
+    --rgb: #19e3e3;
+  }
+  83% {
+    --rgb: #6a5bff;
+  }
+}
+
+/* Power button and colors */
+.stage-bar {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.power-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-dark);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.power-button.on {
+  background: #3b3450;
+}
+.power-button:disabled {
+  background: #2a2438;
+  color: #a39db3;
+  cursor: not-allowed;
+}
+
+.stage-status {
+  flex: 1;
+  margin: 0;
+  color: #c3bdd2;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.power-button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+
+/* ---------- STEPS ---------- */
+
+.build-side {
+  min-width: 0;
+  padding: 20px 24px 0;
+}
+
+.build-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.build-step + .build-step {
+  border-top: 1px solid var(--line);
+}
+
+.step-head {
+  display: flex;
+  align-items: center;
+  /* Space for the navbar above and the products below */
+  scroll-margin: 110px 0 380px;
+}
+.step-head:hover {
+  background: var(--soft);
+}
+
+.step-toggle,
+.part {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.step-toggle {
+  padding: 12px 16px;
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 600;
+}
+.build-step.open .step-number {
+  border-color: var(--ink);
+}
+.build-step.done .step-number {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.step-text,
+.part-text {
+  flex: 1;
+  min-width: 0;
+}
+.step-text b,
+.part-text b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.step-text small,
+.part-text small {
+  display: block;
+  color: #6b6b75;
+  font-size: 12.5px;
+}
+.step-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.step-price,
+.part-price {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.step-remove {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-right: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #6b6b75;
+  cursor: pointer;
+}
+.step-remove:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.step-options {
+  display: grid;
+  gap: 8px;
+  padding: 4px 12px 14px;
+}
+.step-empty {
+  margin: 8px 4px;
+  color: #6b6b75;
+  font-size: 14px;
+}
+
+.part {
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+.part:hover:enabled {
+  border-color: var(--ink);
+}
+.part.chosen {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.part img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+.part:disabled {
+  background: var(--soft);
+  cursor: not-allowed;
+}
+.part:disabled img {
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+}
+.part:disabled b,
+.part:disabled .part-price {
+  color: #6b6b75;
+}
+.part-text small.problem {
+  color: #b3004f;
+}
+
+.step-toggle:focus-visible,
+.step-remove:focus-visible,
+.part:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+/* ---------- TOTAL ---------- */
+
+.build-total {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0;
+  background: var(--white);
+}
+.build-total > div {
+  flex: 1;
+}
+.build-total small {
+  display: block;
+  color: #6b6b75;
+  font-size: 12.5px;
+}
+.build-total small.discount {
+  color: #17773f;
+}
+.build-total strong {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- SMALL SCREENS ---------- */
+
+@media (max-width: 1000px) {
+  .build-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The PC stays on the screen while the parts are chosen */
+  .build-stage {
+    z-index: 3;
+    height: calc(38svh + 64px);
+    min-height: 0;
+  }
+  /* Less height while the parts are chosen, so the list has more space */
+  .build-stage.unfinished {
+    height: 38svh;
+  }
+  .build-stage.unfinished .stage-bar {
+    display: none;
+  }
+  .stage-title {
+    top: 14px;
+    left: 16px;
+  }
+  .stage-title h1 {
+    font-size: 19px;
+  }
+  .stage-title p {
+    display: none;
+  }
+  .stage-status {
+    display: none;
+  }
+  .stage-bar {
+    left: 16px;
+    right: 16px;
+    bottom: 12px;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .power-button {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .stage-bar .light-picker {
+    gap: 6px;
+  }
+  .stage-bar .swatch {
+    width: 25px;
+    height: 25px;
+  }
+  .build-side {
+    padding: 14px 16px 0;
+  }
+  .step-head {
+    scroll-margin: calc(var(--navbar) + 38svh + 14px) 0 260px;
+  }
+  .build-stage:not(.unfinished) + .build-side .step-head {
+    scroll-margin-top: calc(var(--navbar) + 38svh + 78px);
+  }
+}
+
+@media (max-width: 480px) {
+  .build-total {
+    gap: 4px;
+  }
+  .build-total .MuiButton-root {
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+  .build-total strong {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tower {
+    transition: none;
+  }
+  .slot-part,
+  .pc.on .fan-blades,
+  .build-stage.rainbow .pc.on {
+    animation: none;
+  }
+  .pc.on .light {
+    animation-duration: 0.01s;
+  }
+}

@@ -24,7 +24,6 @@ export default function UserPage() {
       <Container>
         <Stack className="my-page-frame">
           <Stack className="my-page-left">
-            <Box className="page-eyebrow">Account</Box>
             <Box className="menu-name">Profile settings</Box>
             <Box className="menu-content">
               <Settings />

@@ -120,3 +120,18 @@
     padding: 48px 24px 28px;
   }
 }
+
+/* Error text inside the form */
+.auth-problem {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: #99003f;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.auth-form .auth-submit.Mui-disabled {
+  background: var(--line);
+  color: #55555e;
+}

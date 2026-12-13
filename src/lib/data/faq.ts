@@ -20,6 +20,11 @@ export const faq = [
       "Yes. Orders in the Paused tab can be cancelled at any time. Once an order is shipped it can no longer be cancelled.",
   },
   {
+    question: "What discounts are there?",
+    answer:
+      "Your first order gets 10% off, up to $50. If you order all 8 main parts of a PC from the Build PC page together, those parts get 5% off. Some products also have their own sale price. The discounts are counted in the cart automatically.",
+  },
+  {
     question: "What are member points?",
     answer:
       "You receive a point for every paid order. Members with the most points appear on the Top Gamers leaderboard.",

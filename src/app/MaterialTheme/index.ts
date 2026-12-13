@@ -18,7 +18,7 @@ const theme = createTheme({
     },
     text: {
       primary: "#141414",
-      secondary: "#8a8a93",
+      secondary: "#6b6875",
     },
     divider: "#ececf0",
   },
@@ -26,10 +26,10 @@ const theme = createTheme({
     borderRadius: 12,
   },
   typography: {
-    fontFamily: '"Poppins", -apple-system, "Segoe UI", Roboto, sans-serif',
+    fontFamily: '"Archivo", -apple-system, "Segoe UI", Roboto, sans-serif',
     button: {
       textTransform: "none",
-      fontWeight: 500,
+      fontWeight: 600,
     },
   },
   components: {

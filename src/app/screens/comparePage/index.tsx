@@ -6,8 +6,9 @@ import { useNavigate } from "react-router-dom";
 import { Product } from "../../../lib/types/product";
 import { ProductActions } from "../../../lib/types/cart";
 import { BrandLabel, CollectionLabel } from "../../../lib/enums/product.enum";
-import { imageUrl, toCartItem } from "../../../lib/config";
+import { getSalePrice, imageUrl, toCartItem } from "../../../lib/config";
 import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
+import ProductPrice from "../../components/productPrice";
 import "../../../css/compare.css";
 
 interface ComparePageProps extends ProductActions {
@@ -20,7 +21,7 @@ export default function ComparePage(props: ComparePageProps) {
   const navigate = useNavigate();
 
   // The cheapest price is highlighted
-  const minPrice = Math.min(...compareItems.map((item) => item.productPrice));
+  const minPrice = Math.min(...compareItems.map(getSalePrice));
 
   const addToCartHandler = (product: Product) => {
     const added = onAdd(toCartItem(product));
@@ -36,7 +37,6 @@ export default function ComparePage(props: ComparePageProps) {
           alignItems="flex-end"
         >
           <Box>
-            <Box className="page-eyebrow">Side by side</Box>
             <Box className="page-title">Compare</Box>
           </Box>
           {compareItems.length > 0 ? (
@@ -96,13 +96,13 @@ export default function ComparePage(props: ComparePageProps) {
                     <td
                       key={product._id}
                       className={
-                        product.productPrice === minPrice &&
+                        getSalePrice(product) === minPrice &&
                         compareItems.length > 1
                           ? "best"
                           : ""
                       }
                     >
-                      ${product.productPrice.toLocaleString("en-US")}
+                      <ProductPrice product={product} />
                     </td>
                   ))}
                 </tr>

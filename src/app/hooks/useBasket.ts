@@ -38,6 +38,28 @@ const useBasket = () => {
     return true;
   };
 
+  // Adds one piece of every item at once (the "Build your own PC" page).
+  // Returns the names that could not be added because the stock is over
+  const onAddMany = (items: CartItem[]): string[] => {
+    const cart = [...cartItems];
+    const skipped: string[] = [];
+
+    items.forEach((item) => {
+      const index = cart.findIndex((inCart) => inCart._id === item._id);
+      const quantity = index === -1 ? 0 : cart[index].quantity;
+      if (item.stock !== undefined && quantity >= item.stock) {
+        skipped.push(item.name);
+      } else if (index === -1) {
+        cart.push({ ...item });
+      } else {
+        cart[index] = { ...item, quantity: quantity + 1 };
+      }
+    });
+
+    saveCart(cart);
+    return skipped;
+  };
+
   const onRemove = (input: CartItem) => {
     const exist = cartItems.find((item) => item._id === input._id);
     if (!exist) return;
@@ -64,7 +86,7 @@ const useBasket = () => {
     localStorage.removeItem("cartData");
   };
 
-  return { cartItems, onAdd, onRemove, onDelete, onDeleteAll };
+  return { cartItems, onAdd, onAddMany, onRemove, onDelete, onDeleteAll };
 };
 
 export default useBasket;

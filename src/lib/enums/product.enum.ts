@@ -43,7 +43,7 @@ export const BrandLabel: Record<ProductBrand, string> = {
   [ProductBrand.OTHER]: "Other",
 };
 
-// Parts for the "Build your own PC" page (only for the COMPONENT collection)
+// Parts for the "Build your own PC" page
 export enum ComponentType {
   CASE = "CASE",
   MOTHERBOARD = "MOTHERBOARD",
@@ -54,6 +54,9 @@ export enum ComponentType {
   STORAGE = "STORAGE",
   FAN = "FAN",
   PSU = "PSU",
+  MONITOR = "MONITOR",
+  KEYBOARD = "KEYBOARD",
+  MOUSE = "MOUSE",
 }
 
 export const ComponentLabel: Record<ComponentType, string> = {
@@ -66,6 +69,9 @@ export const ComponentLabel: Record<ComponentType, string> = {
   [ComponentType.STORAGE]: "Storage",
   [ComponentType.FAN]: "Fans",
   [ComponentType.PSU]: "Power supply",
+  [ComponentType.MONITOR]: "Monitor",
+  [ComponentType.KEYBOARD]: "Keyboard",
+  [ComponentType.MOUSE]: "Mouse",
 };
 
 // What each product status means for the shop

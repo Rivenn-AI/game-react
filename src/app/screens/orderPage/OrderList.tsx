@@ -11,7 +11,14 @@ interface OrderListProps {
   renderActions: (order: Order) => ReactNode;
 }
 
-const money = (value: number) => value.toLocaleString("en-US");
+const money = (value: number) =>
+  value.toLocaleString("en-US", { maximumFractionDigits: 2 });
+
+const getItemsTotal = (order: Order) =>
+  order.orderItems.reduce(
+    (sum, item) => sum + item.itemQuantity * item.itemPrice,
+    0,
+  );
 
 // The list used by every tab of the orders page
 export default function OrderList(props: OrderListProps) {
@@ -78,7 +85,19 @@ export default function OrderList(props: OrderListProps) {
           <Box className="total-price-box">
             <Box className="box-total">
               <span>Products</span>
-              <b>${money(order.orderTotal - order.orderDelivery)}</b>
+              <b>${money(getItemsTotal(order))}</b>
+              {Boolean(order.orderPcDiscount) && (
+                <>
+                  <span>- Full PC</span>
+                  <b>${money(order.orderPcDiscount ?? 0)}</b>
+                </>
+              )}
+              {Boolean(order.orderFirstDiscount) && (
+                <>
+                  <span>- First order</span>
+                  <b>${money(order.orderFirstDiscount ?? 0)}</b>
+                </>
+              )}
               <span>+ Delivery</span>
               <b>${order.orderDelivery}</b>
               <span>= Total</span>

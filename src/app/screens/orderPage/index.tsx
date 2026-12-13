@@ -55,7 +55,6 @@ export default function OrdersPage() {
     <div className="order-page">
       <Container className="order-container">
         <Stack className="order-left">
-          <Box className="page-eyebrow">Account</Box>
           <Box className="page-title">My orders</Box>
           <TabContext value={value}>
             <Box className="order-nav-frame">

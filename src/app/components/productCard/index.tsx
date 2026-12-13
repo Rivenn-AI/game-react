@@ -11,6 +11,7 @@ import { ProductActions } from "../../../lib/types/cart";
 import { BrandLabel } from "../../../lib/enums/product.enum";
 import { imageUrl, toCartItem } from "../../../lib/config";
 import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
+import ProductPrice from "../productPrice";
 import useWishlist from "../../hooks/useWishlist";
 import "../../../css/card.css";
 
@@ -39,6 +40,21 @@ export default function ProductCard(props: ProductCardProps) {
     setImageIndex(Math.min(images.length - 1, Math.max(0, index)));
   };
 
+  // The card turns to the mouse. CSS uses --x and --y (from -0.5 to 0.5)
+  const tiltHandler = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    e.currentTarget.style.setProperty("--x", x.toFixed(3));
+    e.currentTarget.style.setProperty("--y", y.toFixed(3));
+  };
+
+  const stopTiltHandler = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.style.setProperty("--x", "0");
+    e.currentTarget.style.setProperty("--y", "0");
+  };
+
   // The buttons call stopPropagation so the card click (open product page) does not run
   const likeHandler = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -59,6 +75,8 @@ export default function ProductCard(props: ProductCardProps) {
   return (
     <Stack
       className="product-card"
+      onPointerMove={tiltHandler}
+      onPointerLeave={stopTiltHandler}
       onClick={() => navigate(`/products/${product._id}`)}
     >
       <Box
@@ -74,6 +92,10 @@ export default function ProductCard(props: ProductCardProps) {
           />
         ) : (
           <Box className="card-noimage">No image</Box>
+        )}
+
+        {Boolean(product.productDiscount) && (
+          <span className="card-discount">-{product.productDiscount}%</span>
         )}
 
         <Stack className="card-actions">
@@ -118,9 +140,8 @@ export default function ProductCard(props: ProductCardProps) {
           <span className="brand-badge">{BrandLabel[product.productBrand]}</span>
         </Stack>
 
-        <Box className="card-price-label">Price:</Box>
         <Box className="card-price">
-          ${product.productPrice.toLocaleString("en-US")}
+          <ProductPrice product={product} />
         </Box>
 
         <Button

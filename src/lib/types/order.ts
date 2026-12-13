@@ -20,6 +20,8 @@ export interface Order {
   _id: string;
   orderTotal: number;
   orderDelivery: number;
+  orderPcDiscount?: number; // missing in old orders
+  orderFirstDiscount?: number;
   orderStatus: OrderStatus;
   memberId: string;
   createdAt: string;
@@ -27,6 +29,15 @@ export interface Order {
   /** Backend aggregate ($lookup) orqali qo'shiladi */
   orderItems: OrderItem[];
   productData: Product[];
+}
+
+// The price of the cart, counted by the backend
+export interface OrderPrice {
+  itemsTotal: number;
+  orderPcDiscount: number;
+  orderFirstDiscount: number;
+  orderDelivery: number;
+  orderTotal: number;
 }
 
 export interface OrderInquiry {

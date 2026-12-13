@@ -15,7 +15,6 @@ export default function HelpPage() {
   return (
     <div className="help-page">
       <Container className="help-container">
-        <Box className="page-eyebrow">Support</Box>
         <Box className="page-title">Help center</Box>
         <TabContext value={value}>
           <Box className="help-nav-frame">
