@@ -52,8 +52,8 @@ export default function ProductCard(props: ProductCardProps) {
 
   const addToCartHandler = (e: React.MouseEvent) => {
     e.stopPropagation();
-    onAdd(toCartItem(product));
-    sweetTopSmallSuccessAlert("Added to cart", 900);
+    const added = onAdd(toCartItem(product));
+    if (added) sweetTopSmallSuccessAlert("Added to cart", 900);
   };
 
   return (

@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { CartItem } from "../../lib/types/cart";
+import { Messages } from "../../lib/config";
+import { sweetErrorHandling } from "../../lib/sweetAlert";
 
 // The cart is kept in localStorage, so it stays after a page reload
 const useBasket = () => {
@@ -13,19 +15,27 @@ const useBasket = () => {
     localStorage.setItem("cartData", JSON.stringify(items));
   };
 
-  const onAdd = (input: CartItem) => {
+  // Returns false when the cart already has every piece in stock
+  const onAdd = (input: CartItem): boolean => {
     const exist = cartItems.find((item) => item._id === input._id);
+    const quantity = exist ? exist.quantity : 0;
+    if (input.stock !== undefined && quantity >= input.stock) {
+      sweetErrorHandling(new Error(Messages.error7));
+      return false;
+    }
+
     if (exist) {
       saveCart(
         cartItems.map((item) =>
           item._id === input._id
-            ? { ...item, quantity: item.quantity + 1 }
+            ? { ...item, quantity: item.quantity + 1, stock: input.stock }
             : item,
         ),
       );
     } else {
       saveCart([...cartItems, { ...input }]);
     }
+    return true;
   };
 
   const onRemove = (input: CartItem) => {

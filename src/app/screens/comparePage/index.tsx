@@ -23,8 +23,8 @@ export default function ComparePage(props: ComparePageProps) {
   const minPrice = Math.min(...compareItems.map((item) => item.productPrice));
 
   const addToCartHandler = (product: Product) => {
-    onAdd(toCartItem(product));
-    sweetTopSmallSuccessAlert("Added to cart", 900);
+    const added = onAdd(toCartItem(product));
+    if (added) sweetTopSmallSuccessAlert("Added to cart", 900);
   };
 
   return (

@@ -10,6 +10,7 @@ export const Messages = {
   error3: "Please fulfill all inputs!",
   error4: "Message is empty!",
   error5: "Only images with jpeg, jpg, png format allowed!",
+  error7: "There are no more pieces in stock!",
   error6: "You can compare up to 4 products!",
 };
 
@@ -26,4 +27,5 @@ export const toCartItem = (product: Product): CartItem => ({
   name: product.productName,
   price: product.productPrice,
   image: product.productImages[0],
+  stock: product.productLeftCount,
 });

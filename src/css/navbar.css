@@ -410,6 +410,11 @@
   cursor: pointer;
 }
 
+.basket-info-box .qty-box button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .basket-info-box .qty-box span {
   min-width: 14px;
   text-align: center;

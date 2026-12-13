@@ -3,7 +3,6 @@ import { Product } from "./product";
 
 export interface OrderItemInput {
   itemQuantity: number;
-  itemPrice: number;
   productId: string;
 }
 

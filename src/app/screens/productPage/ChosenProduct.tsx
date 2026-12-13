@@ -97,8 +97,8 @@ export default function ChosenProduct(props: ProductActions) {
   const hasManyImages = images.length > 1;
 
   const addToBasketHandler = () => {
-    onAdd(toCartItem(chosenProduct));
-    sweetTopSmallSuccessAlert("Added to cart", 900);
+    const added = onAdd(toCartItem(chosenProduct));
+    if (added) sweetTopSmallSuccessAlert("Added to cart", 900);
   };
 
   return (

@@ -8,7 +8,7 @@ class ProductService {
     if (input.productCollection)
       url += `&productCollection=${input.productCollection}`;
     if (input.productBrand) url += `&productBrand=${input.productBrand}`;
-    if (input.search) url += `&search=${input.search}`;
+    if (input.search) url += `&search=${encodeURIComponent(input.search)}`;
 
     const result = await axios.get(url);
     return result.data;

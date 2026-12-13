@@ -9,10 +9,10 @@ import {
 import { CartItem } from "../../lib/types/cart";
 
 class OrderService {
+  // The backend takes the price from the database
   public async createOrder(cartItems: CartItem[]): Promise<Order> {
     const orderItems: OrderItemInput[] = cartItems.map((item) => ({
       itemQuantity: item.quantity,
-      itemPrice: item.price,
       productId: item._id,
     }));
 

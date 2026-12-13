@@ -29,7 +29,7 @@ import { useGlobals } from "../../hooks/useGlobals";
 
 interface NavbarProps {
   cartItems: CartItem[];
-  onAdd: (item: CartItem) => void;
+  onAdd: (item: CartItem) => boolean;
   onRemove: (item: CartItem) => void;
   onDelete: (item: CartItem) => void;
   onDeleteAll: () => void;

@@ -12,7 +12,7 @@ import OrderService from "../../services/OrderService";
 
 interface BasketProps {
   cartItems: CartItem[];
-  onAdd: (input: CartItem) => void;
+  onAdd: (input: CartItem) => boolean;
   onRemove: (input: CartItem) => void;
   onDelete: (input: CartItem) => void;
   onDeleteAll: () => void;
@@ -115,7 +115,11 @@ export default function Basket(props: BasketProps) {
                       −
                     </button>
                     <span>{item.quantity}</span>
-                    <button onClick={() => onAdd(item)} aria-label="increase">
+                    <button
+                      onClick={() => onAdd(item)}
+                      aria-label="increase"
+                      disabled={item.quantity === item.stock}
+                    >
                       +
                     </button>
                   </Box>
