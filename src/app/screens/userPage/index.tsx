@@ -1,14 +1,16 @@
-import { Avatar, Box, Container, Stack } from "@mui/material";
+import { Avatar, Box, Button, Container, Stack } from "@mui/material";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import TelegramIcon from "@mui/icons-material/Telegram";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
-import { Navigate } from "react-router-dom";
+import AddIcon from "@mui/icons-material/Add";
+import { Link, Navigate } from "react-router-dom";
 import dayjs from "dayjs";
 import { Settings } from "./Settings";
 import { useGlobals } from "../../hooks/useGlobals";
+import { MemberType } from "../../../lib/enums/member.enum";
 import { memberImageUrl } from "../../../lib/config";
 import "../../../css/userPage.css";
 
@@ -67,6 +69,28 @@ export default function UserPage() {
                 {authMember.memberDesc || "No description yet"}
               </p>
             </Box>
+            {authMember.memberType === MemberType.ADMIN && (
+              <Box className="order-info-box admin-tools">
+                <b>Store management</b>
+                <Button
+                  component={Link}
+                  to="/admin/products/new"
+                  variant="contained"
+                  color="secondary"
+                  startIcon={<AddIcon />}
+                >
+                  Add product
+                </Button>
+                <Button
+                  component={Link}
+                  to="/admin"
+                  variant="outlined"
+                  color="inherit"
+                >
+                  Open admin panel
+                </Button>
+              </Box>
+            )}
             <Box className="order-info-box social-box">
               <FacebookIcon />
               <InstagramIcon />

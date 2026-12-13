@@ -214,6 +214,15 @@
   color: var(--muted);
 }
 
+.user-page .admin-tools {
+  gap: 12px;
+}
+
+.user-page .admin-tools .MuiButton-root {
+  height: 44px;
+  border-radius: 12px;
+}
+
 .user-page .social-box {
   flex-direction: row;
   justify-content: space-around;

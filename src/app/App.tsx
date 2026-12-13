@@ -9,6 +9,7 @@ import UserPage from "./screens/userPage";
 import WishlistPage from "./screens/wishlistPage";
 import ComparePage from "./screens/comparePage";
 import HelpPage from "./screens/helpPage";
+import AdminPage from "./screens/adminPage";
 import Navbar from "./components/headers/Navbar";
 import Footer from "./components/footer";
 import AuthenticationModal from "./components/auth";
@@ -77,7 +78,8 @@ function App() {
   // On every page change check the member status (a blocked user is logged out by the interceptor)
   useEffect(() => {
     if (authMember) new MemberService().getMemberDetail().catch(() => {});
-    window.scrollTo({ top: 0 });
+    // "instant": a smooth scroll stops halfway when the new page is loading
+    window.scrollTo({ top: 0, behavior: "instant" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
 
@@ -122,6 +124,7 @@ function App() {
             />
           }
         />
+        <Route path="/admin/*" element={<AdminPage />} />
         <Route path="/help" element={<HelpPage />} />
         <Route path="/" element={<HomePage {...productProps} />} />
         <Route path="*" element={<Navigate to="/" replace />} />

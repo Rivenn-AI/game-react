@@ -1,4 +1,5 @@
 import {
+  ComponentType,
   ProductBrand,
   ProductCollection,
   ProductStatus,
@@ -15,6 +16,11 @@ export interface Product {
   productDesc?: string;
   productImages: string[];
   productViews: number;
+  // Only for PC parts (COMPONENT)
+  componentType?: ComponentType | null;
+  socket?: string | null;
+  ramType?: string | null;
+  wattage?: number | null;
   createdAt: Date;
   updatedAt: Date;
 }

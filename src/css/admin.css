@@ -1,0 +1,499 @@
+/* =========================================================
+   ADMIN PAGE: menu on the left, the chosen section on the right
+   ========================================================= */
+
+.admin-page .admin-container {
+  padding-top: 48px;
+  padding-bottom: 80px;
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.admin-nav {
+  width: 180px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-nav .page-eyebrow {
+  margin-bottom: 10px;
+}
+
+.admin-link {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+.admin-link:hover {
+  background: var(--soft);
+}
+
+.admin-link.active {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.admin-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-content .page-title {
+  margin-top: 0;
+}
+
+.admin-content .MuiButton-root {
+  border-radius: 10px;
+}
+
+.admin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.admin-head .MuiButton-root {
+  height: 44px;
+  flex-shrink: 0;
+}
+
+/* Overview */
+.sales-box {
+  padding: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.sales-box span,
+.sales-box p {
+  margin: 0;
+  font-size: 14px;
+  color: #b9b9c2;
+}
+
+.sales-box strong {
+  display: block;
+  margin: 2px 0;
+  font-size: 44px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.sales-box .MuiButton-root {
+  height: 46px;
+  padding: 0 22px;
+}
+
+.admin-facts {
+  margin: 18px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  color: var(--ink-soft);
+}
+
+.admin-subtitle {
+  margin: 40px 0 14px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.stock-list {
+  border-top: 1px solid var(--line);
+}
+
+.stock-row {
+  padding: 12px 4px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.stock-row:hover {
+  background: var(--soft);
+}
+
+.stock-row span {
+  flex: 1;
+  min-width: 0;
+}
+
+.stock-row .empty,
+.admin-table .warn {
+  color: var(--accent);
+}
+
+.admin-table .warn {
+  font-weight: 600;
+}
+
+.stock-row img,
+.cell-media img,
+.admin-order-item img,
+.admin-order-item i {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Inputs */
+.admin-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.admin-input:focus-visible,
+.admin-link:focus-visible,
+.admin-tabs button:focus-visible,
+.form-image-add:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.admin-input.small {
+  width: 120px;
+  height: 38px;
+  padding: 0 8px;
+  font-size: 14px;
+}
+
+textarea.admin-input {
+  height: 130px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.admin-filters {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.admin-filters select {
+  max-width: 200px;
+}
+
+/* Tables */
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.admin-table th {
+  padding: 10px 12px 10px 0;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.admin-table td {
+  padding: 12px 12px 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.admin-table .MuiButton-root {
+  border-color: var(--line);
+}
+
+.cell-media {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cell-media b {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cell-media small,
+.admin-order small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Orders */
+.admin-tabs {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-tabs button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 14px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.admin-tabs button.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.admin-order {
+  margin-bottom: 18px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.admin-order-head {
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-order-head b,
+.admin-order-head small {
+  display: block;
+}
+
+.admin-order-head > div:last-child {
+  text-align: right;
+}
+
+.status-tag {
+  margin-bottom: 4px;
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.status-tag.process {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.status-tag.finish {
+  background: #e9f7ef;
+  color: var(--success);
+}
+
+.admin-order-item {
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-order-item span:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-order-item .amount {
+  white-space: nowrap;
+}
+
+.admin-order-foot {
+  margin-top: 10px;
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.admin-order-foot b {
+  margin-left: 14px;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+/* Product form */
+.product-form {
+  max-width: 760px;
+}
+
+.admin-back {
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.form-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-image,
+.form-image-add {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  border-radius: 16px;
+}
+
+.form-image img {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.form-image button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.form-image-add {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border: 1px dashed #c9c9d1;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.form-image-add:hover {
+  border-color: var(--ink);
+}
+
+.form-image-add input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.form-hint {
+  margin: 10px 0 26px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.form-grid .wide {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  margin-top: 26px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.form-actions .MuiButton-root {
+  height: 48px;
+  padding: 0 26px;
+}
+
+@media (max-width: 900px) {
+  .admin-page .admin-container {
+    padding-top: 28px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .admin-nav {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .admin-nav .page-eyebrow {
+    display: none;
+  }
+
+  .admin-link {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-content .page-title {
+    font-size: 28px;
+  }
+
+  .sales-box strong {
+    font-size: 34px;
+  }
+}

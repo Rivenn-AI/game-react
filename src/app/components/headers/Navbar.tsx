@@ -148,9 +148,9 @@ export default function Navbar(props: NavbarProps) {
             ) : (
               <Stack direction="row" alignItems="center" gap={1}>
                 {isAdmin && (
-                  <span className="admin-badge">
+                  <NavLink to="/admin" className="admin-badge">
                     <AdminPanelSettingsOutlinedIcon /> Admin
-                  </span>
+                  </NavLink>
                 )}
                 <Box
                   component="img"
@@ -174,6 +174,14 @@ export default function Navbar(props: NavbarProps) {
               anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
               slotProps={{ paper: { className: "dropdown-paper" } }}
             >
+              {isAdmin && (
+                <MenuItem onClick={() => navigate("/admin")}>
+                  <ListItemIcon>
+                    <AdminPanelSettingsOutlinedIcon fontSize="small" />
+                  </ListItemIcon>
+                  Admin panel
+                </MenuItem>
+              )}
               <MenuItem onClick={() => navigate("/member-page")}>
                 <ListItemIcon>
                   <PersonOutlineIcon fontSize="small" />
