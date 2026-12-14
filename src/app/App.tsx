@@ -11,6 +11,7 @@ import ComparePage from "./screens/comparePage";
 import BuildPage from "./screens/buildPage";
 import PaymentPage from "./screens/paymentPage";
 import PaymentSuccess from "./screens/paymentPage/PaymentSuccess";
+import ResetPage from "./screens/resetPage";
 import HelpPage from "./screens/helpPage";
 import AdminPage from "./screens/adminPage";
 import Navbar from "./components/headers/Navbar";
@@ -124,6 +125,10 @@ function App() {
           }
         />
         <Route path="/admin/*" element={<AdminPage />} />
+        <Route
+          path="/reset-password"
+          element={<ResetPage setLoginOpen={setLoginOpen} />}
+        />
         <Route path="/help" element={<HelpPage />} />
         <Route
           path="/"

@@ -20,7 +20,7 @@
   border: 0;
   border-radius: 20px;
   background: none;
-  color: var(--white);
+  color: var(--always-white);
   font: inherit;
   text-align: left;
   cursor: pointer;

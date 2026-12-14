@@ -1,53 +1,76 @@
 import { createTheme } from "@mui/material/styles";
 
-const theme = createTheme({
-  palette: {
-    mode: "light",
-    background: {
-      default: "#ffffff",
-      paper: "#ffffff",
-    },
-    primary: {
-      main: "#141414",
-      contrastText: "#ffffff",
-    },
-    secondary: {
-      main: "#ff0a78",
-      contrastText: "#ffffff",
-    },
-    text: {
-      primary: "#141414",
-      secondary: "#6b6875",
-    },
-    divider: "#ececf0",
+export type Mode = "day" | "night";
+
+const colors = {
+  day: {
+    white: "#ffffff",
+    paper: "#ffffff",
+    ink: "#141414",
+    muted: "#6b6875",
+    line: "#ececf0",
+    accent: "#ff0a78",
   },
-  shape: {
-    borderRadius: 12,
+  night: {
+    white: "#17121f",
+    paper: "#1f1929",
+    ink: "#f4f1fa",
+    muted: "#a49db4",
+    line: "#342d42",
+    accent: "#e0006a",
   },
-  typography: {
-    fontFamily: '"Archivo", -apple-system, "Segoe UI", Roboto, sans-serif',
-    button: {
-      textTransform: "none",
-      fontWeight: 600,
+};
+
+const getTheme = (mode: Mode) => {
+  const color = colors[mode];
+
+  return createTheme({
+    palette: {
+      mode: mode === "night" ? "dark" : "light",
+      background: {
+        default: color.white,
+        paper: color.paper,
+      },
+      primary: {
+        main: color.ink,
+        contrastText: color.white,
+      },
+      secondary: {
+        main: color.accent,
+        contrastText: "#ffffff",
+      },
+      text: {
+        primary: color.ink,
+        secondary: color.muted,
+      },
+      divider: color.line,
     },
-  },
-  components: {
-    MuiButton: {
-      defaultProps: { disableElevation: true },
+    shape: {
+      borderRadius: 12,
     },
-    MuiContainer: {
-      styleOverrides: {
-        maxWidthLg: {
-          "@media (min-width: 1200px)": { maxWidth: "1300px" },
+    typography: {
+      fontFamily: '"Archivo", -apple-system, "Segoe UI", Roboto, sans-serif',
+      button: {
+        textTransform: "none",
+        fontWeight: 600,
+      },
+    },
+    components: {
+      MuiButton: {
+        defaultProps: { disableElevation: true },
+      },
+      MuiContainer: {
+        styleOverrides: {
+          maxWidthLg: {
+            "@media (min-width: 1200px)": { maxWidth: "1300px" },
+          },
         },
       },
-    },
-    MuiCssBaseline: {
-      styleOverrides: {
-        body: { background: "#ffffff" },
+      MuiPaper: {
+        styleOverrides: { root: { backgroundImage: "none" } },
       },
     },
-  },
-});
+  });
+};
 
-export default theme;
+export default getTheme;

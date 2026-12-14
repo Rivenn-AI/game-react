@@ -11,8 +11,17 @@ export const Messages = {
   error4: "Message is empty!",
   error5: "Only images with jpeg, jpg, png format allowed!",
   error7: "There are no more pieces in stock!",
+  error8: "The name cannot be empty!",
+  error9: "The phone number needs 9 to 15 digits!",
+  error10: "The password needs at least 8 characters!",
+  error11: "Please enter a correct email address!",
+  error12: "The two passwords are different!",
   error6: "You can compare up to 4 products!",
 };
+
+export const PHONE_FORMAT = /^\+?([ -]?[0-9]){9,15}$/;
+export const EMAIL_FORMAT = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/;
+export const MIN_PASSWORD_LENGTH = 8;
 
 export const imageUrl = (path: string) => `${serverApi}/${path}`;
 

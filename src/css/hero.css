@@ -4,7 +4,7 @@
   height: 280svh;
   margin-top: calc(var(--navbar) * -1);
   background: var(--room);
-  color: var(--white);
+  color: var(--always-white);
 }
 
 .hero-screen {
@@ -123,11 +123,11 @@
 
 .hero-buttons .MuiButton-outlined {
   border-color: #8f86a6;
-  color: var(--white);
+  color: var(--always-white);
 }
 
 .hero-buttons .MuiButton-outlined:hover {
-  border-color: var(--white);
+  border-color: var(--always-white);
 }
 
 .hero-signup {
@@ -143,7 +143,7 @@
 }
 
 .hero-signup:focus-visible {
-  outline: 2px solid var(--white);
+  outline: 2px solid var(--always-white);
   outline-offset: 4px;
 }
 

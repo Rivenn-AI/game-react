@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from "react";
 import { Box, Button } from "@mui/material";
 import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
-import { Messages, memberImageUrl } from "../../../lib/config";
+import { EMAIL_FORMAT, Messages, memberImageUrl } from "../../../lib/config";
 import { MemberUpdateInput } from "../../../lib/types/member";
 import {
   sweetErrorHandling,
@@ -19,6 +19,7 @@ export function Settings() {
     {
       memberNick: authMember?.memberNick,
       memberPhone: authMember?.memberPhone,
+      memberEmail: authMember?.memberEmail,
       memberAddress: authMember?.memberAddress,
       memberDesc: authMember?.memberDesc,
       memberImage: authMember?.memberImage,
@@ -46,6 +47,9 @@ export function Settings() {
       ) {
         throw new Error(Messages.error3);
       }
+
+      const email = memberUpdateInput.memberEmail?.trim();
+      if (email && !EMAIL_FORMAT.test(email)) throw new Error(Messages.error11);
 
       const memberService = new MemberService();
       const updatedMember = await memberService.updateMember(memberUpdateInput);
@@ -105,6 +109,21 @@ export function Settings() {
             name="memberNick"
             placeholder={authMember?.memberNick ?? "Username"}
             value={memberUpdateInput.memberNick ?? ""}
+            onChange={inputHandler}
+          />
+        </div>
+      </Box>
+      <Box className="input-frame">
+        <div className="long-input">
+          <label className="spec-label">
+            Email (needed if you forget your password)
+          </label>
+          <input
+            className="spec-input"
+            type="email"
+            name="memberEmail"
+            placeholder="you@example.com"
+            value={memberUpdateInput.memberEmail ?? ""}
             onChange={inputHandler}
           />
         </div>

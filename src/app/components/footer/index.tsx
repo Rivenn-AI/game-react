@@ -42,7 +42,7 @@ export default function Footer() {
               <Box className="foot-category-link">
                 <Box className="find-us">
                   <span>L.</span>
-                  <div>Amir Temur 1, Tashkent</div>
+                  <div>Chunchongnam-do,Asan-shi, Sinchang-myon,402</div>
                 </Box>
                 <Box className="find-us">
                   <span>P.</span>
@@ -50,7 +50,7 @@ export default function Footer() {
                 </Box>
                 <Box className="find-us">
                   <span>E.</span>
-                  <div>support@gamestore.uz</div>
+                  <div>undjalol@gmail.com</div>
                 </Box>
                 <Box className="find-us">
                   <span>H.</span>

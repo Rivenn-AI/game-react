@@ -9,7 +9,7 @@
 }
 
 .footer .brand-logo {
-  color: var(--white);
+  color: var(--always-white);
 }
 
 .footer .footer-top {
@@ -53,7 +53,7 @@
   display: inline-block;
   font-size: 18px;
   font-weight: 600;
-  color: var(--white);
+  color: var(--always-white);
 }
 
 .foot-category-title:after {
@@ -83,7 +83,7 @@
 }
 
 .foot-category-link a:hover {
-  color: var(--white);
+  color: var(--always-white);
 }
 
 .find-us {
@@ -112,7 +112,7 @@
 .footer-terms a {
   font-size: 14px;
   font-weight: 600;
-  color: var(--white);
+  color: var(--always-white);
   text-decoration: none;
 }
 

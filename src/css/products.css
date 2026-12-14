@@ -220,15 +220,14 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
+  background: color-mix(in srgb, var(--white) 92%, transparent);
   box-shadow: 0 4px 14px rgba(20, 20, 20, 0.15);
   color: var(--ink);
 }
 
-.chosen-product .swiper-area .swiper-button-prev::after,
-.chosen-product .swiper-area .swiper-button-next::after {
-  font-size: 16px;
-  font-weight: 700;
+.chosen-product .swiper-area .swiper-button-prev svg,
+.chosen-product .swiper-area .swiper-button-next svg {
+  height: 16px;
 }
 
 .chosen-product .thumbs-area {
@@ -326,7 +325,7 @@
 .chosen-product .stock {
   padding: 5px 12px;
   border-radius: 999px;
-  background: #e9f7ef;
+  background: var(--success-soft);
   color: var(--success);
   font-size: 13px;
   font-weight: 500;
@@ -411,6 +410,8 @@
 }
 
 .review-form textarea {
+  background: var(--white);
+  color: var(--ink);
   height: 120px;
   padding: 12px 14px;
   border: 1px solid var(--line);

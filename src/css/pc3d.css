@@ -45,10 +45,10 @@
 }
 
 .swatch[aria-pressed="true"] {
-  outline: 2px solid var(--white);
+  outline: 2px solid var(--always-white);
 }
 
 .swatch:focus-visible {
-  outline: 3px solid var(--white);
+  outline: 3px solid var(--always-white);
   outline-offset: 2px;
 }

@@ -135,6 +135,8 @@
 .help-page .contact-form input,
 .help-page .contact-form textarea {
   width: 100%;
+  background: var(--white);
+  color: var(--ink);
   padding: 0 16px;
   border: 1px solid var(--line);
   border-radius: 12px;

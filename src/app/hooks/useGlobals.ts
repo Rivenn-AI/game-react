@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+import { Mode } from "../MaterialTheme";
 import { Member } from "../../lib/types/member";
 
 interface GlobalInterface {
@@ -6,6 +7,8 @@ interface GlobalInterface {
   setAuthMember: (member: Member | null) => void;
   orderBuilder: Date;
   setOrderBuilder: (input: Date) => void;
+  mode: Mode;
+  toggleMode: () => void;
 }
 
 export const GlobalContext = createContext<GlobalInterface | undefined>(

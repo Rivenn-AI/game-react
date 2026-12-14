@@ -26,7 +26,7 @@
 }
 
 .brand-logo.light {
-  color: var(--white);
+  color: var(--always-white);
 }
 
 /* MENU */
@@ -116,7 +116,7 @@
   width: 100%;
   height: var(--navbar);
   padding: 16px 0;
-  background: rgba(255, 255, 255, 0.94);
+  background: color-mix(in srgb, var(--white) 94%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
   transition: background 0.25s ease;
@@ -126,40 +126,40 @@
   background: none;
   backdrop-filter: none;
   border-color: transparent;
-  color: var(--white);
+  color: var(--always-white);
 }
 
 .navbar.over-hero .brand-logo {
-  color: var(--white);
+  color: var(--always-white);
 }
 
 .navbar.over-hero .menu .nav-pill {
   border-color: rgba(255, 255, 255, 0.35);
-  color: var(--white);
+  color: var(--always-white);
 }
 
 .navbar.over-hero .menu .nav-pill:hover {
-  border-color: var(--white);
+  border-color: var(--always-white);
 }
 
 .navbar.over-hero .menu .nav-pill.active {
-  background: var(--white);
-  border-color: var(--white);
-  color: var(--ink);
+  background: var(--always-white);
+  border-color: var(--always-white);
+  color: var(--always-black);
 }
 
 .navbar.over-hero .menu .icon-circle.MuiIconButton-root {
   border-color: rgba(255, 255, 255, 0.35);
-  color: var(--white);
+  color: var(--always-white);
 }
 
 .navbar.over-hero .menu .icon-circle.MuiIconButton-root:hover {
-  border-color: var(--white);
+  border-color: var(--always-white);
 }
 
 .navbar.over-hero .menu .login-button.MuiButton-root {
-  background: var(--white);
-  color: var(--ink);
+  background: var(--always-white);
+  color: var(--always-black);
 }
 
 .navbar.over-hero .menu .user-avatar {
@@ -278,11 +278,11 @@
 }
 
 .basket-order .price .discount {
-  color: #17773f;
+  color: var(--success-text);
 }
 
 .basket-order .price .problem {
-  color: #b3004f;
+  color: var(--problem);
 }
 
 .basket-order .price strong {
@@ -370,7 +370,11 @@
   }
 
   .menu .brand-logo {
-    font-size: 17px;
+    font-size: 15px;
+  }
+
+  .menu .wishlist-icon.MuiIconButton-root {
+    display: none;
   }
 
   .menu .icons {

@@ -9,7 +9,12 @@ import {
   TextField,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { Messages } from "../../../lib/config";
+import {
+  EMAIL_FORMAT,
+  MIN_PASSWORD_LENGTH,
+  Messages,
+  PHONE_FORMAT,
+} from "../../../lib/config";
 import MemberService from "../../services/MemberService";
 import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
@@ -72,7 +77,10 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   const { setAuthMember } = useGlobals();
   const [memberNick, setMemberNick] = useState<string>("");
   const [memberPhone, setMemberPhone] = useState<string>("");
+  const [memberEmail, setMemberEmail] = useState<string>("");
   const [memberPassword, setMemberPassword] = useState<string>("");
+  const [forgotOpen, setForgotOpen] = useState<boolean>(false);
+  const [isSent, setIsSent] = useState<boolean>(false);
 
   const [problem, setProblem] = useState<string>("");
   const [waitSeconds, setWaitSeconds] = useState<number>(0);
@@ -98,6 +106,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
     setProblem("");
     setMemberNick("");
     setMemberPhone("");
+    setMemberEmail("");
     setMemberPassword("");
   };
 
@@ -106,9 +115,22 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       if (!memberNick || !memberPhone || !memberPassword) {
         throw new Error(Messages.error3);
       }
+      if (!memberNick.trim()) throw new Error(Messages.error8);
+      if (!PHONE_FORMAT.test(memberPhone.trim())) {
+        throw new Error(Messages.error9);
+      }
+      const email = memberEmail.trim();
+      if (email && !EMAIL_FORMAT.test(email)) {
+        throw new Error(Messages.error11);
+      }
+      if (memberPassword.length < MIN_PASSWORD_LENGTH) {
+        throw new Error(Messages.error10);
+      }
+
       const result = await new MemberService().signup({
         memberNick,
         memberPhone,
+        memberEmail: email,
         memberPassword,
       });
       setAuthMember(result);
@@ -139,6 +161,20 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
     }
   };
 
+  const handleForgotRequest = async () => {
+    try {
+      setProblem("");
+      if (!EMAIL_FORMAT.test(memberEmail.trim())) {
+        throw new Error(Messages.error11);
+      }
+      await new MemberService().forgotPassword(memberEmail);
+      setIsSent(true);
+    } catch (err) {
+      console.log(err);
+      showProblem(err);
+    }
+  };
+
   const handlePasswordKeyDown = (e: KeyboardEvent) => {
     if (e.key !== "Enter") return;
     if (signupOpen) handleSignupRequest();
@@ -148,6 +184,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   const switchToLogin = () => {
     if (waitSeconds === 0) setProblem("");
     setSignupOpen(false);
+    setForgotOpen(false);
     setLoginOpen(true);
   };
 
@@ -156,6 +193,31 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
     setLoginOpen(false);
     setSignupOpen(true);
   };
+
+  const switchToForgot = () => {
+    if (waitSeconds === 0) setProblem("");
+    setIsSent(false);
+    setLoginOpen(false);
+    setForgotOpen(true);
+  };
+
+  const emailField = (
+    <TextField
+      label={signupOpen ? "Email (optional)" : "Email"}
+      helperText={signupOpen && "Needed only if you forget your password"}
+      type="email"
+      autoComplete="email"
+      variant="outlined"
+      value={memberEmail}
+      onChange={(e) => {
+        setMemberEmail(e.target.value);
+        setIsSent(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" && forgotOpen) handleForgotRequest();
+      }}
+    />
+  );
 
   const usernameField = (
     <TextField
@@ -199,10 +261,12 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
         {usernameField}
         <TextField
           label="Phone number"
+          placeholder="010-1234-5678"
           variant="outlined"
           value={memberPhone}
           onChange={(e) => setMemberPhone(e.target.value)}
         />
+        {emailField}
         {passwordField}
         {problemText}
         <Button
@@ -239,8 +303,40 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
           {waitSeconds > 0 ? `Please wait ${waitText}` : "Log in"}
         </Button>
         <Box className="auth-switch">
+          <button onClick={switchToForgot}>Forgot your password?</button>
+        </Box>
+        <Box className="auth-switch">
           New to GameStore?{" "}
           <button onClick={switchToSignup}>Create account</button>
+        </Box>
+      </AuthLayout>
+
+      <AuthLayout
+        open={forgotOpen}
+        onClose={() => setForgotOpen(false)}
+        sideTitle="It happens"
+        sideText="We will send you a link to set a new password."
+        title="Forgot password"
+      >
+        {emailField}
+        {problemText}
+        {isSent && (
+          <Box className="auth-sent" role="status">
+            If an account has this email, we sent a link to it. The link works
+            for 30 minutes. Check your spam folder too.
+          </Box>
+        )}
+        <Button
+          variant="contained"
+          color="secondary"
+          className="auth-submit"
+          disabled={isSent || waitSeconds > 0}
+          onClick={handleForgotRequest}
+        >
+          {waitSeconds > 0 ? `Please wait ${waitText}` : "Send link"}
+        </Button>
+        <Box className="auth-switch">
+          <button onClick={switchToLogin}>Back to log in</button>
         </Box>
       </AuthLayout>
     </div>

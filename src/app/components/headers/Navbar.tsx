@@ -10,6 +10,8 @@ import {
   MenuItem,
   Stack,
 } from "@mui/material";
+import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
+import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
 import Logout from "@mui/icons-material/Logout";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -50,7 +52,7 @@ export default function Navbar(props: NavbarProps) {
     setLoginOpen,
     onLogout,
   } = props;
-  const { authMember } = useGlobals();
+  const { authMember, mode, toggleMode } = useGlobals();
   const navigate = useNavigate();
   const isHome = useLocation().pathname === "/";
   const isAdmin = authMember?.memberType === MemberType.ADMIN;
@@ -102,6 +104,18 @@ export default function Navbar(props: NavbarProps) {
           </Stack>
 
           <Stack className="icons">
+            <IconButton
+              className="icon-circle"
+              aria-label={mode === "day" ? "night mode" : "day mode"}
+              onClick={toggleMode}
+            >
+              {mode === "day" ? (
+                <DarkModeOutlinedIcon />
+              ) : (
+                <LightModeOutlinedIcon />
+              )}
+            </IconButton>
+
             {compareItems.length > 0 && (
               <IconButton
                 className="icon-circle"
@@ -116,7 +130,7 @@ export default function Navbar(props: NavbarProps) {
 
             {authMember && (
               <IconButton
-                className="icon-circle"
+                className="icon-circle wishlist-icon"
                 aria-label="wishlist"
                 onClick={() => navigate("/wishlist")}
               >

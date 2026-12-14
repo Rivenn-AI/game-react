@@ -74,8 +74,8 @@
   flex-wrap: wrap;
   gap: 20px;
   border-radius: 20px;
-  background: var(--ink);
-  color: var(--white);
+  background: var(--panel);
+  color: var(--always-white);
 }
 
 .sales-box span,
@@ -302,11 +302,11 @@ textarea.admin-input {
 
 .status-tag.process {
   background: var(--accent-soft);
-  color: var(--accent-dark);
+  color: var(--problem);
 }
 
 .status-tag.finish {
-  background: #e9f7ef;
+  background: var(--success-soft);
   color: var(--success);
 }
 

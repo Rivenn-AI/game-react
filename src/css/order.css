@@ -228,7 +228,7 @@
 }
 
 .order-page .status-chip.done {
-  background: #e9f7ef;
+  background: var(--success-soft);
   color: var(--success);
 }
 

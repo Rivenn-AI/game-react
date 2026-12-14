@@ -32,6 +32,21 @@ class MemberService {
     return result.data.member;
   }
 
+  public async forgotPassword(memberEmail: string): Promise<void> {
+    await axios.post(`${serverApi}/member/password/forgot`, { memberEmail });
+  }
+
+  public async resetPassword(
+    token: string,
+    memberPassword: string,
+  ): Promise<void> {
+    await axios.post(
+      `${serverApi}/member/password/reset`,
+      { token, memberPassword },
+      { withCredentials: true },
+    );
+  }
+
   public async logout(): Promise<boolean> {
     const result = await axios.post(
       `${serverApi}/member/logout`,
@@ -52,6 +67,7 @@ class MemberService {
     const formData = new FormData();
     formData.append("memberNick", input.memberNick || "");
     formData.append("memberPhone", input.memberPhone || "");
+    formData.append("memberEmail", input.memberEmail || "");
     formData.append("memberAddress", input.memberAddress || "");
     formData.append("memberDesc", input.memberDesc || "");
     formData.append("memberImage", input.memberImage || "");

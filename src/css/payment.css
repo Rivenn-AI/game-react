@@ -14,8 +14,8 @@
   margin: 0 0 24px;
   padding: 14px 18px;
   border-radius: 12px;
-  background: #ffe9ec;
-  color: #b00030;
+  background: var(--accent-soft);
+  color: var(--problem);
 }
 
 .payment-total {

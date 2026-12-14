@@ -72,8 +72,8 @@
   border-radius: 24px;
   overflow: hidden;
   cursor: pointer;
-  background: var(--ink);
-  color: var(--white);
+  background: var(--always-black);
+  color: var(--always-white);
 }
 
 .guide-card .guide-bg {
@@ -283,7 +283,7 @@
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--accent);
-  color: var(--white);
+  color: var(--always-white);
   font-size: 13px;
   font-weight: 800;
 }

@@ -13,7 +13,7 @@
   min-height: 460px;
   overflow: hidden;
   background: var(--room);
-  color: var(--white);
+  color: var(--always-white);
 }
 
 .stage-view {
@@ -183,7 +183,7 @@
   stroke-width: 7;
 }
 .pc .pump-text {
-  fill: var(--white);
+  fill: var(--always-white);
   font-size: 19px;
 }
 
@@ -253,7 +253,7 @@
   opacity: 0.22;
 }
 .pc .screen-title {
-  fill: var(--white);
+  fill: var(--always-white);
   font-size: 38px;
   font-weight: 800;
 }
@@ -311,7 +311,7 @@
   border: 0;
   border-radius: 999px;
   background: var(--accent-dark);
-  color: var(--white);
+  color: var(--always-white);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -334,7 +334,7 @@
 }
 
 .power-button:focus-visible {
-  outline: 3px solid var(--white);
+  outline: 3px solid var(--always-white);
   outline-offset: 2px;
 }
 
@@ -416,7 +416,7 @@
 .step-text small,
 .part-text small {
   display: block;
-  color: #6b6b75;
+  color: var(--muted);
   font-size: 12.5px;
 }
 .step-text small {
@@ -442,7 +442,7 @@
   border: 0;
   border-radius: 50%;
   background: none;
-  color: #6b6b75;
+  color: var(--muted);
   cursor: pointer;
 }
 .step-remove:hover {
@@ -457,7 +457,7 @@
 }
 .step-empty {
   margin: 8px 4px;
-  color: #6b6b75;
+  color: var(--muted);
   font-size: 14px;
 }
 
@@ -491,10 +491,10 @@
 }
 .part:disabled b,
 .part:disabled .part-price {
-  color: #6b6b75;
+  color: var(--muted);
 }
 .part-text small.problem {
-  color: #b3004f;
+  color: var(--problem);
 }
 
 .step-toggle:focus-visible,
@@ -519,11 +519,11 @@
 }
 .build-total small {
   display: block;
-  color: #6b6b75;
+  color: var(--muted);
   font-size: 12.5px;
 }
 .build-total small.discount {
-  color: #17773f;
+  color: var(--success-text);
 }
 .build-total strong {
   font-size: 24px;

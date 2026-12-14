@@ -1,4 +1,7 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useMemo, useState } from "react";
+import CssBaseline from "@mui/material/CssBaseline";
+import { ThemeProvider } from "@mui/material/styles";
+import getTheme, { Mode } from "../MaterialTheme";
 import { Member } from "../../lib/types/member";
 import { GlobalContext } from "../hooks/useGlobals";
 
@@ -12,11 +15,23 @@ const getSavedMember = (): Member | null => {
   }
 };
 
+const getSavedMode = (): Mode =>
+  document.documentElement.dataset.mode === "night" ? "night" : "day";
+
 const ContextProvider = ({ children }: { children: ReactNode }) => {
   const [authMember, setAuthMemberState] = useState<Member | null>(
     getSavedMember,
   );
   const [orderBuilder, setOrderBuilder] = useState<Date>(new Date());
+  const [mode, setMode] = useState<Mode>(getSavedMode);
+  const theme = useMemo(() => getTheme(mode), [mode]);
+
+  const toggleMode = () => {
+    const newMode = mode === "day" ? "night" : "day";
+    document.documentElement.dataset.mode = newMode;
+    localStorage.setItem("modeData", newMode);
+    setMode(newMode);
+  };
 
   const setAuthMember = (member: Member | null) => {
     setAuthMemberState(member);
@@ -29,9 +44,19 @@ const ContextProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <GlobalContext.Provider
-      value={{ authMember, setAuthMember, orderBuilder, setOrderBuilder }}
+      value={{
+        authMember,
+        setAuthMember,
+        orderBuilder,
+        setOrderBuilder,
+        mode,
+        toggleMode,
+      }}
     >
-      {children}
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        {children}
+      </ThemeProvider>
     </GlobalContext.Provider>
   );
 };
