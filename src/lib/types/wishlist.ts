@@ -6,6 +6,5 @@ export interface Wishlist {
   productId: string;
   createdAt: Date;
   updatedAt: Date;
-  /** Backend aggregate ($lookup) orqali qo'shiladi **/
   productData: Product;
 }

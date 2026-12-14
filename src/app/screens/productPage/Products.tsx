@@ -30,7 +30,6 @@ export default function Products(props: ProductActions) {
   const dispatch = useDispatch();
   const products = useSelector(retrieveProducts);
 
-  // Links from the home page (?order=..., ?collection=...) set the first filters
   const [searchParams] = useSearchParams();
   const [productSearch, setProductSearch] = useState<ProductInquiry>({
     page: 1,
@@ -44,24 +43,19 @@ export default function Products(props: ProductActions) {
 
   const [searchText, setSearchText] = useState<string>("");
 
-  // Load the products again every time a filter changes
   useEffect(() => {
     new ProductService()
       .getProducts(productSearch)
       .then((data) => dispatch(setProducts(data)))
       .catch((err) => console.log(err));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productSearch]);
 
-  // A new filter always starts again from page 1
   const updateSearch = (changes: Partial<ProductInquiry>) => {
     setProductSearch({ ...productSearch, page: 1, ...changes });
   };
 
-  // When the search box is cleared, show the results without search again
   useEffect(() => {
     if (searchText === "") setProductSearch({ ...productSearch, search: "" });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchText]);
 
   const searchProductHandler = () => updateSearch({ search: searchText });

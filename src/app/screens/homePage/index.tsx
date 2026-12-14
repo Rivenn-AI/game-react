@@ -37,7 +37,6 @@ export default function HomePage(allProps: HomePageProps) {
       .getTopUsers()
       .then((data) => dispatch(setTopUsers(data)))
       .catch((err) => console.log(err));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

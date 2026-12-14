@@ -1,7 +1,4 @@
-/* =========================================================
-   PRODUCTS PAGE — Burak tuzilishi: top-text + search-box,
-   chapda kategoriyalar, o'ngda mahsulotlar, pastda pagination
-   ========================================================= */
+/* PRODUCTS PAGE */
 
 .products-page {
   width: 100%;
@@ -26,7 +23,6 @@
   font-size: clamp(28px, 3.4vw, 46px);
 }
 
-/* Burak'dagi pill qidiruv */
 .products-page .search-box {
   position: relative;
   width: 420px;
@@ -82,7 +78,6 @@
   gap: 40px;
 }
 
-/* CHAP: filtrlar */
 .products-page .product-category {
   position: sticky;
   top: 100px;
@@ -123,7 +118,6 @@
   color: var(--white);
 }
 
-/* O'NG */
 .products-page .product-main {
   flex: 1;
   min-width: 0;
@@ -169,9 +163,7 @@
   align-items: center;
 }
 
-/* =========================================================
-   CHOSEN PRODUCT
-   ========================================================= */
+/* CHOSEN PRODUCT */
 
 .chosen-product {
   padding: 32px 0 40px;
@@ -210,7 +202,6 @@
 }
 
 .chosen-product .swiper-area .swiper-slide {
-  /* padding slayd kengligiga qo'shilib, qo'shni rasm chiqib qolmasin */
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -224,7 +215,6 @@
   object-fit: contain;
 }
 
-/* strelkalar qora rasm ustida ham ko'rinsin: oq doira ichida */
 .chosen-product .swiper-area .swiper-button-prev,
 .chosen-product .swiper-area .swiper-button-next {
   width: 42px;
@@ -513,7 +503,6 @@
     gap: 20px;
   }
 
-  /* Telefonda filtrlar gorizontal suriladigan qator bo'ladi */
   .products-page .product-category {
     position: static;
     width: 100%;
@@ -564,5 +553,4 @@
   .products-page .product-wrapper {
     gap: 14px;
   }
-
 }

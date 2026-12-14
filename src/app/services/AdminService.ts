@@ -10,7 +10,6 @@ import { ProductStatus } from "../../lib/enums/product.enum";
 const adminApi = `${serverApi}/api/admin`;
 const withCookie = { withCredentials: true };
 
-// The backend checks on every request that the member is the admin
 class AdminService {
   public async getDashboard(): Promise<Dashboard> {
     const result = await axios.get(`${adminApi}/dashboard`, withCookie);
@@ -34,7 +33,6 @@ class AdminService {
     return result.data;
   }
 
-  // keptImages: the old images that stay on the product
   public async updateProduct(
     productId: string,
     input: ProductFormInput,
@@ -94,7 +92,6 @@ class AdminService {
     return result.data;
   }
 
-  // Files can only be sent as FormData
   private toFormData(input: ProductFormInput, images: File[]): FormData {
     const formData = new FormData();
     Object.entries(input).forEach(([name, value]) => formData.append(name, value));

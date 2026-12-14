@@ -35,27 +35,20 @@ import {
 } from "./shared";
 
 export interface PcStageProps extends PcState {
-  // The camera goes back so the monitor, keyboard and mouse fit too
   showDesk?: boolean;
-  // "hero": the PC leaves a free place for the text
   placement?: "center" | "hero";
-  // The PC turns slowly by itself
   sway?: boolean;
 }
 
 const ROOM_COLOR = "#0e0a16";
 const FLOOR = -2.63;
 
-// The 3D room with the PC. It is a separate file, because three.js is big and
-// is loaded only on the pages that need it
 export default function PcStage(props: PcStageProps) {
   const { showDesk, placement, sway, ...state } = props;
   const box = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState<boolean>(true);
-  // Phones and tablets get a simpler picture: no mirror and no shine
   const [isSmall] = useState(() => matchMedia("(max-width: 1000px)").matches);
 
-  // Nothing is drawn while the PC is not on the screen
   useEffect(() => {
     if (!box.current) return;
     const observer = new IntersectionObserver(([entry]) =>
@@ -89,7 +82,6 @@ export default function PcStage(props: PcStageProps) {
   );
 }
 
-// Lights, the floor and the colored light on the wall
 function Room({ hasMirror, showDesk }: { hasMirror: boolean; showDesk?: boolean }) {
   const { gl, scene } = useThree();
   const { powerOn, light, apart } = usePc();
@@ -102,7 +94,6 @@ function Room({ hasMirror, showDesk }: { hasMirror: boolean; showDesk?: boolean 
   const dark = useMemo(() => new Color(ROOM_COLOR), []);
   const color = useMemo(() => new Color(), []);
 
-  // Soft reflections on the metal
   useEffect(() => {
     const generator = new PMREMGenerator(gl);
     const target = generator.fromScene(new RoomEnvironment(), 0.04);
@@ -137,7 +128,6 @@ function Room({ hasMirror, showDesk }: { hasMirror: boolean; showDesk?: boolean 
   }, [hasMirror]);
   useEffect(() => () => mirror?.dispose(), [mirror]);
 
-  // The room takes the color of the PC when it is on
   useFrame(({ clock, camera }, delta) => {
     power.current = MathUtils.damp(power.current, powerOn ? 1 : 0, 1.6, delta);
     getLightColor(color, light, clock.elapsedTime);
@@ -154,11 +144,8 @@ function Room({ hasMirror, showDesk }: { hasMirror: boolean; showDesk?: boolean 
       wall.current.color.copy(color).lerp(new Color("#5a4a86"), 1 - k);
       wall.current.opacity = 0.16 + 0.12 * k;
     }
-    // The mirror does not show the names of the parts (layer 1)
     mirror?.getReflectionCamera(camera).layers.set(0);
-    // The glow behind the PC always looks at the camera
     glow.current?.quaternion.copy(camera.quaternion);
-    // The far end of the room gets a little of the light too
     const roomColor = color.clone().multiplyScalar(0.07 * k).add(dark);
     (scene.background as Color | null)?.copy(roomColor);
     scene.fog?.color.copy(roomColor);
@@ -184,7 +171,6 @@ function Room({ hasMirror, showDesk }: { hasMirror: boolean; showDesk?: boolean 
         shadow-camera-top={8}
         shadow-camera-bottom={-6}
       />
-      {/* A light from behind draws the edges of the case */}
       <directionalLight position={[7, 5, -6]} intensity={2.4} color="#b9c6ff" />
       <pointLight ref={inside} position={[0, 0.6, 0.6]} distance={9} decay={1.6} />
       <pointLight ref={front} position={[0, -1.8, 3.2]} distance={12} decay={1.7} />
@@ -226,7 +212,6 @@ function Room({ hasMirror, showDesk }: { hasMirror: boolean; showDesk?: boolean 
   );
 }
 
-// Turns the PC: slowly by itself, and to the side when it is pulled apart
 function Turn({ sway, children }: { sway?: boolean; children: ReactNode }) {
   const { apart } = usePc();
   const group = useRef<Group>(null);
@@ -244,14 +229,12 @@ function Turn({ sway, children }: { sway?: boolean; children: ReactNode }) {
 
 type CameraRigProps = Pick<PcStageProps, "showDesk" | "placement">;
 
-// Dragging turns the camera. The distance is calculated from the screen size
 function CameraRig({ showDesk, placement }: CameraRigProps) {
   const { apart } = usePc();
   const { gl, size } = useThree();
   const camera = useThree((state) => state.camera) as PerspectiveCamera;
   const controls = useRef<OrbitControls | null>(null);
 
-  // On wide screens the text is on the left, on narrow screens under the PC
   const isHero = placement === "hero";
   const isWide = size.width > 1000;
   const shiftX = isHero && isWide ? 0.2 : 0;
@@ -259,7 +242,6 @@ function CameraRig({ showDesk, placement }: CameraRigProps) {
   const space = isHero && !isWide ? 1.5 : isHero ? 1.22 : 1.32;
 
   useEffect(() => {
-    // Layer 1 has the names of the parts
     camera.layers.enable(1);
     const orbit = new OrbitControls(camera, gl.domElement);
     orbit.enableZoom = false;
@@ -269,7 +251,6 @@ function CameraRig({ showDesk, placement }: CameraRigProps) {
     orbit.maxPolarAngle = 1.56;
     orbit.minAzimuthAngle = -1.35;
     orbit.maxAzimuthAngle = 1.35;
-    // A finger moving up or down must still scroll the page
     gl.domElement.style.touchAction = "pan-y";
     controls.current = orbit;
     return () => orbit.dispose();
@@ -293,7 +274,6 @@ function CameraRig({ showDesk, placement }: CameraRigProps) {
     if (!orbit) return;
     const k = apart?.current ?? 0;
     const width = (showDesk ? 11.6 : 5.6) + k * 2.6;
-    // On narrow screens the text takes the lower half of the hero
     const part = isHero && !isWide ? 2 : 1;
     const height = ((showDesk ? 6.2 : 5.6) + k * 1.5) * part;
     const half = Math.tan(MathUtils.degToRad(camera.fov / 2));
@@ -309,7 +289,6 @@ function CameraRig({ showDesk, placement }: CameraRigProps) {
     camera.position.copy(orbit.target).add(offset);
     orbit.update();
 
-    // The PC is always in front of the fog, also from far away
     if (scene.fog instanceof Fog) {
       scene.fog.near = offset.length() + 7;
       scene.fog.far = offset.length() + 32;
@@ -318,7 +297,6 @@ function CameraRig({ showDesk, placement }: CameraRigProps) {
   return null;
 }
 
-// Makes the lamps shine. It draws the picture itself (priority 1)
 function Bloom() {
   const { gl, scene, camera, size } = useThree();
 

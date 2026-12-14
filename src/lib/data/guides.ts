@@ -1,6 +1,5 @@
 import { ProductCollection } from "../enums/product.enum";
 
-// Slides of the home page "G:guide" section
 export interface Guide {
   id: number;
   tag: string;

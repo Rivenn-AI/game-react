@@ -15,12 +15,10 @@ interface ComparePageProps extends ProductActions {
   onCompareDeleteAll: () => void;
 }
 
-// Compare works only on the frontend (localStorage "compareData")
 export default function ComparePage(props: ComparePageProps) {
   const { onAdd, compareItems, onCompareToggle, onCompareDeleteAll } = props;
   const navigate = useNavigate();
 
-  // The cheapest price is highlighted
   const minPrice = Math.min(...compareItems.map(getSalePrice));
 
   const addToCartHandler = (product: Product) => {

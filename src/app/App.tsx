@@ -9,6 +9,8 @@ import UserPage from "./screens/userPage";
 import WishlistPage from "./screens/wishlistPage";
 import ComparePage from "./screens/comparePage";
 import BuildPage from "./screens/buildPage";
+import PaymentPage from "./screens/paymentPage";
+import PaymentSuccess from "./screens/paymentPage/PaymentSuccess";
 import HelpPage from "./screens/helpPage";
 import AdminPage from "./screens/adminPage";
 import Navbar from "./components/headers/Navbar";
@@ -38,25 +40,19 @@ function App() {
   const [signupOpen, setSignupOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
 
-  // Props shared by every page that shows product cards
   const productProps = { onAdd, compareItems, onCompareToggle };
 
-  // The cart is cleared too, so the next user does not get it
   const handleLogout = async () => {
     try {
       await new MemberService().logout();
       await sweetTopSmallSuccessAlert("See you soon!", 900);
     } catch (err) {
-      // An expired token gives 401, but we still log out on the frontend
       console.log(err);
     }
     setAuthMember(null);
     onDeleteAll();
   };
 
-  // If any request returns 401 (not authenticated) or 403 (blocked) while the
-  // user is logged in, log them out right away. A wrong password on the login
-  // form also returns 401, but then there is no memberData yet.
   useEffect(() => {
     const interceptor = axios.interceptors.response.use(
       (response) => response,
@@ -74,18 +70,13 @@ function App() {
       },
     );
     return () => axios.interceptors.response.eject(interceptor);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // On every page change check the member status (a blocked user is logged out by the interceptor)
   useEffect(() => {
     if (authMember) new MemberService().getMemberDetail().catch(() => {});
-    // "instant": a smooth scroll stops halfway when the new page is loading
     window.scrollTo({ top: 0, behavior: "instant" });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
 
-  // Load the wishlist (for the hearts on product cards) when the member changes
   useEffect(() => {
     if (!authMember) {
       dispatch(setWishlist([]));
@@ -95,7 +86,6 @@ function App() {
       .getMyWishlist()
       .then((data) => dispatch(setWishlist(data)))
       .catch((err) => console.log(err));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authMember?._id]);
 
   return (
@@ -114,6 +104,8 @@ function App() {
       <Routes>
         <Route path="/products/*" element={<ProductsPage {...productProps} />} />
         <Route path="/orders" element={<OrdersPage />} />
+        <Route path="/payment/success" element={<PaymentSuccess />} />
+        <Route path="/payment/:orderId" element={<PaymentPage />} />
         <Route path="/member-page" element={<UserPage />} />
         <Route path="/wishlist" element={<WishlistPage {...productProps} />} />
         <Route
@@ -125,7 +117,12 @@ function App() {
             />
           }
         />
-        <Route path="/build" element={<BuildPage onAddMany={onAddMany} />} />
+        <Route
+          path="/build"
+          element={
+            <BuildPage key={authMember?._id ?? "guest"} onAddMany={onAddMany} />
+          }
+        />
         <Route path="/admin/*" element={<AdminPage />} />
         <Route path="/help" element={<HelpPage />} />
         <Route

@@ -11,7 +11,6 @@ import { useGlobals } from "../../hooks/useGlobals";
 
 dayjs.extend(relativeTime);
 
-// Notifications are created when the admin ships an order
 export default function Notifications() {
   const { orderBuilder } = useGlobals();
   const navigate = useNavigate();
@@ -20,7 +19,6 @@ export default function Notifications() {
 
   const unread = notifications.filter((item) => !item.isRead).length;
 
-  // Load on start and every time the orders change (orderBuilder)
   useEffect(() => {
     new NotificationService()
       .getMyNotifications()
@@ -28,7 +26,6 @@ export default function Notifications() {
       .catch((err) => console.log(err));
   }, [orderBuilder]);
 
-  // Opening the bell loads the newest list and marks everything as read
   const handleOpen = async (e: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(e.currentTarget);
     try {
@@ -43,7 +40,6 @@ export default function Notifications() {
     }
   };
 
-  // After closing, all items look read
   const handleClose = () => {
     setAnchorEl(null);
     setNotifications(notifications.map((item) => ({ ...item, isRead: true })));

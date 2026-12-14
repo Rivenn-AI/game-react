@@ -10,7 +10,6 @@ class NotificationService {
     return result.data;
   }
 
-  // Marks all notifications as read
   public async readMyNotifications(): Promise<boolean> {
     const result = await axios.post(
       `${serverApi}/notification/read`,

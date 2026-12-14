@@ -58,7 +58,6 @@ export default function Navbar(props: NavbarProps) {
 
   const [overHero, setOverHero] = useState<boolean>(isHome);
 
-  // White text while the navbar is above the dark 3D hero of the home page
   useEffect(() => {
     const update = () => {
       const hero = document.querySelector(".hero");
@@ -157,7 +156,6 @@ export default function Navbar(props: NavbarProps) {
               </Stack>
             )}
 
-            {/* Account menu. It closes by itself when the member logs out */}
             <Menu
               anchorEl={anchorEl}
               id="account-menu"

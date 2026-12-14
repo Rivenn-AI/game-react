@@ -1,6 +1,4 @@
-/* =========================================================
-   USER PAGE — Burak tuzilishi: chapda Settings, o'ngda profil kartasi
-   ========================================================= */
+/* USER PAGE */
 
 .user-page {
   width: 100%;
@@ -137,7 +135,6 @@
   font-size: 15px;
 }
 
-/* O'NG: profil kartasi */
 .user-page .my-page-right {
   width: 340px;
   flex-shrink: 0;

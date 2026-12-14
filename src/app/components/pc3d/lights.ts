@@ -1,6 +1,5 @@
 export const RAINBOW = "rainbow";
 
-// RGB colors the user can choose for the PC
 export const LIGHTS = [
   { name: "Pink", color: "#ff0a78" },
   { name: "Blue", color: "#2f7bff" },

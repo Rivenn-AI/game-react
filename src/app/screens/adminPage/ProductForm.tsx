@@ -22,10 +22,9 @@ import {
 } from "../../../lib/sweetAlert";
 
 const MAX_IMAGES = 5;
-const MAX_SIZE = 5 * 1024 * 1024; // 5 MB, same as the backend
+const MAX_SIZE = 5 * 1024 * 1024;
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
-// Which parts of the "Build your own PC" page each category can have
 const { MONITOR, KEYBOARD, MOUSE, ...insideParts } = ComponentType;
 const PART_OPTIONS: Record<string, ComponentType[]> = {
   [ProductCollection.COMPONENT]: Object.values(insideParts),
@@ -33,14 +32,13 @@ const PART_OPTIONS: Record<string, ComponentType[]> = {
   [ProductCollection.MONITOR]: [MONITOR],
 };
 
-// Which extra fields each PC part needs
 const SOCKET_PARTS = ["CPU", "MOTHERBOARD"];
 const RAM_PARTS = ["RAM", "MOTHERBOARD"];
 const WATT_PARTS = ["CPU", "GPU", "PSU"];
 
 interface NewImage {
   file: File;
-  url: string; // for the preview
+  url: string;
 }
 
 const emptyForm: ProductFormInput = {
@@ -58,18 +56,15 @@ const emptyForm: ProductFormInput = {
   wattage: "",
 };
 
-// /admin/products/new        -> add a product
-// /admin/products/:productId -> edit it
 export default function ProductForm() {
   const { productId } = useParams();
   const navigate = useNavigate();
   const [input, setInput] = useState<ProductFormInput>(emptyForm);
-  const [keptImages, setKeptImages] = useState<string[]>([]); // already saved
-  const [newImages, setNewImages] = useState<NewImage[]>([]); // chosen now
+  const [keptImages, setKeptImages] = useState<string[]>([]);
+  const [newImages, setNewImages] = useState<NewImage[]>([]);
   const [loading, setLoading] = useState<boolean>(Boolean(productId));
   const [saving, setSaving] = useState<boolean>(false);
 
-  // Fill the form when editing
   useEffect(() => {
     if (!productId) return;
     new AdminService()
@@ -96,7 +91,6 @@ export default function ProductForm() {
         setLoading(false);
       })
       .catch(sweetErrorHandling);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productId]);
 
   const imagesCount = keptImages.length + newImages.length;
@@ -107,14 +101,13 @@ export default function ProductForm() {
   const needsRam = isPart && RAM_PARTS.includes(part);
   const needsWatt = isPart && WATT_PARTS.includes(part);
 
-  // One handler for all fields: the input's "name" is the field to change
   const inputHandler = (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
   ) => setInput({ ...input, [e.target.name]: e.target.value });
 
   const imagesHandler = (e: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
-    e.target.value = ""; // the same file can be chosen again after removing it
+    e.target.value = "";
 
     if (files.some((f) => !IMAGE_TYPES.includes(f.type) || f.size > MAX_SIZE)) {
       sweetErrorHandling("Only jpg, png or webp images up to 5 MB are allowed!");
@@ -138,7 +131,6 @@ export default function ProductForm() {
       return;
     }
 
-    // Fields that this product does not need are saved empty
     const product: ProductFormInput = {
       ...input,
       componentType: isPart ? part : "",

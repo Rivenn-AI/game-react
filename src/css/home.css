@@ -1,6 +1,4 @@
-/* =========================================================
-   HOME PAGE — wireframe bo'yicha bo'limlar
-   ========================================================= */
+/* HOME PAGE */
 
 .homepage {
   width: 100%;
@@ -23,7 +21,6 @@
   text-align: center;
 }
 
-/* "BEST SELLERS", "NEW ARRIVALS" ... */
 .home-section .category-title {
   font-size: clamp(28px, 3.4vw, 46px);
   color: var(--ink);
@@ -44,7 +41,6 @@
   margin: 6px 0 0;
 }
 
-/* Burak'dagi nav hover chizig'i — "See all" havolasida */
 .home-section .see-all {
   position: relative;
   font-size: 15px;
@@ -66,12 +62,10 @@
   transform: scaleX(1);
 }
 
-/* G:GUIDE — yon slaydlar 3D burilib turadi (Swiper coverflow) */
 .guide-frame .guide-swiper {
   padding: 8px 0 24px;
 }
 
-/* to'liq fon rasmli karta: rasm butun kartani egallaydi, matn pastda */
 .guide-card {
   position: relative;
   height: 500px;
@@ -95,7 +89,6 @@
   transform: scale(1.05);
 }
 
-/* matn o'qilishi uchun pastdan qoraygan gradient */
 .guide-card::after {
   content: "";
   position: absolute;
@@ -234,7 +227,7 @@
   background: var(--accent);
 }
 
-/* TOP GAMERS — Burak'dagi ActiveUsers o'rnida, ixcham */
+/* TOP GAMERS */
 .leaderboard {
   margin-top: 40px;
   padding: 24px;
@@ -257,7 +250,6 @@
   gap: 20px;
 }
 
-/* tik karta: rasm bo'yiga uzun (3:4), ostida ism */
 .leaderboard .lb-card {
   padding: 40px 8px 70px;
   border-radius: 16px;

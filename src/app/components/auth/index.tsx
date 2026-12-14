@@ -31,7 +31,6 @@ interface AuthLayoutProps {
   children: ReactNode;
 }
 
-// The look shared by both windows: dark panel on the left, form on the right
 function AuthLayout(props: AuthLayoutProps) {
   const { open, onClose, sideTitle, sideText, title, children } = props;
 
@@ -75,10 +74,9 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   const [memberPhone, setMemberPhone] = useState<string>("");
   const [memberPassword, setMemberPassword] = useState<string>("");
 
-  const [problem, setProblem] = useState<string>(""); // shown in the form
+  const [problem, setProblem] = useState<string>("");
   const [waitSeconds, setWaitSeconds] = useState<number>(0);
 
-  // After too many wrong passwords the backend says how long to wait
   useEffect(() => {
     if (waitSeconds <= 0) return;
     const timer = setTimeout(() => {
@@ -88,10 +86,8 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
     return () => clearTimeout(timer);
   }, [waitSeconds]);
 
-  // 754 -> "12:34"
   const waitText = `${Math.floor(waitSeconds / 60)}:${String(waitSeconds % 60).padStart(2, "0")}`;
 
-  // Our own errors have a message, the backend sends { message, waitSeconds }
   const showProblem = (err: any) => {
     const error = err?.response?.data ?? err;
     setProblem(error?.message ?? Messages.error1);
@@ -143,7 +139,6 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
     }
   };
 
-  // Enter in the password field sends the form
   const handlePasswordKeyDown = (e: KeyboardEvent) => {
     if (e.key !== "Enter") return;
     if (signupOpen) handleSignupRequest();
@@ -169,7 +164,6 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       value={memberNick}
       onChange={(e) => {
         setMemberNick(e.target.value);
-        // The limit is for one username, another one can try at once
         setProblem("");
         setWaitSeconds(0);
       }}

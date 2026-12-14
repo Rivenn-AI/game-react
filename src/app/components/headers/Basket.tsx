@@ -34,10 +34,9 @@ export default function Basket(props: BasketProps) {
   const open = Boolean(anchorEl);
   const handleClose = () => setAnchorEl(null);
 
-  // The backend counts the price, because the discounts are checked there
   useEffect(() => {
     if (!open || cartItems.length === 0) return;
-    let isOld = false; // a newer request was sent, ignore this answer
+    let isOld = false;
 
     new OrderService()
       .getOrderPrice(cartItems)

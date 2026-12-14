@@ -15,7 +15,6 @@ import {
   sweetTopSmallSuccessAlert,
 } from "../../../lib/sweetAlert";
 
-// Reviews of a product: the list, a form to write one and deleting your own
 export default function Reviews({ productId }: { productId: string }) {
   const dispatch = useDispatch();
   const reviews = useSelector(retrieveReviews);

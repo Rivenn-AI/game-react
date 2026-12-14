@@ -1,6 +1,4 @@
-/* =========================================================
-   AUTH MODAL — chapda qora panel, o'ngda forma
-   ========================================================= */
+/* AUTH MODAL */
 
 .auth-modal {
   display: flex;
@@ -121,7 +119,6 @@
   }
 }
 
-/* Error text inside the form */
 .auth-problem {
   padding: 12px 14px;
   border-radius: 10px;

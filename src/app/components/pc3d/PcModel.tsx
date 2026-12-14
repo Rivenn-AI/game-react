@@ -2,9 +2,6 @@ import { ComponentType } from "../../../lib/enums/product.enum";
 import { Block, Fan, GlowBlock, Label, Slot, Tube } from "./pieces";
 import { materials, useCanvasTexture, usePc } from "./shared";
 
-// 1 unit is 10 cm. The case is 4.6 wide, 5 high and 2.4 deep and its center is
-// [0, 0, 0]. The glass looks at +z, the motherboard is on the back wall.
-
 export default function PcModel() {
   return (
     <>
@@ -34,12 +31,10 @@ function CaseParts() {
         away={[0, 0, -0.96]}
         from={[0, 3.5, 0]}
       >
-        {/* Back, floor, roof and the left wall */}
         <Block size={[4.6, 4.9, 0.06]} position={[0, 0, -1.15]} material={materials.panel} />
         <Block size={[4.7, 0.1, 2.4]} radius={0.04} position={[0, -2.45, 0]} material={materials.frame} />
         <Block size={[4.7, 0.1, 2.4]} radius={0.04} position={[0, 2.45, 0]} material={materials.frame} />
         <Block size={[0.06, 4.8, 2.3]} position={[-2.3, 0, 0]} material={materials.panel} />
-        {/* Corners */}
         {[
           [-2.3, 1.15],
           [2.3, 1.15],
@@ -53,7 +48,6 @@ function CaseParts() {
             material={materials.frame}
           />
         ))}
-        {/* The shelf above the power supply */}
         <Block size={[4.5, 0.06, 2.2]} position={[0, -1.36, 0]} material={materials.panel} />
         <GlowBlock delay={0.3} size={[4.4, 0.045, 0.03]} position={[0, -1.36, 1.12]} />
         {[-1.9, 1.9].map((x) => (
@@ -85,8 +79,6 @@ function CaseParts() {
   );
 }
 
-// Thin copper lines like on a real board. The numbers are not random, so the
-// picture is always the same
 const drawBoard = (ctx: CanvasRenderingContext2D) => {
   ctx.fillStyle = "#171c2b";
   ctx.fillRect(0, 0, 840, 1020);
@@ -126,19 +118,15 @@ function MotherboardPart() {
         <planeGeometry args={[2.48, 3.03]} />
         <meshStandardMaterial map={picture} roughness={0.55} metalness={0.3} />
       </mesh>
-      {/* Ports and heatsinks */}
       <Block size={[0.5, 1.35, 0.36]} radius={0.05} position={[-0.98, 0.8, 0.2]} material={materials.steel} />
       <Block size={[1.15, 0.26, 0.3]} radius={0.05} position={[-0.1, 1.34, 0.18]} material={materials.steel} />
       <Block size={[0.62, 0.62, 0.14]} radius={0.04} position={[0.7, -0.95, 0.1]} material={materials.steel} />
       <GlowBlock delay={0.6} size={[0.03, 1, 0.02]} position={[-0.82, 0.8, 0.39]} />
-      {/* Processor socket */}
       <Block size={[0.72, 0.72, 0.05]} position={[-0.1, 0.7, 0.05]} material={materials.silver} />
       <Block size={[0.54, 0.54, 0.06]} position={[-0.1, 0.7, 0.055]} material={materials.dark} />
-      {/* Memory slots */}
       {[0.64, 0.79, 0.94, 1.09].map((x) => (
         <Block key={x} size={[0.06, 1.35, 0.08]} position={[x, 0.7, 0.07]} material={materials.dark} />
       ))}
-      {/* Slots for cards */}
       {[-0.35, -1.25].map((y) => (
         <Block key={y} size={[1.6, 0.08, 0.1]} position={[-0.25, y, 0.08]} material={materials.silver} />
       ))}
@@ -227,7 +215,6 @@ function CoolerPart() {
       away={[0, 0.54, 1.14]}
       hasName
     >
-      {/* Radiator with three fans under it */}
       <Block size={[3.7, 0.26, 1.2]} radius={0.04} position={[0, 0.26, 0]} material={materials.rubber} />
       {[-1.2, 0, 1.2].map((x, index) => (
         <group key={x} position={[x, 0.02, 0]}>
@@ -235,7 +222,6 @@ function CoolerPart() {
           <GlowBlock delay={0.9 + index * 0.2} size={[1, 0.07, 0.02]} position={[0, 0, 0.6]} />
         </group>
       ))}
-      {/* Pump on the processor */}
       <group position={[-0.1, -0.9, -0.72]} rotation-x={Math.PI / 2}>
         <mesh castShadow material={materials.rubber} dispose={null}>
           <cylinderGeometry args={[0.4, 0.42, 0.42, 48]} />
@@ -280,11 +266,9 @@ function PumpRing() {
   );
 }
 
-// "ASUS TUF Gaming GeForce RTX 5080 16GB" -> "RTX 5080"
 const getGpuName = (name: string) =>
   name.match(/(RTX|GTX|RX|Arc) ?\w+( Ti| XT)?/i)?.[0] ?? "GPU";
 
-// The card stands with its fans to the glass, so they can be seen
 function GpuPart() {
   const name = usePc().names.GPU ?? "";
   return (
@@ -298,7 +282,6 @@ function GpuPart() {
     >
       <Block size={[3.2, 1.2, 0.12]} radius={0.05} position={[0, 0, -0.24]} material={materials.steel} />
       <Block size={[3.05, 1.05, 0.26]} position={[0, 0, -0.08]} material={materials.rubber} />
-      {/* The front cover between the fans */}
       {[-1.56, 1.56].map((x) => (
         <Block key={x} size={[0.14, 1.22, 0.44]} radius={0.05} position={[x, 0, 0]} material={materials.silver} />
       ))}
@@ -316,7 +299,6 @@ function GpuPart() {
         position={[0.95, 0.625, 0]}
         rotation-x={-Math.PI / 2}
       />
-      {/* Power cable */}
       {[0, 0.07, 0.14].map((x) => (
         <Tube
           key={x}
@@ -389,8 +371,6 @@ function PsuPart() {
   );
 }
 
-// ---------- DESK ----------
-
 const FLOOR = -2.63;
 
 const drawScreen = (ctx: CanvasRenderingContext2D) => {
@@ -449,7 +429,6 @@ function KeyboardPart() {
     >
       <group rotation-x={0.06}>
         <Block size={[3.3, 0.16, 1.2]} radius={0.05} material={materials.frame} />
-        {/* The light comes out between the keys */}
         <GlowBlock delay={2.6} strength={1.3} size={[3.16, 0.02, 1.06]} position-y={0.085} />
         {Array.from({ length: 70 }, (_, i) => (
           <Block

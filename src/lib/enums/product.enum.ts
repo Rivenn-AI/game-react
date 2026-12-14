@@ -23,7 +23,6 @@ export enum ProductBrand {
   OTHER = "OTHER",
 }
 
-// Readable names of the enum values for the UI
 export const CollectionLabel: Record<ProductCollection, string> = {
   [ProductCollection.GAMING_PC]: "Gaming PCs",
   [ProductCollection.LAPTOP]: "Laptops",
@@ -43,7 +42,6 @@ export const BrandLabel: Record<ProductBrand, string> = {
   [ProductBrand.OTHER]: "Other",
 };
 
-// Parts for the "Build your own PC" page
 export enum ComponentType {
   CASE = "CASE",
   MOTHERBOARD = "MOTHERBOARD",
@@ -74,7 +72,6 @@ export const ComponentLabel: Record<ComponentType, string> = {
   [ComponentType.MOUSE]: "Mouse",
 };
 
-// What each product status means for the shop
 export const ProductStatusLabel: Record<ProductStatus, string> = {
   [ProductStatus.PROCESS]: "On sale",
   [ProductStatus.PAUSE]: "Hidden",

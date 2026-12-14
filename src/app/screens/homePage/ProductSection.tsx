@@ -11,7 +11,6 @@ interface ProductSectionProps extends ProductActions {
   products: Product[];
 }
 
-// A home page section with a title, a "See all" link and 4 product cards
 export default function ProductSection(props: ProductSectionProps) {
   const { title, seeAllLink, emptyText, products, ...actions } = props;
 

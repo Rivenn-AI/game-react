@@ -10,9 +10,13 @@ import {
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { FreeMode, Navigation, Thumbs } from "swiper/modules";
+//@ts-ignore
 import "swiper/css";
+//@ts-ignore
 import "swiper/css/free-mode";
+//@ts-ignore
 import "swiper/css/navigation";
+//@ts-ignore
 import "swiper/css/thumbs";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -54,7 +58,7 @@ export default function ChosenProduct(props: ProductActions) {
 
   useEffect(() => {
     if (!productId) return;
-    dispatch(setChosenProduct(null)); // so the previous product is not shown for a moment
+    dispatch(setChosenProduct(null));
     setNotFound(false);
 
     new ProductService()
@@ -74,7 +78,6 @@ export default function ChosenProduct(props: ProductActions) {
       .getStore()
       .then((data) => dispatch(setStore(data)))
       .catch((err) => console.log(err));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productId]);
 
   if (notFound) {

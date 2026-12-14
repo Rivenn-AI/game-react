@@ -22,7 +22,6 @@ interface PartListProps {
   onRemovePart: (step: ComponentType) => void;
 }
 
-// For example "AM5, DDR5, 120 W"
 const getSpecs = (part: Product) =>
   [part.socket, part.ramType, part.wattage && `${part.wattage} W`]
     .filter(Boolean)
@@ -30,19 +29,16 @@ const getSpecs = (part: Product) =>
 
 const money = (price: number) => `$${price.toLocaleString("en-US")}`;
 
-// All steps in order. Only one step is open and shows its products
 export default function PartList(props: PartListProps) {
   const { parts, build, openStep, setOpenStep, onChoose, onRemovePart } = props;
 
   const openStepRef = useRef<HTMLLIElement>(null);
 
-  // After a choice the next step opens. Scroll to it if it is out of view
   useEffect(() => {
     if (Object.keys(build).length === 0) return;
     openStepRef.current?.firstElementChild?.scrollIntoView({
       block: "nearest",
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openStep]);
 
   return (

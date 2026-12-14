@@ -1,6 +1,4 @@
-/* =========================================================
-   FOOTER — Burak'dagi qora footer, aksent oltin o'rniga pushti
-   ========================================================= */
+/* FOOTER */
 
 .footer {
   width: 100%;
@@ -58,7 +56,6 @@
   color: var(--white);
 }
 
-/* Burak'dagi hover chiziq effekti */
 .foot-category-title:after {
   display: block;
   content: "";
@@ -104,7 +101,6 @@
   color: #a6a6ad;
 }
 
-/* Wireframe'dagi "TERMS AND CONDITION" */
 .footer-terms {
   margin-top: 64px;
   padding: 28px 0;

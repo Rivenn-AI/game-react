@@ -2,10 +2,8 @@ import { ComponentType } from "./enums/product.enum";
 import { getSalePrice } from "./config";
 import { Product } from "./types/product";
 
-// The parts the user has chosen: { CPU: product, GPU: product, ... }
 export type PcBuild = Partial<Record<ComponentType, Product>>;
 
-// The order in which the PC is built
 export const BUILD_STEPS: ComponentType[] = [
   ComponentType.CASE,
   ComponentType.MOTHERBOARD,
@@ -21,7 +19,6 @@ export const BUILD_STEPS: ComponentType[] = [
   ComponentType.MOUSE,
 ];
 
-// The PC also works without these
 export const OPTIONAL_STEPS: ComponentType[] = [
   ComponentType.FAN,
   ComponentType.MONITOR,
@@ -29,7 +26,6 @@ export const OPTIONAL_STEPS: ComponentType[] = [
   ComponentType.MOUSE,
 ];
 
-// Power for the board, fans, drives and a small reserve
 const BASE_WATTS = 150;
 
 export const getNeededWatts = (build: PcBuild): number =>
@@ -38,11 +34,28 @@ export const getNeededWatts = (build: PcBuild): number =>
 export const getTotalPrice = (build: PcBuild): number =>
   Object.values(build).reduce((sum, part) => sum + getSalePrice(part), 0);
 
-// Required parts that are not chosen yet
 export const getMissingParts = (build: PcBuild): ComponentType[] =>
   BUILD_STEPS.filter((step) => !OPTIONAL_STEPS.includes(step) && !build[step]);
 
-// 5% off the main parts when all of them are chosen, same rule as the backend
+export const saveBuild = (build: PcBuild) => {
+  const ids = Object.entries(build).map(([type, part]) => [type, part._id]);
+  localStorage.setItem("buildData", JSON.stringify(Object.fromEntries(ids)));
+};
+
+export const getSavedBuild = (parts: Product[]): PcBuild => {
+  const build: PcBuild = {};
+  try {
+    const ids = JSON.parse(localStorage.getItem("buildData") ?? "{}");
+    BUILD_STEPS.forEach((step) => {
+      const part = parts.find((item) => item._id === ids[step]);
+      if (part) build[step] = part;
+    });
+  } catch {
+    localStorage.removeItem("buildData");
+  }
+  return build;
+};
+
 export const getPcDiscount = (build: PcBuild): number => {
   if (getMissingParts(build).length > 0) return 0;
   const mainParts = { ...build };
@@ -50,11 +63,9 @@ export const getPcDiscount = (build: PcBuild): number => {
   return Math.round(getTotalPrice(mainParts) * 5) / 100;
 };
 
-// Why this part cannot be added to the build. Empty text means it fits
 export const getProblem = (build: PcBuild, part: Product): string => {
   if (part.productLeftCount <= 0) return "Sold out";
 
-  // The build as it will be with this part
   const next: PcBuild = { ...build, [part.componentType as string]: part };
   const { CPU: cpu, MOTHERBOARD: board, RAM: ram, PSU: psu } = next;
 

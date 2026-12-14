@@ -11,7 +11,6 @@ import { useGlobals } from "../../hooks/useGlobals";
 import ProductCard from "../../components/productCard";
 import "../../../css/wishlist.css";
 
-// Products the member liked (pressed the heart)
 export default function WishlistPage(props: ProductActions) {
   const dispatch = useDispatch();
   const wishlist = useSelector(retrieveWishlist);
@@ -24,7 +23,6 @@ export default function WishlistPage(props: ProductActions) {
       .getMyWishlist()
       .then((data) => dispatch(setWishlist(data)))
       .catch((err) => console.log(err));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!authMember) return <Navigate to="/" replace />;

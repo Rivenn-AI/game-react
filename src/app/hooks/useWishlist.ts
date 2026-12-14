@@ -6,7 +6,6 @@ import { useGlobals } from "./useGlobals";
 import { Messages } from "../../lib/config";
 import { sweetErrorHandling } from "../../lib/sweetAlert";
 
-// Heart (like) button logic, shared by the product card and the product page
 const useWishlist = () => {
   const dispatch = useDispatch();
   const wishlist = useSelector(retrieveWishlist);

@@ -1,6 +1,5 @@
 import { createTheme } from "@mui/material/styles";
 
-// primary = black (text and buttons), secondary = pink (prices, "Add to cart", active states)
 const theme = createTheme({
   palette: {
     mode: "light",

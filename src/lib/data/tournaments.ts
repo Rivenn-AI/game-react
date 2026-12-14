@@ -1,4 +1,3 @@
-// Tournament cards on the home page
 export interface Tournament {
   id: number;
   game: string;

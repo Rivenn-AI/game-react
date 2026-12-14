@@ -6,11 +6,12 @@ import {
   OrderItemInput,
   OrderPrice,
   OrderUpdateInput,
+  PaymentInfo,
+  PaymentInput,
 } from "../../lib/types/order";
 import { CartItem } from "../../lib/types/cart";
 
 class OrderService {
-  // The price with all discounts. Nothing is ordered yet
   public async getOrderPrice(cartItems: CartItem[]): Promise<OrderPrice> {
     const result = await axios.post(
       `${serverApi}/order/price`,
@@ -29,7 +30,6 @@ class OrderService {
     return result.data;
   }
 
-  // The backend takes the prices from the database
   private toOrderItems(cartItems: CartItem[]): OrderItemInput[] {
     return cartItems.map((item) => ({
       itemQuantity: item.quantity,
@@ -41,6 +41,24 @@ class OrderService {
     const result = await axios.post(`${serverApi}/order/update`, input, {
       withCredentials: true,
     });
+    return result.data;
+  }
+
+  public async startPayment(orderId: string): Promise<PaymentInfo> {
+    const result = await axios.post(
+      `${serverApi}/order/payment/start`,
+      { orderId },
+      { withCredentials: true },
+    );
+    return result.data;
+  }
+
+  public async confirmPayment(input: PaymentInput): Promise<Order> {
+    const result = await axios.post(
+      `${serverApi}/order/payment/confirm`,
+      input,
+      { withCredentials: true },
+    );
     return result.data;
   }
 

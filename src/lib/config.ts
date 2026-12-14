@@ -14,14 +14,11 @@ export const Messages = {
   error6: "You can compare up to 4 products!",
 };
 
-// Full URL of an image saved on the backend
 export const imageUrl = (path: string) => `${serverApi}/${path}`;
 
-// Member photo, or the default avatar when there is none
 export const memberImageUrl = (member: Member) =>
   member.memberImage ? imageUrl(member.memberImage) : "/icons/default-user.svg";
 
-// The price after the product's own discount (%), same rule as the backend
 export const getSalePrice = (product: Product): number => {
   const discount = product.productDiscount ?? 0;
   return Math.round(product.productPrice * (100 - discount)) / 100;

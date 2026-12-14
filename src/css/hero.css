@@ -1,8 +1,7 @@
-/* HOME PAGE HERO: the 3D PC that comes apart while the page is scrolled */
+/* HOME PAGE HERO */
 
 .hero {
   height: 280svh;
-  /* The navbar is above the hero */
   margin-top: calc(var(--navbar) * -1);
   background: var(--room);
   color: var(--white);
@@ -28,7 +27,6 @@
   object-fit: cover;
 }
 
-/* The text must not stop dragging the PC, only the buttons can be clicked */
 .hero-content.MuiContainer-root {
   position: relative;
   height: 100%;

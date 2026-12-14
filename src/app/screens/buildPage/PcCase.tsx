@@ -8,11 +8,9 @@ interface PcCaseProps {
   powerOn: boolean;
 }
 
-// When each light turns on after the power button (seconds)
 const delay = (seconds: number) =>
   ({ "--delay": `${seconds}s` }) as CSSProperties;
 
-// "ASUS TUF Gaming GeForce RTX 5080 16GB" -> "RTX 5080"
 const getGpuName = (name: string) =>
   name.match(/(RTX|GTX|RX|Arc) ?\w+( Ti| XT)?/i)?.[0] ?? "GPU";
 
@@ -28,7 +26,6 @@ function Fan({ x, y, r, wait }: FanProps) {
     <g transform={`translate(${x} ${y})`}>
       <circle r={r} className="metal-dark" />
       <g className="fan-blades" style={delay(wait)}>
-        {/* The invisible circle keeps the center of the rotation in place */}
         <circle r={r} fill="transparent" />
         {[0, 51, 103, 154, 206, 257, 309].map((angle) => (
           <path
@@ -51,9 +48,6 @@ const DESK_PARTS = [
   ComponentType.MOUSE,
 ];
 
-// 2D picture of the PC. The motherboard is in the middle and the chosen parts
-// go around it. Only the place of the open step is marked.
-// The lights turn on one by one after power on
 export default function PcCase({ build, openStep, powerOn }: PcCaseProps) {
   const slot = (type: ComponentType, outline: ReactNode, part: ReactNode) => (
     <g
@@ -69,7 +63,6 @@ export default function PcCase({ build, openStep, powerOn }: PcCaseProps) {
     </g>
   );
 
-  // The case stands in the middle. It moves left when the desk parts are needed
   const showDesk = DESK_PARTS.some((type) => type === openStep || build[type]);
 
   return (
@@ -95,7 +88,6 @@ export default function PcCase({ build, openStep, powerOn }: PcCaseProps) {
           </>,
         )}
 
-        {/* Everything that is placed on the motherboard */}
         <g transform="translate(71 0)">
           {slot(
             ComponentType.MOTHERBOARD,
@@ -231,7 +223,6 @@ export default function PcCase({ build, openStep, powerOn }: PcCaseProps) {
         )}
       </g>
 
-      {/* Everything on the desk */}
       <g transform="translate(58 0)">
         {slot(
           ComponentType.MONITOR,

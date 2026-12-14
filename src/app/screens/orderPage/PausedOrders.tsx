@@ -1,6 +1,7 @@
 import Button from "@mui/material/Button";
 import TabPanel from "@mui/lab/TabPanel";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { retrievePausedOrders } from "./selector";
 import OrderList from "./OrderList";
 import { OrderStatus } from "../../../lib/enums/order.enum";
@@ -14,6 +15,7 @@ import OrderService from "../../services/OrderService";
 import MemberService from "../../services/MemberService";
 
 export default function PausedOrders({ setValue }: { setValue: (tab: string) => void }) {
+  const navigate = useNavigate();
   const pausedOrders = useSelector(retrievePausedOrders);
   const { setAuthMember, setOrderBuilder } = useGlobals();
 
@@ -35,6 +37,12 @@ export default function PausedOrders({ setValue }: { setValue: (tab: string) => 
 
   const payOrderHandler = async (orderId: string) => {
     try {
+      const payment = await new OrderService().startPayment(orderId);
+      if (payment.clientKey) {
+        navigate(`/payment/${orderId}`);
+        return;
+      }
+
       const confirmed = await sweetConfirm("Proceed with payment?", "Pay");
       if (!confirmed) return;
 
@@ -45,7 +53,6 @@ export default function PausedOrders({ setValue }: { setValue: (tab: string) => 
       setValue("2");
       setOrderBuilder(new Date());
 
-      // The backend gives +1 point after payment, so reload the member
       const member = await new MemberService().getMemberDetail();
       setAuthMember(member);
       sweetTopSmallSuccessAlert("Payment received · +1 point", 1500);

@@ -13,7 +13,6 @@ class MemberService {
     return result.data;
   }
 
-  // The store is the admin account
   public async getStore(): Promise<Member> {
     const result = await axios.get(`${serverApi}/member/store`);
     return result.data;
@@ -42,7 +41,6 @@ class MemberService {
     return result.data.logout;
   }
 
-  // Latest data of the logged in member (for example points after a payment)
   public async getMemberDetail(): Promise<Member> {
     const result = await axios.get(`${serverApi}/member/detail`, {
       withCredentials: true,
@@ -56,7 +54,6 @@ class MemberService {
     formData.append("memberPhone", input.memberPhone || "");
     formData.append("memberAddress", input.memberAddress || "");
     formData.append("memberDesc", input.memberDesc || "");
-    // memberImage is a File when a new photo was chosen, otherwise the old path
     formData.append("memberImage", input.memberImage || "");
 
     const result = await axios.post(`${serverApi}/member/update`, formData, {

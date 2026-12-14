@@ -3,7 +3,6 @@ import { CartItem } from "../../lib/types/cart";
 import { Messages } from "../../lib/config";
 import { sweetErrorHandling } from "../../lib/sweetAlert";
 
-// The cart is kept in localStorage, so it stays after a page reload
 const useBasket = () => {
   const cartJson = localStorage.getItem("cartData");
   const [cartItems, setCartItems] = useState<CartItem[]>(
@@ -15,7 +14,6 @@ const useBasket = () => {
     localStorage.setItem("cartData", JSON.stringify(items));
   };
 
-  // Returns false when the cart already has every piece in stock
   const onAdd = (input: CartItem): boolean => {
     const exist = cartItems.find((item) => item._id === input._id);
     const quantity = exist ? exist.quantity : 0;
@@ -38,8 +36,6 @@ const useBasket = () => {
     return true;
   };
 
-  // Adds one piece of every item at once (the "Build your own PC" page).
-  // Returns the names that could not be added because the stock is over
   const onAddMany = (items: CartItem[]): string[] => {
     const cart = [...cartItems];
     const skipped: string[] = [];

@@ -1,6 +1,4 @@
-/* =========================================================
-   PRODUCT CARD — namuna rasmdagi karta
-   ========================================================= */
+/* PRODUCT CARD */
 
 .product-card {
   position: relative;
@@ -16,7 +14,6 @@
     transform 0.18s ease-out;
 }
 
-/* 3D: karta sichqoncha tomonga buriladi, rasm esa oldinga chiqadi */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .product-card:hover {
     z-index: 1;
@@ -41,7 +38,6 @@
   }
 }
 
-/* Rasm maydoni */
 .product-card .card-media {
   position: relative;
   aspect-ratio: 1 / 1;
@@ -49,7 +45,6 @@
   align-items: center;
   justify-content: center;
   padding: 22px;
-  /* tik (portret) rasm maydonni cho'zib yubormasligi uchun: doim kvadrat */
   min-height: 0;
   flex-shrink: 0;
 }
@@ -67,7 +62,6 @@
   font-size: 14px;
 }
 
-/* O'ng yuqoridagi yurakcha va taqqoslash */
 .product-card .card-actions {
   position: absolute;
   top: 12px;
@@ -75,7 +69,6 @@
   gap: 8px;
 }
 
-/* Chegirma foizi */
 .product-card .card-discount {
   position: absolute;
   top: 16px;
@@ -88,7 +81,6 @@
   font-weight: 600;
 }
 
-/* Rasm ostidagi chiziqchalar — qaysi rasm ko'rinayotgani */
 .product-card .card-dots {
   position: absolute;
   bottom: 10px;
@@ -108,7 +100,6 @@
   background: var(--accent);
 }
 
-/* Matn qismi */
 .product-card .card-body {
   padding: 4px 18px 18px;
   display: flex;
@@ -162,7 +153,6 @@
   margin-bottom: 16px;
 }
 
-/* tugma doim kartaning eng pastida turadi */
 .product-card .card-cart-btn.MuiButton-root {
   margin-top: auto;
   height: 48px;

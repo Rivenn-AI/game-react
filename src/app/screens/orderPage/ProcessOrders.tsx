@@ -4,7 +4,6 @@ import { useSelector } from "react-redux";
 import { retrieveProcessOrders } from "./selector";
 import OrderList from "./OrderList";
 
-// Paid orders. Only the admin can ship them, so there is no button here
 export default function ProcessOrders() {
   const processOrders = useSelector(retrieveProcessOrders);
 

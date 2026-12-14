@@ -19,7 +19,6 @@ const getDiscount = (order: AdminOrder) =>
 
 export default function AdminOrders() {
   const [orders, setOrders] = useState<AdminOrder[] | null>(null);
-  // The filter is kept in the URL: /admin/orders?status=PROCESS
   const [searchParams, setSearchParams] = useSearchParams();
   const status = searchParams.get("status");
 

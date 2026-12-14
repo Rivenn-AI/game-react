@@ -1,6 +1,4 @@
-/* =========================================================
-   NAVBAR — bosh sahifada 3D hero ustida shaffof (.over-hero)
-   ========================================================= */
+/* NAVBAR */
 
 /* LOGO */
 .brand-logo {
@@ -40,7 +38,6 @@
   gap: 20px;
 }
 
-/* margin-left: auto — linklar va ikonkalar o'ng tomonga suriladi, logo chapda qoladi */
 .menu .links {
   margin-left: auto;
   display: flex;
@@ -49,7 +46,6 @@
   gap: 8px;
 }
 
-/* Wireframe'dagi "( HOME ) ( SHOP ) ( ORDER )" — pill tugmalar */
 .menu .nav-pill {
   position: relative;
   padding: 8px 18px;
@@ -79,7 +75,6 @@
   gap: 8px;
 }
 
-/* Wireframe'dagi o'ngdagi dumaloq ikonkalar */
 .menu .icon-circle.MuiIconButton-root {
   width: 42px;
   height: 42px;
@@ -134,7 +129,6 @@
   color: var(--white);
 }
 
-/* Hero ustidagi menyu — oq rangda */
 .navbar.over-hero .brand-logo {
   color: var(--white);
 }
@@ -172,13 +166,13 @@
   outline-color: rgba(255, 255, 255, 0.5);
 }
 
-/* ADMIN — avatar atrofida accent halqa */
+/* ADMIN */
 .menu .user-avatar.admin,
 .navbar.over-hero .menu .user-avatar.admin {
   outline: 2px solid var(--accent);
 }
 
-/* BASKET — Burak'dagi .basket-frame */
+/* BASKET */
 .basket-frame {
   width: 400px;
   max-width: calc(100vw - 32px);
@@ -353,7 +347,6 @@
     flex-wrap: wrap;
   }
 
-  /* Tor ekranda: logo + ikonkalar tepada, linklar pastki qatorda */
   .menu .links {
     order: 3;
     width: 100%;
@@ -372,12 +365,25 @@
 }
 
 @media (max-width: 480px) {
+  .menu {
+    column-gap: 8px;
+  }
+
+  .menu .brand-logo {
+    font-size: 17px;
+  }
+
   .menu .icons {
     gap: 4px;
   }
 
   .menu .icon-circle.MuiIconButton-root {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .menu .user-avatar {
+    width: 36px;
+    height: 36px;
   }
 }

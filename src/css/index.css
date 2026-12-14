@@ -1,7 +1,4 @@
-/* =========================================================
-   GLOBAL TOKENS — butun loyiha shu ranglardan foydalanadi
-   #141414 (qora) + #ff0a78 (pushti). Fon oq, 3D xona esa --room
-   ========================================================= */
+/* GLOBAL TOKENS */
 
 :root {
   --ink: #141414;
@@ -15,8 +12,8 @@
   --accent-soft: #ffe6f1;
   --success: #1f9d55;
   --radius: 16px;
-  --room: #0e0a16; /* the dark 3D room */
-  --navbar: 83px; /* the height of the navbar */
+  --room: #0e0a16;
+  --navbar: 83px;
   --shadow-offset: 10px 10px 0 rgba(20, 20, 20, 0.08);
   --font: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -62,12 +59,10 @@ button {
   font-family: inherit;
 }
 
-/* Alerts must be above the MUI windows (1300) */
 .swal2-container.swal2-container {
   z-index: 1400;
 }
 
-/* The old price next to the price with a discount */
 .old-price {
   margin-left: 8px;
   color: #6b6b75;

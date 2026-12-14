@@ -50,7 +50,6 @@ export default function Tournaments() {
           ))}
         </Box>
 
-        {/* Top 4 members by points */}
         {topUsers.length > 0 && (
           <Box className="leaderboard">
             <Stack

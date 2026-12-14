@@ -25,7 +25,6 @@ export function Settings() {
     },
   );
 
-  // One handler for all text fields: the input's "name" is the field to change
   const inputHandler = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
@@ -58,7 +57,6 @@ export function Settings() {
     }
   };
 
-  // Shows the chosen photo right away; it is uploaded on "Save changes"
   const memberImageViewer = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;

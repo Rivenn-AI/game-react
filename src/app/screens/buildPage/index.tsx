@@ -15,8 +15,10 @@ import {
   getMissingParts,
   getNeededWatts,
   getPcDiscount,
+  getSavedBuild,
   getTotalPrice,
   PcBuild,
+  saveBuild,
 } from "../../../lib/pcBuilder";
 import {
   sweetErrorHandling,
@@ -49,7 +51,12 @@ export default function BuildPage({ onAddMany }: BuildPageProps) {
   useEffect(() => {
     new ProductService()
       .getParts()
-      .then((data) => setParts(data))
+      .then((data) => {
+        const saved = getSavedBuild(data);
+        setParts(data);
+        setBuild(saved);
+        setOpenStep(BUILD_STEPS.find((step) => !saved[step]) ?? null);
+      })
       .catch(sweetErrorHandling)
       .finally(() => setLoading(false));
   }, []);
@@ -63,13 +70,10 @@ export default function BuildPage({ onAddMany }: BuildPageProps) {
     isRainbow ? "rainbow" : "",
     missing.length > 0 ? "unfinished" : "",
   ].join(" ");
-  // The empty place is not marked while the PC is running
   const markedStep = powerOn ? null : openStep;
-  // The camera goes back when the things on the desk are needed
   const showDesk = DESK_PARTS.some(
     (type) => type === markedStep || build[type],
   );
-  // { GPU: "ASUS TUF Gaming GeForce RTX 5080 16GB", ... } for the 3D model
   const partNames = useMemo(
     () =>
       Object.fromEntries(
@@ -81,33 +85,33 @@ export default function BuildPage({ onAddMany }: BuildPageProps) {
     "--rgb": isRainbow ? LIGHTS[0].color : light,
   } as CSSProperties;
 
-  // The part is saved at once, so the next list is already filtered by it
+  const changeBuild = (next: PcBuild) => {
+    setPowerOn(false);
+    setBuild(next);
+    saveBuild(next);
+  };
+
   const chooseHandler = (part: Product) => {
     const type = part.componentType;
     if (!type) return;
     const next: PcBuild = { ...build, [type]: part };
 
-    setPowerOn(false);
-    setBuild(next);
-    // The next empty step opens
+    changeBuild(next);
     setOpenStep(BUILD_STEPS.find((step) => !next[step]) ?? null);
   };
 
   const removeHandler = (step: ComponentType) => {
     const next = { ...build };
     delete next[step];
-    setPowerOn(false);
-    setBuild(next);
+    changeBuild(next);
     setOpenStep(step);
   };
 
   const clearHandler = () => {
-    setPowerOn(false);
-    setBuild({});
+    changeBuild({});
     setOpenStep(ComponentType.CASE);
   };
 
-  // On power on the page goes up, so the whole PC is visible
   const powerHandler = () => {
     if (!powerOn) window.scrollTo({ top: 0 });
     setPowerOn(!powerOn);

@@ -3,7 +3,6 @@ import { Box, Button } from "@mui/material";
 import TabPanel from "@mui/lab/TabPanel";
 import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 
-// There is no contact API on the backend yet, so the form only shows a message
 export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

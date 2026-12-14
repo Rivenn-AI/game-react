@@ -8,7 +8,6 @@ export interface Review {
   comment: string;
   createdAt: Date;
   updatedAt: Date;
-  /** Backend aggregate ($lookup) orqali qo'shiladi **/
   memberData?: Member;
 }
 

@@ -3,7 +3,6 @@ import { Product } from "../../lib/types/product";
 import { Messages } from "../../lib/config";
 import { sweetErrorHandling } from "../../lib/sweetAlert";
 
-// Compare list, kept in localStorage like the cart (up to 4 products)
 const useCompare = () => {
   const compareJson = localStorage.getItem("compareData");
   const [compareItems, setCompareItems] = useState<Product[]>(

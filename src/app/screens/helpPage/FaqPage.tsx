@@ -8,7 +8,6 @@ import TabPanel from "@mui/lab/TabPanel";
 import { faq } from "../../../lib/data/faq";
 
 export default function FaqPage() {
-  // Index of the open question, false = all closed
   const [expanded, setExpanded] = useState<number | false>(0);
 
   const handleChange =

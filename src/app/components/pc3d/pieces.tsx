@@ -37,7 +37,6 @@ interface BlockProps extends MeshProps {
   material?: Material;
 }
 
-// A box, with round corners if "radius" is given
 export function Block({ size, radius = 0, ...props }: BlockProps) {
   const [w, h, d] = size;
   const geometry = useMemo(
@@ -58,7 +57,6 @@ interface GlowProps extends Omit<BlockProps, "material"> {
   strength?: number;
 }
 
-// A box that is a lamp
 export function GlowBlock({ delay, strength, ...props }: GlowProps) {
   const material = useGlow(delay, strength);
   return (
@@ -66,7 +64,6 @@ export function GlowBlock({ delay, strength, ...props }: GlowProps) {
   );
 }
 
-// A cable or a pipe that goes through the points
 export function Tube({
   points,
   radius,
@@ -79,8 +76,6 @@ export function Tube({
   const geometry = useMemo(() => {
     const curve = new CatmullRomCurve3(points.map((p) => new Vector3(...p)));
     return new TubeGeometry(curve, 40, radius, 10);
-    // The points never change
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => () => geometry.dispose(), [geometry]);
   return <mesh castShadow geometry={geometry} material={material} dispose={null} />;
@@ -92,7 +87,6 @@ interface LabelProps extends Omit<MeshProps, "material"> {
   color?: string;
 }
 
-// Text printed on a part
 export function Label({ text, size, color = "#ffffff", ...props }: LabelProps) {
   const width = 512;
   const height = Math.round((width * size[1]) / size[0]);
@@ -115,8 +109,6 @@ export function Label({ text, size, color = "#ffffff", ...props }: LabelProps) {
     </mesh>
   );
 }
-
-// ---------- FAN ----------
 
 const getFrameGeometry = () => {
   const shape = new Shape();
@@ -154,7 +146,6 @@ const getBladesGeometry = () => {
   return mergeGeometries(blades);
 };
 
-// All fans use the same two shapes
 const frameGeometry = getFrameGeometry();
 const bladesGeometry = getBladesGeometry();
 
@@ -201,18 +192,12 @@ export function Fan({ delay, isWhite, framed = true, ...props }: FanProps) {
   );
 }
 
-// ---------- THE PLACE OF A PART ----------
-
 interface SlotProps {
   type: ComponentType;
   position: Position;
-  // The size of the pink box that marks the empty place
   size: Position;
-  // Where the part goes when the PC is pulled apart
   away?: Position;
-  // Where the part comes from when it is chosen
   from?: Position;
-  // Text for the pulled apart view
   hasName?: boolean;
   namePosition?: Position;
   children: ReactNode;
@@ -235,7 +220,6 @@ export function Slot(props: SlotProps) {
 
   return (
     <group ref={group} position={position}>
-      {/* With a new name the part is created again, so it flies in again */}
       {name && (
         <FlyIn key={name} from={props.from}>
           {props.children}
@@ -252,7 +236,6 @@ export function Slot(props: SlotProps) {
   );
 }
 
-// The part comes from the viewer's side, turns and settles into its place
 function FlyIn({
   from = [0, 0.5, 4.5],
   children,
@@ -261,7 +244,7 @@ function FlyIn({
   children: ReactNode;
 }) {
   const group = useRef<Group>(null);
-  const left = useRef(noMotion() ? 0 : 1); // 1 = far away, 0 = in place
+  const left = useRef(noMotion() ? 0 : 1);
 
   useFrame((_, delta) => {
     if (!group.current) return;
@@ -304,7 +287,6 @@ function EmptyPlace({ size }: { size: Position }) {
   );
 }
 
-// The name turns to the camera by itself, because it is a sprite
 function PartName({ text, position }: { text: string; position: Position }) {
   const { apart } = usePc();
   const material = useRef<SpriteMaterial>(null);

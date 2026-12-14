@@ -7,7 +7,6 @@ import { LIGHTS } from "../../components/pc3d/lights";
 import { useGlobals } from "../../hooks/useGlobals";
 import "../../../css/hero.css";
 
-// The PC on the home page
 const SHOW_PC = {
   CASE: "Lian Li O11 Dynamic EVO RGB",
   MOTHERBOARD: "ASUS ROG Strix X870E-E Gaming WiFi",
@@ -24,17 +23,14 @@ interface HeroProps {
   setSignupOpen: (isOpen: boolean) => void;
 }
 
-// The hero is taller than the screen. While the page is scrolled through it,
-// the 3D PC stays in place and is pulled apart
 export default function Hero({ setSignupOpen }: HeroProps) {
   const { authMember } = useGlobals();
   const hero = useRef<HTMLElement>(null);
-  const apart = useRef<number>(0); // 0 = closed, 1 = pulled apart
+  const apart = useRef<number>(0);
   const [isApart, setIsApart] = useState<boolean>(false);
   const [powerOn, setPowerOn] = useState<boolean>(false);
   const [light, setLight] = useState<string>(LIGHTS[0].color);
 
-  // The parts settle into the case first, then the lights turn on
   useEffect(() => {
     const timer = setTimeout(() => setPowerOn(true), 1600);
     return () => clearTimeout(timer);
@@ -44,9 +40,9 @@ export default function Hero({ setSignupOpen }: HeroProps) {
     const update = () => {
       if (!hero.current) return;
       const { top, height } = hero.current.getBoundingClientRect();
-      const scrolled = -top / (height - window.innerHeight); // from 0 to 1
+      const scrolled = -top / (height - window.innerHeight);
       const value = Math.min(1, Math.max(0, (scrolled - 0.08) / 0.62));
-      apart.current = value * value * (3 - 2 * value); // soft start and end
+      apart.current = value * value * (3 - 2 * value);
       setIsApart(value > 0.45);
     };
     update();

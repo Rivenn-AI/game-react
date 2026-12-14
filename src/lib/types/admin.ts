@@ -12,10 +12,9 @@ export interface Dashboard {
 }
 
 export interface AdminOrder extends Order {
-  memberData?: Member; // missing when the customer was removed
+  memberData?: Member;
 }
 
-// The text fields of the product form. Inputs always give strings
 export interface ProductFormInput {
   productName: string;
   productStatus: string;

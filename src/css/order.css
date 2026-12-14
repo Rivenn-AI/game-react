@@ -1,6 +1,4 @@
-/* =========================================================
-   ORDER PAGE — Burak tuzilishi: chapda tablar, o'ngda a'zo va karta
-   ========================================================= */
+/* ORDER PAGE */
 
 .order-page {
   width: 100%;
@@ -29,7 +27,6 @@
   gap: 28px;
 }
 
-/* Info qutilari — Burak'dagi "offset" soya */
 .order-page .order-info-box {
   padding: 24px;
   display: flex;
@@ -52,7 +49,10 @@
 }
 
 .order-page .order-user-name {
+  max-width: 100%;
   margin-top: 12px;
+  overflow-wrap: anywhere;
+  text-align: center;
   font-size: 22px;
   font-weight: 600;
 }
@@ -75,48 +75,6 @@
   color: var(--ink-soft);
 }
 
-.order-page .card-box-title {
-  margin-bottom: 14px;
-  font-weight: 600;
-}
-
-.order-page .cards-input {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.order-page .card-half-input-frame {
-  display: flex;
-  gap: 8px;
-}
-
-.order-page .cards-input input {
-  width: 100%;
-  height: 42px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--soft);
-  font-family: inherit;
-  font-size: 13px;
-  outline: none;
-}
-
-.order-page .cards-logos {
-  margin-top: 18px;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-}
-
-.order-page .cards-logos img {
-  width: 40px;
-  height: 26px;
-  object-fit: contain;
-}
-
-/* Tablar — Burak'dagi table_list */
 .order-page .order-nav-frame {
   border-bottom: 1px solid var(--line);
 }
@@ -143,7 +101,6 @@
   padding: 24px 0 0;
 }
 
-/* Buyurtma kartasi */
 .order-page .order-main-box {
   margin-bottom: 20px;
   border: 1px solid var(--line);

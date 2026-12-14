@@ -3,7 +3,6 @@ import { serverApi } from "../../lib/config";
 import { Wishlist } from "../../lib/types/wishlist";
 
 class WishlistService {
-  // Like / unlike. The answer is { liked: boolean }
   public async toggleWishlist(productId: string): Promise<boolean> {
     const result = await axios.post(
       `${serverApi}/wishlist/toggle`,

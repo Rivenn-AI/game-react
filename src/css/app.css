@@ -1,8 +1,5 @@
-/* =========================================================
-   SHARED — bir nechta sahifada ishlatiladigan klasslar
-   ========================================================= */
+/* SHARED */
 
-/* Sarlavhalar: keng va qalin Archivo */
 .page-title,
 .home-section .category-title,
 .products-page .top-text .title,
@@ -33,7 +30,6 @@
   min-height: 60vh;
 }
 
-/* Kartalar to'ri — Burak'dagi 4 ta karta qatori, endi moslashuvchan */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -76,7 +72,6 @@
   color: var(--accent);
 }
 
-/* Bo'sh holat — wishlist, compare */
 .empty-state {
   margin: 40px auto 0;
   max-width: 420px;
@@ -104,7 +99,6 @@
   color: var(--muted);
 }
 
-/* Brend belgisi — namuna kartadagi pushti "GravaStar" */
 .brand-badge {
   display: inline-flex;
   align-items: center;
@@ -117,7 +111,6 @@
   white-space: nowrap;
 }
 
-/* Dumaloq oq tugma — yurakcha, taqqoslash */
 .round-btn.MuiIconButton-root {
   width: 44px;
   height: 44px;
@@ -138,7 +131,6 @@
   border-color: var(--accent);
 }
 
-/* Dropdown (savat, xabarlar, avatar menyu) */
 .dropdown-paper.MuiPaper-root {
   margin-top: 10px;
   border: 1px solid var(--line);
@@ -150,7 +142,6 @@
   color: var(--accent);
 }
 
-/* Swiper umumiy ranglari */
 .swiper-pagination-bullet-active {
   background: var(--accent) !important;
 }

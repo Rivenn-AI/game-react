@@ -4,7 +4,6 @@ import { Messages } from "./config";
 const ACCENT = "#ff0a78";
 
 export const sweetErrorHandling = async (err: any) => {
-  // For an axios error, use the backend's { code, message } answer
   const error = err?.response?.data ?? err;
   const message =
     typeof error === "string" ? error : (error?.message ?? Messages.error1);
@@ -33,7 +32,6 @@ export const sweetTopSmallSuccessAlert = async (
   });
 };
 
-// A nicer window.confirm: resolves to true when the user confirms
 export const sweetConfirm = async (
   title: string,
   confirmText: string = "Yes",

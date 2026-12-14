@@ -7,7 +7,6 @@ import { imageUrl } from "../../../lib/config";
 interface OrderListProps {
   orders: Order[];
   emptyText: string;
-  // The buttons or status shown at the bottom right of each order
   renderActions: (order: Order) => ReactNode;
 }
 
@@ -20,7 +19,6 @@ const getItemsTotal = (order: Order) =>
     0,
   );
 
-// The list used by every tab of the orders page
 export default function OrderList(props: OrderListProps) {
   const { orders, emptyText, renderActions } = props;
   const navigate = useNavigate();
@@ -47,7 +45,6 @@ export default function OrderList(props: OrderListProps) {
 
           <Box className="order-box-scroll">
             {order.orderItems.map((item) => {
-              // productData comes from the backend; find the product of this item
               const product = order.productData.find(
                 (ele) => ele._id === item.productId,
               );

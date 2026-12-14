@@ -8,7 +8,6 @@ import { sweetConfirm, sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
 
-// Orders shipped by the admin. The customer can only confirm the delivery (FINISH)
 export default function ShippedOrders({ setValue }: { setValue: (tab: string) => void }) {
   const shippedOrders = useSelector(retrieveShippedOrders);
   const { setOrderBuilder } = useGlobals();

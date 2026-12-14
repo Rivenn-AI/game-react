@@ -6,8 +6,6 @@
   align-items: start;
 }
 
-/* ---------- STAGE: the dark room with the PC ---------- */
-
 .build-stage {
   position: sticky;
   top: var(--navbar);
@@ -23,7 +21,6 @@
   inset: 0;
 }
 
-/* The text must not stop dragging the PC */
 .stage-title {
   position: absolute;
   top: 36px;
@@ -45,7 +42,6 @@
   font-size: 15px;
 }
 
-/* The flat picture, only for devices without 3D */
 .pc {
   display: block;
   width: 100%;
@@ -59,7 +55,6 @@
   text-anchor: middle;
 }
 
-/* The whole case moves to the side when the desk is shown */
 .tower {
   transition: transform 0.6s ease-in-out;
 }
@@ -67,7 +62,6 @@
   transform: translateX(190px);
 }
 
-/* Empty places: only the open step and the motherboard are marked */
 .slot-outline {
   visibility: hidden;
 }
@@ -82,7 +76,6 @@
   stroke-dasharray: 6 6;
 }
 
-/* The place of the step that is open now */
 .slot.active .slot-outline > * {
   fill: rgba(255, 10, 120, 0.12);
   stroke: var(--accent);
@@ -105,7 +98,6 @@
   }
 }
 
-/* Materials */
 .pc .desk {
   stroke: #2c2c35;
   stroke-width: 2;
@@ -195,7 +187,6 @@
   font-size: 19px;
 }
 
-/* Lights: gray when off, the chosen color when on */
 .pc .light {
   fill: none;
   stroke: #5d6477;
@@ -220,7 +211,6 @@
   animation: light-on 0.6s var(--delay) both;
 }
 
-/* A short flicker, like a real lamp */
 @keyframes light-on {
   0%,
   30% {
@@ -235,7 +225,6 @@
   }
 }
 
-/* Fans */
 .pc .fan-blades {
   transform-box: fill-box;
   transform-origin: center;
@@ -249,7 +238,6 @@
   }
 }
 
-/* Monitor */
 .pc .screen {
   fill: #07070a;
 }
@@ -274,7 +262,6 @@
   font-size: 15px;
 }
 
-/* Rainbow: --rgb is registered as a color, so it can change smoothly */
 @property --rgb {
   syntax: "<color>";
   inherits: true;
@@ -305,7 +292,6 @@
   }
 }
 
-/* Power button and colors */
 .stage-bar {
   position: absolute;
   left: 40px;
@@ -352,8 +338,6 @@
   outline-offset: 2px;
 }
 
-/* ---------- STEPS ---------- */
-
 .build-side {
   min-width: 0;
   padding: 20px 24px 0;
@@ -375,7 +359,6 @@
 .step-head {
   display: flex;
   align-items: center;
-  /* Space for the navbar above and the products below */
   scroll-margin: 110px 0 380px;
 }
 .step-head:hover {
@@ -521,8 +504,6 @@
   outline-offset: -2px;
 }
 
-/* ---------- TOTAL ---------- */
-
 .build-total {
   position: sticky;
   bottom: 0;
@@ -549,19 +530,15 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- SMALL SCREENS ---------- */
-
 @media (max-width: 1000px) {
   .build-page {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* The PC stays on the screen while the parts are chosen */
   .build-stage {
     z-index: 3;
     height: calc(38svh + 64px);
     min-height: 0;
   }
-  /* Less height while the parts are chosen, so the list has more space */
   .build-stage.unfinished {
     height: 38svh;
   }

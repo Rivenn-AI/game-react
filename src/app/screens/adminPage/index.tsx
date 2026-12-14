@@ -12,7 +12,6 @@ import "../../../css/admin.css";
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? "admin-link active" : "admin-link";
 
-// This check only hides the page. The real protection is on the backend
 export default function AdminPage() {
   const { authMember } = useGlobals();
   if (authMember?.memberType !== MemberType.ADMIN) {

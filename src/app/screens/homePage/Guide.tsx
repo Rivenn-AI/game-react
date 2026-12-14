@@ -15,11 +15,8 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useNavigate } from "react-router-dom";
 import { guides } from "../../../lib/data/guides";
 
-// The endless loop needs more slides than we have, so each one is used twice
 const slides = [...guides, ...guides];
 
-// "Dream setup" cards with a full background image. The cards on the sides
-// are turned in 3D
 export default function Guide() {
   const navigate = useNavigate();
 

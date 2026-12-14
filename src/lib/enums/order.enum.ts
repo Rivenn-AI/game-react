@@ -6,7 +6,6 @@ export enum OrderStatus {
   DELETE = "DELETE",
 }
 
-// Readable names of the order statuses for the admin
 export const OrderStatusLabel: Record<OrderStatus, string> = {
   [OrderStatus.PAUSE]: "Unpaid",
   [OrderStatus.PROCESS]: "To ship",

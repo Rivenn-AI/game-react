@@ -8,6 +8,7 @@ import PausedOrders from "./PausedOrders";
 import ProcessOrders from "./ProcessOrders";
 import ShippedOrders from "./ShippedOrders";
 import FinishedOrders from "./FinishedOrders";
+import PlayerCard from "./PlayerCard";
 import {
   setFinishedOrders,
   setPausedOrders,
@@ -27,13 +28,12 @@ export default function OrdersPage() {
   const [searchParams] = useSearchParams();
   const [value, setValue] = useState<string>("1");
 
-  // Coming from a notification (/orders?tab=shipped) opens the "Shipped" tab
   const tab = searchParams.get("tab");
   useEffect(() => {
+    if (tab === "processing") setValue("2");
     if (tab === "shipped") setValue("3");
   }, [tab]);
 
-  // Reload all lists when an order is created or its status changes (orderBuilder)
   useEffect(() => {
     const loadOrders = (orderStatus: OrderStatus, save: (data: Order[]) => void) => {
       new OrderService()
@@ -46,7 +46,6 @@ export default function OrdersPage() {
     loadOrders(OrderStatus.PROCESS, (data) => dispatch(setProcessOrders(data)));
     loadOrders(OrderStatus.SHIPPED, (data) => dispatch(setShippedOrders(data)));
     loadOrders(OrderStatus.FINISH, (data) => dispatch(setFinishedOrders(data)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [orderBuilder]);
 
   if (!authMember) return <Navigate to="/" replace />;
@@ -100,27 +99,7 @@ export default function OrdersPage() {
             </Box>
           </Box>
 
-          <Box className="order-info-box">
-            <Box className="card-box-title">Payment card</Box>
-            <Box className="cards-input">
-              <input
-                type="text"
-                placeholder="Card number: 5243 4090 2002 7495"
-                readOnly
-              />
-              <Box className="card-half-input-frame">
-                <input type="text" placeholder="07 / 29" readOnly />
-                <input type="text" placeholder="CVV: 010" readOnly />
-              </Box>
-              <input type="text" placeholder={authMember.memberNick} readOnly />
-            </Box>
-            <Box className="cards-logos">
-              <img src="/icons/western-card.svg" alt="western union" />
-              <img src="/icons/master-card.svg" alt="mastercard" />
-              <img src="/icons/paypal-card.svg" alt="paypal" />
-              <img src="/icons/visa-card.svg" alt="visa" />
-            </Box>
-          </Box>
+          <PlayerCard member={authMember} />
         </Stack>
       </Container>
     </div>

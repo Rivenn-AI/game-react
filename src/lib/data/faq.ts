@@ -12,7 +12,7 @@ export const faq = [
   {
     question: "How do I pay for my order?",
     answer:
-      "Add products to the cart, press Order, then open the Orders page and press Payment on the paused order.",
+      "Add products to the cart, press Order, then open the Orders page and press Payment on the paused order. You can choose a card or a payment app.",
   },
   {
     question: "Can I cancel an order?",
